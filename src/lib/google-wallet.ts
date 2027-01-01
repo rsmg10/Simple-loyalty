@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { JWT } from "google-auth-library";
+import { rawColors } from "../design/tokens";
 
 export type GoogleWalletCardInput = {
   cardId: string;
@@ -58,7 +59,7 @@ export function buildLoyaltyClass(
     id: googleWalletClassId(env.issuerId, shop.shopId),
     issuerName: shop.shopName,
     programName: `${shop.shopName} Loyalty Card`,
-    hexBackgroundColor: "#0a0a0a",
+    hexBackgroundColor: rawColors.walletPassBackground,
     // Shared placeholder logo (public/wallet/google-logo.png) for every shop
     // for now; Google fetches it from this public URL.
     programLogo: { sourceUri: { uri: `${appUrl ?? ""}/wallet/google-logo.png` } },

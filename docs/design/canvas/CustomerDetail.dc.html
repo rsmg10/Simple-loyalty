@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>One customer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F2A22}a:hover{color:#141B16}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #EEEFEA; color: #1A221C; font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; display: flex; flex-direction: column; gap: 12px; padding: 52px 16px 20px; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <a href="Customers.dc.html" aria-label="رجوع" style="width: 44px; height: 44px; border-radius: 14px; background: #FFFFFF; color: #1A221C; display: grid; place-items: center; text-decoration: none">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"></path></svg>
+    </a>
+    <div style="display: flex; flex-direction: column; flex-grow: 1">
+      <span dir="ltr" style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 18px; text-align: right">+218 91 234 5521</span>
+      <span style="font-size: 12px; color: #545D52">زبون منذ 3 سبتمبر · عيد ميلاده 14 مارس</span>
+    </div>
+    <button aria-label="راسله على واتساب" style="width: 44px; height: 44px; border-radius: 14px; border: 0; background: #1F6F86; color: #FFFFFF; display: grid; place-items: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"></path></svg>
+    </button>
+  </div>
+
+  <div style="border-radius: 20px; overflow: hidden">
+    <div style="position: relative; background: #1F2A22; color: #FFFFFF; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 13px; opacity: .85">البطاقة الحالية</span><b dir="ltr" style="font-family: 'Readex Pro', sans-serif; font-size: 24px">8 / 10</b></div>
+      <div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px">
+        <sc-for list="{{dots}}" as="d" hint-placeholder-count="10">
+          <span style="aspect-ratio: 1; border-radius: 50%; display: block; box-sizing: border-box; background: {{d.bg}}; border: {{d.border}}"></span>
+        </sc-for>
+      </div>
+    </div>
+    <div style="background: #E0A43A; color: #241500; padding: 7px 14px; font-size: 13px; font-weight: 600">باقي ختمان على كابتشينو مجاني</div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+    <div style="border-radius: 16px; background: #FFFFFF; padding: 10px 12px; display: flex; flex-direction: column"><b style="font-family: 'Readex Pro', sans-serif; font-size: 22px">14</b><span style="font-size: 11px; color: #545D52">زيارة</span></div>
+    <div style="border-radius: 16px; background: #FFFFFF; padding: 10px 12px; display: flex; flex-direction: column"><b style="font-family: 'Readex Pro', sans-serif; font-size: 22px">1</b><span style="font-size: 11px; color: #545D52">مكافأة استخدمها</span></div>
+    <div style="border-radius: 16px; background: #FFFFFF; padding: 10px 12px; display: flex; flex-direction: column"><b style="font-family: 'Readex Pro', sans-serif; font-size: 22px">2</b><span style="font-size: 11px; color: #545D52">أصدقاء دعاهم</span></div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+    <button style="height: 48px; border-radius: 14px; border: 1px solid #DCDFD6; background: #FFFFFF; color: #1A221C; font: inherit; font-weight: 600; font-size: 14px">عدّل الأختام</button>
+    <button style="height: 48px; border-radius: 14px; border: 1px solid #DCDFD6; background: #FFFFFF; color: #1A221C; font: inherit; font-weight: 600; font-size: 14px">أضف ملاحظة</button>
+  </div>
+
+  <div style="display: flex; flex-direction: column; border-radius: 20px; background: #FFFFFF; padding: 4px 14px">
+    <span style="font-size: 13px; font-weight: 600; color: #545D52; padding: 8px 0">السجل</span>
+    <sc-for list="{{history}}" as="h" hint-placeholder-count="5">
+      <div style="display: flex; align-items: center; gap: 10px; min-height: 50px; border-top: 1px solid #EEEFEA; font-size: 14px">
+        <span style="width: 30px; height: 30px; border-radius: 50%; background: {{h.tint}}; color: {{h.ink}}; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none">{{h.badge}}</span>
+        <span style="flex-grow: 1">{{h.what}}</span>
+        <span style="font-size: 12px; color: #545D52; white-space: nowrap">{{h.when}}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <button style="margin-top: auto; height: 44px; border: 0; background: transparent; color: #B42318; font: inherit; font-size: 14px; font-weight: 600">احذف البطاقة وسجلها</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dots = Array.from({ length: 10 }, (_, i) => ({
+      bg: i < 8 ? '#E0A43A' : 'transparent', border: i < 8 ? '0' : '1.5px dashed rgba(255,255,255,.55)'
+    }));
+    const history = [
+      { badge: '+2', what: 'ختمان (الخميس) · أحمد', when: 'اليوم 10:42', tint: '#E1E5DE', ink: '#1F2A22' },
+      { badge: '+1', what: 'ختم · سلمى', when: '30 ديسمبر', tint: '#E1E5DE', ink: '#1F2A22' },
+      { badge: '+1', what: 'صديقه •• 1143 زار أول مرة', when: '28 ديسمبر', tint: '#DCEEF2', ink: '#1F6F86' },
+      { badge: '★', what: 'استخدم مكافأة · أحمد', when: '20 ديسمبر', tint: '#F8ECD4', ink: '#7A4E00' },
+      { badge: '−1', what: 'تراجع عن ختم · أحمد', when: '18 ديسمبر', tint: '#EEEFEA', ink: '#545D52' }
+    ];
+    return { dots, history };
+  }
+}
+</script>
+</body>
+</html>

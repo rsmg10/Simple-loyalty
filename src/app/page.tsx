@@ -6,8 +6,9 @@ import LanguageToggle from "@/components/LanguageToggle";
 import LoyaltyCard from "@/components/LoyaltyCard";
 import { markRedemptionsSeen, useOwnCard } from "@/lib/card-store";
 import { useShopConfig } from "@/lib/shop-config";
+import { motion } from "@/design/tokens";
 
-const CELEBRATION_DURATION_MS = 2200;
+const CELEBRATION_DURATION_MS = motion.celebrationMs;
 
 export default function Home() {
   const { t } = useI18n();

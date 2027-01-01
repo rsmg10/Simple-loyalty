@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Setup: who stamps</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F2A22}a:hover{color:#141B16}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #EEEFEA; color: #1A221C; font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; display: flex; flex-direction: column; gap: 16px; padding: 52px 18px 24px; overflow: hidden">
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #545D52; font-weight: 600">
+      <a href="SetupReward.dc.html" style="display: flex; align-items: center; gap: 4px; min-height: 32px; color: #545D52; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"></path></svg>رجوع</a>
+      <span>الخطوة 4 من 5</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+      <span style="height: 5px; border-radius: 5px; background: #1F2A22; display: block"></span><span style="height: 5px; border-radius: 5px; background: #1F2A22; display: block"></span><span style="height: 5px; border-radius: 5px; background: #1F2A22; display: block"></span><span style="height: 5px; border-radius: 5px; background: #1F2A22; display: block"></span><span style="height: 5px; border-radius: 5px; background: #DCDFD6; display: block"></span>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <h1 style="margin: 0; font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.2">من يختم عند الكاشير؟</h1>
+    <p style="margin: 0; font-size: 14px; color: #545D52">كل عامل له رقم سري خاص، فتعرف من أضاف كل ختم.</p>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 20px; background: #FFFFFF">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <span style="font-weight: 600; font-size: 15px">رقمك السري كمدير</span>
+      <span style="font-size: 12px; color: #545D52">يفتح كل شيء</span>
+    </div>
+    <div dir="ltr" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+      <span style="height: 56px; border-radius: 14px; border: 2px solid #1F2A22; display: grid; place-items: center; font-size: 26px">•</span>
+      <span style="height: 56px; border-radius: 14px; border: 2px solid #1F2A22; display: grid; place-items: center; font-size: 26px">•</span>
+      <span style="height: 56px; border-radius: 14px; border: 2px solid #1F2A22; display: grid; place-items: center; font-size: 26px">•</span>
+      <span style="height: 56px; border-radius: 14px; border: 2px solid #DCDFD6; display: grid; place-items: center; font-size: 26px; color: #B9BFB2">_</span>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 0; padding: 6px 14px; border-radius: 20px; background: #FFFFFF">
+    <span style="font-weight: 600; font-size: 15px; padding: 8px 0">العمّال</span>
+    <sc-for list="{{staff}}" as="p" hint-placeholder-count="2">
+      <div style="display: flex; align-items: center; gap: 10px; min-height: 60px; border-top: 1px solid #EEEFEA">
+        <span style="width: 36px; height: 36px; border-radius: 50%; background: #F8ECD4; color: #5C3D00; display: grid; place-items: center; font-weight: 700; flex: none">{{p.initial}}</span>
+        <div style="display: flex; flex-direction: column; flex-grow: 1">
+          <span style="font-weight: 600">{{p.name}}</span>
+          <span style="font-size: 12px; color: #545D52">رقمه السري <b dir="ltr" style="font-family: 'IBM Plex Mono', monospace; color: #1A221C; letter-spacing: .12em">{{p.pin}}</b></span>
+        </div>
+        <button style="height: 40px; padding: 0 12px; border-radius: 12px; border: 0; background: #DCEEF2; color: #1F6F86; font: inherit; font-size: 13px; font-weight: 700">أرسله له</button>
+      </div>
+    </sc-for>
+    <button onClick="{{add}}" style="display: flex; align-items: center; gap: 10px; min-height: 56px; border: 0; border-top: 1px solid #EEEFEA; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: #1F2A22; cursor: pointer">
+      <span style="width: 36px; height: 36px; border-radius: 50%; border: 2px dashed #1F2A22; display: grid; place-items: center; font-size: 20px">+</span>
+      أضف عاملاً
+    </button>
+  </div>
+
+  <p style="margin: 0; font-size: 12px; color: #545D52; line-height: 1.6">العامل يستطيع الختم واستخدام المكافآت والتراجع خلال 10 دقائق. لا يرى أرقام الزبائن ولا يغيّر الإعدادات.</p>
+
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 6px">
+    <a href="SetupReady.dc.html" style="display: flex; align-items: center; justify-content: center; height: 58px; border-radius: 18px; background: #1F2A22; color: #FFFFFF; font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 18px; text-decoration: none">التالي</a>
+    <a href="SetupReady.dc.html" style="display: flex; align-items: center; justify-content: center; height: 40px; color: #545D52; font-size: 14px; text-decoration: none">سأضيفهم لاحقاً</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { count: 2 }; }
+  renderVals() {
+    const people = [
+      { name: 'أحمد', initial: 'أ', pin: '4821' },
+      { name: 'سلمى', initial: 'س', pin: '7305' },
+      { name: 'عامل جديد', initial: '؟', pin: '2964' }
+    ];
+    return {
+      staff: people.slice(0, this.state.count),
+      add: () => this.setState({ count: Math.min(3, this.state.count + 1) })
+    };
+  }
+}
+</script>
+</body>
+</html>

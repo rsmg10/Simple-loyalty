@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Staff: add stamps</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F2A22}a:hover{color:#141B16}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #EEEFEA; color: #1A221C; font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; display: flex; flex-direction: column; gap: 12px; padding: 52px 16px 20px; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <a href="StaffScan.dc.html" aria-label="رجوع" style="width: 44px; height: 44px; border-radius: 14px; background: #FFFFFF; color: #1A221C; display: grid; place-items: center; text-decoration: none">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"></path></svg>
+    </a>
+    <div style="display: flex; flex-direction: column; flex-grow: 1">
+      <span dir="ltr" style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 22px; text-align: right">•• 5521</span>
+      <span style="font-size: 12px; color: #545D52">الزيارة 14 · آخر زيارة قبل يومين</span>
+    </div>
+    <span style="padding: 5px 10px; border-radius: 999px; background: #DCEEF2; color: #1F6F86; font-size: 12px; font-weight: 700">زبون دائم</span>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: #F8ECD4; color: #5C3D00; font-size: 14px; font-weight: 600">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16M5 21v-7h14v7M5 17c2 1 3.5 1 5 0s3-1 5 0 3 1 4 0"></path><path d="M12 14v-3M12 8.5c-1-1-1-2.2 0-3.5 1 1.3 1 2.5 0 3.5Z"></path></g></svg>
+    عيد ميلاده اليوم: مشروب هدية متاح
+  </div>
+
+  <div style="border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 18px 30px -22px rgba(26,34,28,.5)">
+    <div style="position: relative; background: #1F2A22; color: #FFFFFF; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 10px">
+      <svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .12"><defs><pattern id="zl-staff" width="44" height="44" patternUnits="userSpaceOnUse"><g fill="none" stroke="#FFFFFF" stroke-width="1.2"><rect x="12" y="12" width="20" height="20"></rect><rect x="12" y="12" width="20" height="20" transform="rotate(45 22 22)"></rect></g></pattern></defs><rect width="100%" height="100%" fill="url(#zl-staff)"></rect></svg>
+      <div style="position: relative; display: flex; justify-content: space-between; align-items: baseline">
+        <span style="font-size: 13px; opacity: .85">بعد هذه الزيارة</span>
+        <span dir="ltr" style="font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 30px; line-height: 1">{{after}}<span style="font-size: 16px; opacity: .65"> / 10</span></span>
+      </div>
+      <div style="position: relative; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px">
+        <sc-for list="{{stamps}}" as="s" hint-placeholder-count="10">
+          <div style="aspect-ratio: 1; display: grid; place-items: center">
+            <sc-if value="{{s.on}}" hint-placeholder-val="{{true}}">
+              <svg viewBox="0 0 48 48" aria-hidden="true" style="width: 100%; transform: rotate({{s.rot}}deg)"><circle cx="24" cy="24" r="23" fill="{{s.fill}}"></circle><circle cx="24" cy="24" r="18.5" fill="none" stroke="#241500" stroke-opacity=".38" stroke-width="1.6" stroke-dasharray="2.4 2.4"></circle><text x="24" y="31" text-anchor="middle" font-family="Readex Pro, sans-serif" font-weight="700" font-size="19" fill="#241500">ن</text></svg>
+            </sc-if>
+            <sc-if value="{{s.off}}" hint-placeholder-val="{{false}}">
+              <span style="width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%; border: 1.5px dashed rgba(255,255,255,.5); display: block"></span>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="background: #E0A43A; color: #241500; padding: 8px 14px; font-size: 13px; display: flex; justify-content: space-between">
+      <span><b>كابتشينو مجاني</b> عند 10</span><span>باقي {{left}}</span>
+    </div>
+  </div>
+
+  <div style="display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; border-radius: 18px; padding: 8px">
+    <button onClick="{{dec}}" aria-label="ختم أقل" style="width: 60px; height: 60px; border-radius: 14px; border: 0; background: #EEEFEA; font-size: 30px; color: #1A221C; cursor: pointer">−</button>
+    <div style="display: flex; flex-direction: column; align-items: center">
+      <span style="font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 36px; line-height: 1">{{count}}</span>
+      <span style="font-size: 12px; color: #545D52">{{countNote}}</span>
+    </div>
+    <button onClick="{{inc}}" aria-label="ختم أكثر" style="width: 60px; height: 60px; border-radius: 14px; border: 0; background: #EEEFEA; font-size: 30px; color: #1A221C; cursor: pointer">+</button>
+  </div>
+
+  <a href="StaffReward.dc.html" style="display: flex; align-items: center; justify-content: center; height: 84px; border-radius: 22px; background: #E0A43A; color: #241500; font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 23px; text-decoration: none; box-shadow: 0 14px 24px -14px rgba(122,78,0,.6)">{{buttonLabel}}</a>
+
+  <button style="height: 54px; border-radius: 16px; border: 2px solid #E0A43A; background: #FFFFFF; color: #5C3D00; font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 16px">قدّم مشروب عيد الميلاد</button>
+
+  <span style="margin-top: auto; text-align: center; font-size: 12px; color: #545D52">كل ختم يُسجّل باسم أحمد · يمكن التراجع خلال 10 دقائق</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { count: 2 }; }
+  renderVals() {
+    const have = 8;
+    const count = this.state.count;
+    const after = Math.min(10, have + count);
+    const rots = [-12, 9, -4, 6, -9, 11, -3, 8, -7, 4];
+    const stamps = rots.map((rot, i) => ({
+      rot, on: i < after, off: i >= after, fill: i >= have && i < after ? '#FFFFFF' : '#E0A43A'
+    }));
+    const words = ['', 'ختماً', 'ختمين', '3 أختام'];
+    return {
+      count, after, left: 10 - after, stamps,
+      countNote: count === 2 ? 'مضاعف اليوم' : 'أختام',
+      buttonLabel: 'أضف ' + (count === 1 ? 'ختماً' : words[count] || count + ' أختام') + (after >= 10 ? ' وقدّم المكافأة' : ''),
+      dec: () => this.setState({ count: Math.max(1, count - 1) }),
+      inc: () => this.setState({ count: Math.min(3, count + 1) })
+    };
+  }
+}
+</script>
+</body>
+</html>

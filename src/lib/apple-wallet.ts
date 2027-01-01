@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { PKPass } from "passkit-generator";
+import { rawColors, toRgbString } from "../design/tokens";
 
 export type ApplePassInput = {
   cardId: string;
@@ -53,8 +54,8 @@ export async function generateApplePass(input: ApplePassInput): Promise<Buffer> 
       serialNumber: input.cardId,
       description: `${input.shopName} loyalty card`,
       organizationName: input.shopName,
-      backgroundColor: "rgb(10, 10, 10)",
-      foregroundColor: "rgb(255, 250, 240)",
+      backgroundColor: toRgbString(rawColors.walletPassBackground),
+      foregroundColor: toRgbString(rawColors.walletPassForeground),
     },
   );
 

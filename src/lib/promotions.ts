@@ -1,8 +1,9 @@
+import { product } from "../config/product";
 // Mirrors the promotion rules applied inside stamp_card (migration 0005),
 // so pages can say "double stamps today" before anyone is stamped.
 
 export const WEEKDAYS = [0, 1, 2, 3, 4, 5, 6] as const; // 0 = Sunday, as Postgres' extract(dow)
-export const MAX_WELCOME_BONUS = 3;
+export const MAX_WELCOME_BONUS = product.promotions.maxWelcomeBonus;
 
 // The weekday in the shop's own timezone — a café in Tripoli at 1am is
 // already on the next day even if the server's clock isn't.

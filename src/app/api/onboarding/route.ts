@@ -5,10 +5,11 @@ import { parseJsonBody } from "@/lib/parse-json-body";
 import { getShopByOwnerUserId } from "@/lib/shop-repo";
 import { getSupabaseAdmin } from "@/lib/supabase";
 import { isValidSlug } from "@/lib/tenant";
+import { product } from "@/config/product";
 
 export const dynamic = "force-dynamic";
 
-const DEFAULT_STAMPS_REQUIRED = 9;
+const DEFAULT_STAMPS_REQUIRED = product.stamps.defaultRequired;
 
 function redirectUrlFor(slug: string | null): string {
   return `https://${slug ?? ""}.${process.env.APP_ROOT_DOMAIN}/setup`;

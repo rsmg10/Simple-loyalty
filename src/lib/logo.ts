@@ -1,8 +1,9 @@
+import { product } from "../config/product";
 // Café logos are small images stored in the database as data URLs (the
 // setup page shrinks them to 256px before upload) — no separate file
 // storage to run. Served by /api/shop/logo.
 
-export const MAX_LOGO_BYTES = 150 * 1024;
+export const MAX_LOGO_BYTES = product.branding.maxLogoBytes;
 const DATA_URL = /^data:(image\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/]+={0,2})$/;
 
 export function parseLogoDataUrl(value: unknown): { contentType: string; bytes: Buffer } | null {

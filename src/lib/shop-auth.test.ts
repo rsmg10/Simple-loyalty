@@ -22,6 +22,7 @@ function makeShop(overrides: Partial<Shop> = {}): Shop {
     slug: null,
     rewardName: null,
     brandColor: null,
+    accentColor: null,
     logoUpdatedAt: null,
     welcomeBonus: 0,
     doubleStampWeekdays: [],

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Bring back quiet regulars</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F2A22}a:hover{color:#141B16}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #EEEFEA; color: #1A221C; font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; display: flex; flex-direction: column; gap: 14px; padding: 52px 16px 20px; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <a href="/OwnerToday.dc.html" aria-label="رجوع" style="width: 44px; height: 44px; border-radius: 14px; background: #FFFFFF; color: #1A221C; display: grid; place-items: center; text-decoration: none">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"></path></svg>
+    </a>
+    <div style="display: flex; flex-direction: column">
+      <span style="font-size: 12px; font-weight: 600; color: #1F2A22">حملة واتساب</span>
+      <h1 style="margin: 0; font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 22px">ارجع لنا</h1>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; font-weight: 600; color: #545D52">لمن؟</span>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <sc-for list="{{segments}}" as="g" hint-placeholder-count="3">
+        <button onClick="{{g.pick}}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: {{g.border}}; background: {{g.bg}}; color: {{g.fg}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{g.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; font-weight: 600; color: #545D52">العرض (اختياري)</span>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{offers}}" as="o" hint-placeholder-count="3">
+        <button onClick="{{o.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; border-radius: 16px; border: {{o.border}}; background: {{o.bg}}; color: #1A221C; font: inherit; font-size: 15px; font-weight: 500; text-align: right; cursor: pointer">
+          <span style="width: 22px; height: 22px; border-radius: 50%; border: {{o.ring}}; box-sizing: border-box; flex: none"></span>
+          <span style="flex-grow: 1">{{o.label}}</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; font-weight: 600; color: #545D52">الرسالة، من واتساب هاتفك</span>
+    <div style="align-self: flex-start; max-width: 92%; padding: 12px 14px; border-radius: 16px 16px 16px 4px; background: #DCEEF2; color: #0B2A33; font-size: 15px; line-height: 1.6">{{message}}</div>
+  </div>
+
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 16px; background: #FFFFFF; font-size: 13px; color: #3F483F">
+      <span style="width: 8px; height: 8px; border-radius: 50%; background: #1F6F86; flex: none"></span>
+      <span>المرة الماضية: راسلت 12، <b style="color: #1A221C">رجع 5</b> خلال أسبوع</span>
+    </div>
+    <button style="height: 58px; border-radius: 18px; border: 0; background: #1F6F86; color: #FFFFFF; font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 17px; display: flex; align-items: center; justify-content: center; gap: 10px">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"></path></svg>
+      {{sendLabel}}
+    </button>
+    <span style="font-size: 12px; color: #545D52; text-align: center">يفتح واتساب والرسالة جاهزة. أنت تضغط إرسال لكل زبون.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { offer: 'double', seg: 'quiet' }; }
+  renderVals() {
+    const segs = [
+      { id: 'quiet', label: 'غائبون 30+ يوماً · 14', n: 14 },
+      { id: 'close', label: 'ختم واحد على المكافأة · 4', n: 4 },
+      { id: 'reward', label: 'مكافأة تنتظرهم · 2', n: 2 }
+    ];
+    const segments = segs.map((g) => {
+      const on = g.id === this.state.seg;
+      return { ...g, border: on ? '0' : '1px solid #DCDFD6', bg: on ? '#1A221C' : '#FFFFFF', fg: on ? '#FFFFFF' : '#545D52', pick: () => this.setState({ seg: g.id }) };
+    });
+    const list = [
+      { id: 'double', label: 'ختمان على كل زيارة هذا الأسبوع', msg: 'اشتقنا لك في مقهى النخلة! هذا الأسبوع كل قهوة بختمين على بطاقتك. نراك قريباً.' },
+      { id: 'pastry', label: 'قطعة معجنات مجاناً مع القهوة', msg: 'اشتقنا لك في مقهى النخلة! مع قهوتك القادمة قطعة معجنات مجاناً. نراك قريباً.' },
+      { id: 'none', label: 'بدون عرض، سلام فقط', msg: 'اشتقنا لك في مقهى النخلة! مرّ علينا متى ما سنحت لك الفرصة.' }
+    ];
+    const offers = list.map((o) => {
+      const on = o.id === this.state.offer;
+      return { label: o.label, border: on ? '2px solid #1F2A22' : '1px solid #DCDFD6', bg: on ? '#F1F3EE' : '#FFFFFF', ring: on ? '7px solid #1F2A22' : '2px solid #B9BFB2', pick: () => this.setState({ offer: o.id }) };
+    });
+    const n = segs.find((g) => g.id === this.state.seg).n;
+    return { segments, offers, message: list.find((o) => o.id === this.state.offer).msg, sendLabel: 'أرسل إلى ' + n + '، واحداً واحداً' };
+  }
+}
+</script>
+</body>
+</html>

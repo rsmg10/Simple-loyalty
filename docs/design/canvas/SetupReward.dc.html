@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Setup: the reward</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F2A22}a:hover{color:#141B16}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #EEEFEA; color: #1A221C; font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; display: flex; flex-direction: column; gap: 16px; padding: 52px 18px 24px; overflow: hidden">
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #545D52; font-weight: 600">
+      <a href="SetupBrand.dc.html" style="display: flex; align-items: center; gap: 4px; min-height: 32px; color: #545D52; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"></path></svg>رجوع</a>
+      <span>الخطوة 3 من 5</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+      <span style="height: 5px; border-radius: 5px; background: #1F2A22; display: block"></span><span style="height: 5px; border-radius: 5px; background: #1F2A22; display: block"></span><span style="height: 5px; border-radius: 5px; background: #1F2A22; display: block"></span><span style="height: 5px; border-radius: 5px; background: #DCDFD6; display: block"></span><span style="height: 5px; border-radius: 5px; background: #DCDFD6; display: block"></span>
+    </div>
+  </div>
+
+  <h1 style="margin: 0; font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.2">ماذا يربح زبونك؟</h1>
+
+  <div style="border-radius: 22px; overflow: hidden; box-shadow: 0 20px 34px -22px rgba(26,34,28,.55)">
+    <div style="position: relative; background: #1F2A22; color: #FFFFFF; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+      <svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .13"><defs><pattern id="zl-rew" width="44" height="44" patternUnits="userSpaceOnUse"><g fill="none" stroke="#FFFFFF" stroke-width="1.2"><rect x="12" y="12" width="20" height="20"></rect><rect x="12" y="12" width="20" height="20" transform="rotate(45 22 22)"></rect></g></pattern></defs><rect width="100%" height="100%" fill="url(#zl-rew)"></rect></svg>
+      <div style="position: relative; display: flex; justify-content: space-between; font-size: 13px"><span style="opacity: .85">معاينة البطاقة</span><b dir="ltr">{{welcomeCount}} / {{n}}</b></div>
+      <div style="position: relative; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px">
+        <sc-for list="{{dots}}" as="d" hint-placeholder-count="10">
+          <span style="aspect-ratio: 1; border-radius: 50%; display: block; box-sizing: border-box; background: {{d.bg}}; border: {{d.border}}"></span>
+        </sc-for>
+      </div>
+    </div>
+    <div style="background: #E0A43A; color: #241500; padding: 8px 16px; font-size: 14px"><b>{{reward}}</b> عند {{n}} أختام</div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <label for="reward-name" style="font-size: 13px; font-weight: 600; color: #545D52">المكافأة</label>
+    <input id="reward-name" value="{{reward}}" style="height: 54px; border-radius: 16px; border: 1.5px solid #DCDFD6; background: #FFFFFF; padding: 0 16px; font: inherit; font-size: 17px; color: #1A221C">
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <sc-for list="{{ideas}}" as="i" hint-placeholder-count="3">
+        <button onClick="{{i.pick}}" style="height: 36px; padding: 0 12px; border-radius: 999px; border: {{i.border}}; background: {{i.bg}}; color: #1A221C; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{i.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 14px; border-radius: 18px; background: #FFFFFF">
+    <div style="display: flex; flex-direction: column; flex-grow: 1">
+      <span style="font-weight: 600; font-size: 15px">عدد الأختام</span>
+      <span style="font-size: 12px; color: #545D52">الأكثر شيوعاً بين 8 و12</span>
+    </div>
+    <button onClick="{{dec}}" aria-label="أقل" style="width: 46px; height: 46px; border-radius: 12px; border: 0; background: #EEEFEA; font-size: 24px; color: #1A221C; cursor: pointer">−</button>
+    <span style="min-width: 36px; text-align: center; font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 26px">{{n}}</span>
+    <button onClick="{{inc}}" aria-label="أكثر" style="width: 46px; height: 46px; border-radius: 12px; border: 0; background: #EEEFEA; font-size: 24px; color: #1A221C; cursor: pointer">+</button>
+  </div>
+
+  <button onClick="{{toggleWelcome}}" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; border: 0; background: #FFFFFF; font: inherit; color: #1A221C; text-align: right; cursor: pointer">
+    <div style="display: flex; flex-direction: column; flex-grow: 1">
+      <span style="font-weight: 600; font-size: 15px">ختمان هدية عند التسجيل</span>
+      <span style="font-size: 12px; color: #545D52">البطاقة تبدأ وفيها تقدّم، فيرجع الزبون ليكملها</span>
+    </div>
+    <span style="width: 52px; height: 32px; border-radius: 999px; background: {{toggleBg}}; position: relative; flex: none; display: block">
+      <span style="position: absolute; top: 3px; right: {{knobRight}}; width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; display: block; box-shadow: 0 1px 3px rgba(0,0,0,.3)"></span>
+    </span>
+  </button>
+
+  <a href="SetupStaff.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; height: 58px; border-radius: 18px; background: #1F2A22; color: #FFFFFF; font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 18px; text-decoration: none">التالي</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { n: 10, reward: 'كابتشينو مجاني', welcome: true }; }
+  renderVals() {
+    const s = this.state;
+    const gift = s.welcome ? 2 : 0;
+    const dots = Array.from({ length: s.n }, (_, i) => ({
+      bg: i < gift ? '#E0A43A' : 'transparent',
+      border: i < gift ? '0' : '1.5px dashed rgba(255,255,255,.55)'
+    }));
+    const ideas = ['كابتشينو مجاني', 'أي مشروب مجاناً', 'قطعة حلوى مجانية'].map((label) => ({
+      label,
+      border: label === s.reward ? '2px solid #1F2A22' : '1px solid #DCDFD6',
+      bg: label === s.reward ? '#E1E5DE' : '#FFFFFF',
+      pick: () => this.setState({ reward: label })
+    }));
+    return {
+      n: s.n, reward: s.reward, dots, ideas, welcomeCount: gift,
+      toggleBg: s.welcome ? '#1F6F86' : '#B9BFB2',
+      knobRight: s.welcome ? '23px' : '3px',
+      dec: () => this.setState({ n: Math.max(5, s.n - 1) }),
+      inc: () => this.setState({ n: Math.min(16, s.n + 1) }),
+      toggleWelcome: () => this.setState({ welcome: !s.welcome })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -17,6 +17,7 @@ import {
   type CardRecord,
 } from "@/lib/card-store";
 import { useShopConfig } from "@/lib/shop-config";
+import { rawColors } from "@/design/tokens";
 
 type ScanState =
   | { status: "scanning" }
@@ -370,7 +371,7 @@ export default function StampScanner() {
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path
                 d="M4 10.5L8 14.5L16 5.5"
-                stroke={state.rewardsEarned > 0 || state.kind === "redeem" ? "#0a0a0a" : "#fffaf0"}
+                stroke={state.rewardsEarned > 0 || state.kind === "redeem" ? rawColors.strokeOnLight : rawColors.strokeOnDark}
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"

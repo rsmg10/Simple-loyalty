@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Setup: type of shop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F2A22}a:hover{color:#141B16}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #EEEFEA; color: #1A221C; font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; display: flex; flex-direction: column; gap: 18px; padding: 52px 18px 24px; overflow: hidden">
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #545D52; font-weight: 600">
+      <span>الخطوة 1 من 5</span>
+      <span>إعداد المحل</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+      <span style="height: 5px; border-radius: 5px; background: #1F2A22; display: block"></span><span style="height: 5px; border-radius: 5px; background: #DCDFD6; display: block"></span><span style="height: 5px; border-radius: 5px; background: #DCDFD6; display: block"></span><span style="height: 5px; border-radius: 5px; background: #DCDFD6; display: block"></span><span style="height: 5px; border-radius: 5px; background: #DCDFD6; display: block"></span>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <h1 style="margin: 0; font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">ما نوع محلك؟</h1>
+    <p style="margin: 0; font-size: 15px; color: #545D52">نجهّز لك المكافأة والكلمات المناسبة. يمكنك تغيير كل شيء لاحقاً.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+    <sc-for list="{{types}}" as="t" hint-placeholder-count="6">
+      <button onClick="{{t.pick}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; min-height: 124px; border-radius: 20px; border: {{t.border}}; background: {{t.bg}}; color: #1A221C; font: inherit; text-align: right; cursor: pointer">
+        <span style="width: 44px; height: 44px; border-radius: 14px; background: {{t.iconBg}}; color: {{t.iconFg}}; display: grid; place-items: center">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="{{t.d}}"></path></svg>
+        </span>
+        <span style="font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 16px">{{t.name}}</span>
+        <span style="font-size: 12px; color: #545D52">{{t.example}}</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <a href="SetupBrand.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; height: 58px; border-radius: 18px; background: #1F2A22; color: #FFFFFF; font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 18px; text-decoration: none">التالي</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { pick: 'cafe' }; }
+  renderVals() {
+    const list = [
+      { id: 'cafe', name: 'مقهى', example: 'مثال: كابتشينو مجاني', d: 'M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6ZM17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3.5c-.8 1 .8 2 0 3M12 3.5c-.8 1 .8 2 0 3' },
+      { id: 'sweets', name: 'حلويات ومخبز', example: 'مثال: قطعة حلوى مجانية', d: 'M4 21h16M5 21v-7h14v7M5 17c2 1 3.5 1 5 0s3-1 5 0 3 1 4 0M12 14v-3M12 8.5c-1-1-1-2.2 0-3.5 1 1.3 1 2.5 0 3.5Z' },
+      { id: 'juice', name: 'عصائر', example: 'مثال: عصير مجاني', d: 'M7 8h10l-1.5 13h-7ZM10 8l1-5h3M7.5 12h9' },
+      { id: 'barber', name: 'حلاقة وصالون', example: 'مثال: حلاقة مجانية', d: 'M8.5 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM8.5 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM8 7.5 20 17M8 16.5 20 7' },
+      { id: 'food', name: 'مطعم', example: 'مثال: وجبة مجانية', d: 'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z' },
+      { id: 'other', name: 'محل آخر', example: 'اكتب مكافأتك بنفسك', d: 'M4 9l1.5-5h13L20 9M4 9h16v11H4zM10 20v-5h4v5' }
+    ];
+    const types = list.map((t) => {
+      const on = t.id === this.state.pick;
+      return {
+        ...t,
+        border: on ? '2px solid #1F2A22' : '1.5px solid transparent',
+        bg: on ? '#FFFFFF' : '#FFFFFF',
+        iconBg: on ? '#1F2A22' : '#EEEFEA',
+        iconFg: on ? '#FFFFFF' : '#1F2A22',
+        pick: () => this.setState({ pick: t.id })
+      };
+    });
+    return { types };
+  }
+}
+</script>
+</body>
+</html>

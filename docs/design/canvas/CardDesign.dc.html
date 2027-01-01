@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Card colours and design</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F2A22}a:hover{color:#141B16}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #EEEFEA; color: #1A221C; font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; display: flex; flex-direction: column; gap: 12px; padding: 52px 16px 20px; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <a href="ShopHub.dc.html" aria-label="رجوع" style="width: 44px; height: 44px; border-radius: 14px; background: #FFFFFF; color: #1A221C; display: grid; place-items: center; text-decoration: none">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"></path></svg>
+    </a>
+    <h1 style="margin: 0; font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 22px; flex-grow: 1">ألوان المحل</h1>
+    <span style="font-size: 12px; color: #1F6F86; font-weight: 600">يُحفظ تلقائياً</span>
+  </div>
+
+  <div style="border-radius: 22px; overflow: hidden; box-shadow: 0 18px 30px -22px rgba(26,34,28,.55)">
+    <div style="position: relative; background: {{brand}}; color: {{onBrand}}; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+      <svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .12"><defs><pattern id="zl-design" width="44" height="44" patternUnits="userSpaceOnUse"><g fill="none" stroke="{{onBrand}}" stroke-width="1.2"><rect x="12" y="12" width="20" height="20"></rect><rect x="12" y="12" width="20" height="20" transform="rotate(45 22 22)"></rect></g></pattern></defs><rect width="100%" height="100%" fill="url(#zl-design)"></rect></svg>
+      <div style="position: relative; display: flex; align-items: center; gap: 10px">
+        <span style="width: 32px; height: 32px; border-radius: 50%; background: {{onBrand}}; color: {{brand}}; display: grid; place-items: center; font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 14px">ن</span>
+        <span style="font-family: 'Readex Pro', sans-serif; font-weight: 600; flex-grow: 1">مقهى النخلة</span>
+        <b dir="ltr" style="font-family: 'Readex Pro', sans-serif; font-size: 20px">4 / 10</b>
+      </div>
+      <div style="position: relative; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px">
+        <sc-for list="{{stamps}}" as="s" hint-placeholder-count="10">
+          <div style="aspect-ratio: 1; display: grid; place-items: center">
+            <sc-if value="{{s.on}}" hint-placeholder-val="{{true}}">
+              <svg viewBox="0 0 48 48" aria-hidden="true" style="width: 100%; transform: rotate({{s.rot}}deg)"><circle cx="24" cy="24" r="23" fill="{{accent}}"></circle><circle cx="24" cy="24" r="18.5" fill="none" stroke="{{onAccent}}" stroke-opacity=".38" stroke-width="1.6" stroke-dasharray="2.4 2.4"></circle><text x="24" y="31" text-anchor="middle" font-family="Readex Pro, sans-serif" font-weight="700" font-size="19" fill="{{onAccent}}">ن</text></svg>
+            </sc-if>
+            <sc-if value="{{s.off}}" hint-placeholder-val="{{false}}">
+              <span style="width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%; border: 1.5px dashed {{onBrand}}; opacity: .5; display: block"></span>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="background: {{accent}}; color: {{onAccent}}; padding: 8px 16px; font-size: 13px; font-weight: 600; display: flex; justify-content: space-between"><span>كابتشينو مجاني عند 10</span><span>معاينة</span></div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; font-weight: 600; color: #545D52">اختر ألواناً جاهزة</span>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{presets}}" as="p" hint-placeholder-count="6">
+        <button onClick="{{p.pick}}" aria-pressed="{{p.pressed}}" style="display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 10px; border-radius: 14px; border: {{p.border}}; background: #FFFFFF; color: #1A221C; font: inherit; text-align: right; cursor: pointer">
+          <span style="display: flex; flex: none" aria-hidden="true">
+            <span style="width: 22px; height: 22px; border-radius: 50%; background: {{p.brand}}; display: block"></span>
+            <span style="width: 22px; height: 22px; border-radius: 50%; background: {{p.accent}}; margin-inline-start: -7px; box-shadow: 0 0 0 2px #FFFFFF; display: block"></span>
+          </span>
+          <span style="display: flex; flex-direction: column; min-width: 0">
+            <span style="font-size: 13px; font-weight: 600">{{p.name}}</span>
+            <sc-if value="{{p.isDefault}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; color: #545D52">الافتراضي</span></sc-if>
+          </span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 18px; background: #FFFFFF; border: {{customBorder}}">
+    <span style="font-size: 13px; font-weight: 600">ألوانك الخاصة</span>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <button onClick="{{cycleBrand}}" style="display: flex; align-items: center; gap: 8px; min-height: 44px; border: 0; background: transparent; font: inherit; font-size: 13px; color: #1A221C; text-align: right; cursor: pointer; padding: 0">
+        <span style="width: 40px; height: 32px; border-radius: 8px; background: {{brand}}; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); display: block; flex: none"></span>البطاقة والأزرار
+      </button>
+      <button onClick="{{cycleAccent}}" style="display: flex; align-items: center; gap: 8px; min-height: 44px; border: 0; background: transparent; font: inherit; font-size: 13px; color: #1A221C; text-align: right; cursor: pointer; padding: 0">
+        <span style="width: 40px; height: 32px; border-radius: 8px; background: {{accent}}; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); display: block; flex: none"></span>الأختام والمكافآت
+      </button>
+    </div>
+    <span style="font-size: 12px; color: #545D52; line-height: 1.5">ألوان الكتابة تتعدّل تلقائياً لتبقى واضحة على أي لون تختاره.</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; border-radius: 18px; background: #FFFFFF; padding: 0 14px">
+    <div style="display: flex; align-items: center; gap: 10px; min-height: 54px">
+      <span style="flex-grow: 1; font-size: 14px; font-weight: 600">شكل الختم</span>
+      <span style="font-size: 13px; color: #545D52">أول حرف من الاسم</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; min-height: 54px; border-top: 1px solid #EEEFEA">
+      <span style="flex-grow: 1; font-size: 14px; font-weight: 600">تحديث تلقائي في محفظة الآيفون</span>
+      <span style="padding: 4px 10px; border-radius: 999px; background: #DCEEF2; color: #1F6F86; font-size: 12px; font-weight: 700">جاهز</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { preset: 'palmNight', brand: null, accent: null }; }
+  renderVals() {
+    const list = [
+      { id: 'palmNight', name: 'ليل النخيل', brand: '#1F2A22', accent: '#E0A43A', isDefault: true },
+      { id: 'oliveGrove', name: 'بستان الزيتون', brand: '#33563A', accent: '#D08A2E', isDefault: false },
+      { id: 'medinaCobalt', name: 'أزرق المدينة', brand: '#2348C9', accent: '#F4B321', isDefault: false },
+      { id: 'seaTeal', name: 'البحر والمرجان', brand: '#0E6B6B', accent: '#F27A5E', isDefault: false },
+      { id: 'indigoDate', name: 'النيلي والتمر', brand: '#2E3A8C', accent: '#D9962E', isDefault: false },
+      { id: 'wine', name: 'العنابي والذهبي', brand: '#8A2E4E', accent: '#E0A43A', isDefault: false }
+    ];
+    const s = this.state;
+    const cur = list.find((p) => p.id === s.preset);
+    const brand = s.brand || (cur ? cur.brand : '#1F2A22');
+    const accent = s.accent || (cur ? cur.accent : '#E0A43A');
+    const lum = (h) => {
+      const n = parseInt(h.slice(1), 16);
+      const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+      return 0.2126 * f((n >> 16) & 255) + 0.7152 * f((n >> 8) & 255) + 0.0722 * f(n & 255);
+    };
+    const on = (h) => (1.05 / (lum(h) + 0.05) >= (lum(h) + 0.05) / (lum('#1A221C') + 0.05) ? '#FFFFFF' : '#1A221C');
+    const presets = list.map((p) => {
+      const selected = !s.brand && !s.accent && p.id === s.preset;
+      return { ...p, pressed: selected ? 'true' : 'false', border: selected ? '2px solid #1A221C' : '1px solid #DCDFD6',
+        pick: () => this.setState({ preset: p.id, brand: null, accent: null }) };
+    });
+    const customBrands = ['#5A3A22', '#0F7A5A', '#B0413E', '#F2EBDD'];
+    const customAccents = ['#F2B233', '#7CC3D4', '#E8B4C8', '#A7B83F'];
+    const next = (arr, v) => arr[(arr.indexOf(v) + 1) % arr.length];
+    const rots = [-12, 9, -4, 6, -9, 11, -3, 8, -7, 4];
+    return {
+      brand, accent, onBrand: on(brand), onAccent: on(accent), presets,
+      customBorder: s.brand || s.accent ? '2px solid #1A221C' : '1px solid #DCDFD6',
+      stamps: rots.map((rot, i) => ({ rot, on: i < 4, off: i >= 4 })),
+      cycleBrand: () => this.setState({ brand: next(customBrands, s.brand) }),
+      cycleAccent: () => this.setState({ accent: next(customAccents, s.accent) })
+    };
+  }
+}
+</script>
+</body>
+</html>

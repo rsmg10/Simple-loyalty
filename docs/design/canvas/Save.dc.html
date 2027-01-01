@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Save the card to the phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F2A22}a:hover{color:#141B16}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #1A221C; color: #1A221C; font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; display: flex; flex-direction: column; overflow: hidden; position: relative">
+  <div aria-hidden="true" style="margin: 110px 34px 0; border-radius: 24px; overflow: hidden; opacity: .55; rotate: -2deg">
+    <div style="position: relative; height: 150px; background: #1F2A22">
+      <svg style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .14"><defs><pattern id="zl-save" width="44" height="44" patternUnits="userSpaceOnUse"><g fill="none" stroke="#FFFFFF" stroke-width="1.2"><rect x="12" y="12" width="20" height="20"></rect><rect x="12" y="12" width="20" height="20" transform="rotate(45 22 22)"></rect></g></pattern></defs><rect width="100%" height="100%" fill="url(#zl-save)"></rect></svg>
+    </div>
+    <div style="height: 36px; background: #E0A43A"></div>
+  </div>
+
+  <div style="margin-top: auto; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 12px 18px 26px; display: flex; flex-direction: column; gap: 12px">
+    <span style="align-self: center; width: 40px; height: 5px; border-radius: 5px; background: #DCDFD6; display: block"></span>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h1 style="margin: 0; font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 24px">احفظ البطاقة في هاتفك</h1>
+      <p style="margin: 0; font-size: 14px; color: #545D52">افتحها بلمسة عند الكاشير، بدون بحث عن الرابط.</p>
+    </div>
+
+    <sc-for list="{{options}}" as="o" hint-placeholder-count="3">
+      <button onClick="{{o.pick}}" style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 18px; border: {{o.border}}; background: {{o.bg}}; font: inherit; color: #1A221C; text-align: right; cursor: pointer; opacity: {{o.opacity}}">
+        <span style="width: 48px; height: 48px; border-radius: 14px; background: {{o.iconBg}}; color: {{o.iconFg}}; display: grid; place-items: center; flex: none; font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 18px">{{o.glyph}}</span>
+        <span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1; min-width: 0">
+          <span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+            <b style="font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 16px">{{o.title}}</b>
+            <sc-if value="{{o.tag}}" hint-placeholder-val="{{false}}">
+              <span style="padding: 2px 8px; border-radius: 999px; background: #DCEEF2; color: #1F6F86; font-size: 11px; font-weight: 700">{{o.tag}}</span>
+            </sc-if>
+          </span>
+          <span style="font-size: 13px; color: #545D52; line-height: 1.45">{{o.body}}</span>
+        </span>
+        <span style="width: 22px; height: 22px; border-radius: 50%; box-sizing: border-box; border: {{o.ring}}; flex: none"></span>
+      </button>
+    </sc-for>
+
+    <a href="Pass.dc.html" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 16px; background: #1A221C; color: #FFFFFF; font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 17px; text-decoration: none">{{cta}}</a>
+    <span style="text-align: center; font-size: 12px; color: #545D52">أيقونة واحدة تجمع كل بطاقاتك في كل المحلات</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { pick: 'home' }; }
+  renderVals() {
+    const list = [
+      { id: 'home', glyph: 'خ', title: 'أيقونة على الشاشة الرئيسية', tag: 'لكل الهواتف', body: 'تفتح بطاقاتك بلمسة، مثل أي تطبيق.', iconBg: '#1F2A22', iconFg: '#FFFFFF', cta: 'أضف الأيقونة', enabled: true },
+      { id: 'apple', glyph: '▤', title: 'محفظة الآيفون', tag: '', body: 'تظهر على شاشة القفل عندما تكون قرب المقهى.', iconBg: '#1A221C', iconFg: '#FFFFFF', cta: 'أضف إلى المحفظة', enabled: true },
+      { id: 'google', glyph: '▤', title: 'محفظة جوجل', tag: '', body: 'غير متاحة في ليبيا حالياً. تظهر هنا عندما تتوفر.', iconBg: '#EEEFEA', iconFg: '#9AA396', cta: '', enabled: false }
+    ];
+    const options = list.map((o) => {
+      const on = o.id === this.state.pick;
+      return {
+        ...o,
+        border: on ? '2px solid #1F2A22' : '1px solid #DCDFD6',
+        bg: on ? '#F1F3EE' : '#FFFFFF',
+        ring: on ? '7px solid #1F2A22' : '2px solid #B9BFB2',
+        opacity: o.enabled ? 1 : 0.55,
+        pick: o.enabled ? () => this.setState({ pick: o.id }) : () => {}
+      };
+    });
+    const cta = list.find((o) => o.id === this.state.pick).cta;
+    return { options, cta };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Join the card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F2A22}a:hover{color:#141B16}
+@keyframes ticketin{from{translate:0 30px;rotate:-6deg;opacity:.3}to{translate:0 0;rotate:-2deg;opacity:1}}
+@keyframes inkin{from{scale:1.8;opacity:0}to{scale:1;opacity:1}}
+@media (prefers-reduced-motion: reduce){.ticketin,.inkin{animation:none !important}}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #EEEFEA; color: #1A221C; font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; display: flex; flex-direction: column; overflow: hidden; position: relative">
+  <div style="display: flex; align-items: center; gap: 10px; padding: 56px 20px 0">
+    <div style="width: 42px; height: 42px; border-radius: 50%; background: {{accent}}; color: #FFFFFF; display: grid; place-items: center; font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 18px">ن</div>
+    <div style="display: flex; flex-direction: column; flex-grow: 1">
+      <span style="font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 17px; line-height: 1.2">مقهى النخلة</span>
+      <span style="font-size: 12px; color: #545D52">حي الأندلس، طرابلس</span>
+    </div>
+    <button style="height: 44px; min-width: 44px; padding: 0 12px; border-radius: 14px; border: 0; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; color: #545D52">EN</button>
+  </div>
+
+  <div class="ticketin" style="margin: 22px 26px 0; border-radius: 24px; overflow: hidden; rotate: -2deg; box-shadow: 0 26px 40px -22px rgba(26,34,28,.6); display: flex; flex-direction: column; animation: ticketin .7s cubic-bezier(.2,1.2,.4,1) both">
+    <div style="position: relative; background: {{accent}}; color: #FFFFFF; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+      <svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .13"><defs><pattern id="zl-join" width="44" height="44" patternUnits="userSpaceOnUse"><g fill="none" stroke="#FFFFFF" stroke-width="1.2"><rect x="12" y="12" width="20" height="20"></rect><rect x="12" y="12" width="20" height="20" transform="rotate(45 22 22)"></rect><path d="M0 22h5M39 22h5M22 0v5M22 39v5"></path></g></pattern></defs><rect width="100%" height="100%" fill="url(#zl-join)"></rect></svg>
+      <div style="position: relative; display: flex; justify-content: space-between; align-items: center">
+        <span style="font-size: 12px; font-weight: 600; opacity: .85">بطاقتك الجديدة</span>
+        <span style="padding: 4px 10px; border-radius: 999px; background: #E0A43A; color: #241500; font-size: 12px; font-weight: 700">ختمان هدية</span>
+      </div>
+      <div style="position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{stamps}}" as="s" hint-placeholder-count="10">
+          <div style="aspect-ratio: 1; display: grid; place-items: center">
+            <sc-if value="{{s.on}}" hint-placeholder-val="{{true}}">
+              <svg class="inkin" viewBox="0 0 48 48" aria-hidden="true" style="width: 100%; height: 100%; transform: rotate({{s.rot}}deg); animation: inkin .45s ease-out both; animation-delay: {{s.delay}}">
+                <circle cx="24" cy="24" r="23" fill="#E0A43A"></circle>
+                <circle cx="24" cy="24" r="18.5" fill="none" stroke="#241500" stroke-opacity=".38" stroke-width="1.3" stroke-dasharray="2.2 2.2"></circle>
+                <text x="24" y="31" text-anchor="middle" font-family="Readex Pro, sans-serif" font-weight="700" font-size="19" fill="#241500">ن</text>
+              </svg>
+            </sc-if>
+            <sc-if value="{{s.off}}" hint-placeholder-val="{{false}}">
+              <span style="width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%; border: 2px dashed rgba(255,255,255,.45); display: block"></span>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="position: relative; height: 18px; background: linear-gradient(to bottom, {{accent}} 50%, #E0A43A 50%)">
+      <span style="position: absolute; top: 0; right: -9px; width: 18px; height: 18px; border-radius: 50%; background: #EEEFEA; display: block"></span>
+      <span style="position: absolute; top: 0; left: -9px; width: 18px; height: 18px; border-radius: 50%; background: #EEEFEA; display: block"></span>
+      <span style="position: absolute; top: 8px; right: 16px; left: 16px; border-top: 2px dashed rgba(26,34,28,.28); display: block"></span>
+    </div>
+    <div style="background: #E0A43A; color: #241500; padding: 4px 16px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 14px">
+      <span><b style="font-family: 'Readex Pro', sans-serif">كابتشينو مجاني</b> عند 10</span>
+      <span dir="ltr" style="font-family: 'Readex Pro', sans-serif; font-weight: 700">2 / 10</span>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px; padding: 26px 22px 0">
+    <h1 style="margin: 0; font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15; text-wrap: balance">بطاقتك جاهزة، وفيها ختمان</h1>
+    <p style="margin: 0; font-size: 15px; color: #545D52">احفظها برقمك. بدون تطبيق وبدون كلمة مرور.</p>
+  </div>
+
+  <div style="margin: 14px 22px 0; padding: 10px 12px; border-radius: 14px; background: #F8ECD4; color: #5C3D00; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500">
+    <span style="width: 28px; height: 28px; border-radius: 50%; background: #E0A43A; color: #241500; display: grid; place-items: center; font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 13px; flex: none">س</span>
+    <span>سالم دعاك: ختم إضافي لك وله عند أول زيارة</span>
+  </div>
+
+  <form style="display: flex; flex-direction: column; gap: 10px; padding: 16px 22px 0">
+    <label for="phone" style="font-size: 13px; font-weight: 600; color: #545D52">رقم هاتفك</label>
+    <div dir="ltr" style="display: flex; align-items: center; gap: 10px; height: 58px; padding: 0 16px; border-radius: 16px; background: #FFFFFF; border: 2px solid {{accent}}; box-shadow: 0 0 0 4px rgba(31,42,34,.12)">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: #545D52">+218</span>
+      <input id="phone" type="tel" inputmode="numeric" value="91 234 5521" style="flex-grow: 1; min-width: 0; border: 0; outline: none; background: transparent; font-family: 'IBM Plex Mono', monospace; font-size: 19px; font-weight: 600; color: #1A221C; letter-spacing: .06em">
+    </div>
+    <a href="Card.dc.html" style="display: flex; align-items: center; justify-content: center; height: 58px; border-radius: 16px; background: #1A221C; color: #FFFFFF; font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 18px; text-decoration: none">احفظ بطاقتي</a>
+  </form>
+
+  <div style="margin-top: auto; padding: 0 22px 26px; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+    <a href="Card.dc.html" style="display: flex; align-items: center; height: 44px; color: #545D52; font-size: 14px; font-weight: 500; text-decoration: none">لاحقاً</a>
+    <span style="font-size: 12px; color: #545D52"><b style="color: #1A221C">312</b> زبوناً يجمعون هنا</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1F2A22","options":["#1F2A22","#0F7A5A","#8A2E4E","#2F2A26"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rots = [-12, 9, -4, 6, -9, 11, -3, 8, -7, 4];
+    const stamps = Array.from({ length: 10 }, (_, i) => ({
+      on: i < 2, off: i >= 2, rot: rots[i], delay: (0.5 + i * 0.25) + 's'
+    }));
+    return { accent: this.props.accent ?? '#1F2A22', stamps };
+  }
+}
+</script>
+</body>
+</html>

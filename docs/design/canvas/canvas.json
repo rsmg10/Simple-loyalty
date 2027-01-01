@@ -1,0 +1,478 @@
+{
+  "v": 3,
+  "attachments": {},
+  "createdOnFiles": {
+    "at": "2027-01-01T10:12:23.415Z",
+    "v": 1
+  },
+  "title": "Simple Loyalty redesign",
+  "launch": {
+    "view": "canvas",
+    "page": "customers"
+  },
+  "pages": [
+    {
+      "id": "customers",
+      "name": "Win customers"
+    },
+    {
+      "id": "store",
+      "name": "Store side"
+    },
+    {
+      "id": "owner-app",
+      "name": "Owner app"
+    },
+    {
+      "id": "owners",
+      "name": "Win cafés"
+    },
+    {
+      "id": "system",
+      "name": "Design system"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "1 · Join from poster or NFC",
+      "page": "customers",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "Card.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2 · Card home",
+      "page": "customers",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "Invite.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "3 · Invite a friend",
+      "page": "customers",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "Surprise.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "4 · After a stamp: surprise + birthday",
+      "page": "customers",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "Reward.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "5 · Reward + share to story",
+      "page": "customers",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "Hub.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "6 · All my cards + nearby",
+      "page": "customers",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "Landing.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 3700,
+      "title": "Landing page for café owners",
+      "page": "owners",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Campaign.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Bring back quiet regulars",
+      "page": "owners",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "Report.dc.html": {
+      "x": 1830,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Monthly value report",
+      "page": "owners",
+      "radius": 36
+    },
+    "Save.dc.html": {
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "7 · Save the card to the phone",
+      "page": "customers",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "Pass.dc.html": {
+      "x": 3290,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "8 · Home screen icon + wallet pass",
+      "page": "customers",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "StaffScan.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Staff 1 · Find the customer",
+      "page": "store",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "StaffStamp.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Staff 2 · One button",
+      "page": "store",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "StaffReward.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Staff 3 · Reward served",
+      "page": "store",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "Till.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 1024,
+      "h": 768,
+      "title": "Counter tablet",
+      "page": "store",
+      "radius": 28,
+      "is_interactive": true
+    },
+    "OwnerToday.dc.html": {
+      "x": 0,
+      "y": 2288,
+      "w": 390,
+      "h": 844,
+      "title": "Today · The owner's home",
+      "page": "owner-app",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "SetupType.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Setup 1 · Type of shop",
+      "page": "owner-app",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "SetupBrand.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Setup 2 · Name, logo, colour",
+      "page": "owner-app",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "SetupReward.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Setup 3 · The reward",
+      "page": "owner-app",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "SetupStaff.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Setup 4 · Who stamps",
+      "page": "owner-app",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "SetupReady.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Setup 5 · Ready",
+      "page": "owner-app",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "Offers.dc.html": {
+      "x": 0,
+      "y": 1144,
+      "w": 390,
+      "h": 844,
+      "title": "Offers · All offers",
+      "page": "owner-app",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "OfferNew.dc.html": {
+      "x": 470,
+      "y": 1144,
+      "w": 390,
+      "h": 844,
+      "title": "Offers · New offer",
+      "page": "owner-app",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "OfferEdit.dc.html": {
+      "x": 940,
+      "y": 1144,
+      "w": 390,
+      "h": 844,
+      "title": "Offers · Edit an offer",
+      "page": "owner-app",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "ShopHub.dc.html": {
+      "x": 1410,
+      "y": 1144,
+      "w": 390,
+      "h": 844,
+      "title": "Shop · Everything about the shop",
+      "page": "owner-app",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "Staff.dc.html": {
+      "x": 1880,
+      "y": 1144,
+      "w": 390,
+      "h": 844,
+      "title": "Shop · Staff",
+      "page": "owner-app",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "PrintKit.dc.html": {
+      "x": 2350,
+      "y": 1144,
+      "w": 390,
+      "h": 844,
+      "title": "Shop · Poster, NFC and cards",
+      "page": "owner-app",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "CardDesign.dc.html": {
+      "x": 2820,
+      "y": 1144,
+      "w": 390,
+      "h": 844,
+      "title": "Shop · Colours: presets or your own, default Palm night",
+      "page": "owner-app",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "Customers.dc.html": {
+      "x": 470,
+      "y": 2288,
+      "w": 390,
+      "h": 844,
+      "title": "Customers · List",
+      "page": "owner-app",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "CustomerDetail.dc.html": {
+      "x": 940,
+      "y": 2288,
+      "w": 390,
+      "h": 844,
+      "title": "Customers · One customer",
+      "page": "owner-app",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "Settings.dc.html": {
+      "x": 1410,
+      "y": 2288,
+      "w": 390,
+      "h": 844,
+      "title": "More · Plan, security, data",
+      "page": "owner-app",
+      "radius": 36,
+      "is_interactive": true
+    },
+    "Tokens.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 1720,
+      "title": "Tokens and components (mirrors src/design/tokens.ts)",
+      "page": "system",
+      "radius": 24
+    },
+    "Palettes.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 1000,
+      "title": "Palette options: A current, B recommended, C, D",
+      "page": "system",
+      "radius": 24
+    },
+    "Palettes2.dc.html": {
+      "x": 1360,
+      "y": 1120,
+      "w": 1280,
+      "h": 1000,
+      "title": "Olive and date variations: C1 to C4",
+      "page": "system",
+      "radius": 24
+    },
+    "PaletteResearch.dc.html": {
+      "x": 2720,
+      "y": 0,
+      "w": 1280,
+      "h": 1190,
+      "title": "Research-led palettes: market strip, R1 to R3",
+      "page": "system",
+      "radius": 24
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Card.dc.html",
+    "Invite.dc.html",
+    "Surprise.dc.html",
+    "Reward.dc.html",
+    "Hub.dc.html",
+    "Landing.dc.html",
+    "Campaign.dc.html",
+    "Report.dc.html",
+    "Save.dc.html",
+    "Pass.dc.html",
+    "StaffScan.dc.html",
+    "StaffStamp.dc.html",
+    "StaffReward.dc.html",
+    "Till.dc.html",
+    "OwnerToday.dc.html",
+    "SetupType.dc.html",
+    "SetupBrand.dc.html",
+    "SetupReward.dc.html",
+    "SetupStaff.dc.html",
+    "SetupReady.dc.html",
+    "Offers.dc.html",
+    "OfferNew.dc.html",
+    "OfferEdit.dc.html",
+    "ShopHub.dc.html",
+    "Staff.dc.html",
+    "PrintKit.dc.html",
+    "CardDesign.dc.html",
+    "Customers.dc.html",
+    "CustomerDetail.dc.html",
+    "Settings.dc.html",
+    "Tokens.dc.html",
+    "Palettes.dc.html",
+    "Palettes2.dc.html",
+    "PaletteResearch.dc.html"
+  ],
+  "notes": {
+    "t-customers": {
+      "x": 0,
+      "y": -300,
+      "text": "Win and keep customers: every screen brings the next visit or the next customer",
+      "kind": "title1",
+      "maxW": 3680,
+      "page": "customers"
+    },
+    "t-owners": {
+      "x": 0,
+      "y": -300,
+      "text": "Win cafés: sell the result, then prove it every month",
+      "kind": "title1",
+      "maxW": 2220,
+      "page": "owners"
+    },
+    "t-store": {
+      "x": 0,
+      "y": -300,
+      "text": "The store side: find the customer in a second, one button to stamp",
+      "kind": "title1",
+      "maxW": 2434,
+      "page": "store"
+    },
+    "t-setup": {
+      "x": 0,
+      "y": -300,
+      "text": "Setup: from sign-up to the first stamp in 5 steps, with the card previewed live",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "owner-app"
+    },
+    "t-offers": {
+      "x": 0,
+      "y": 844,
+      "text": "Offers and shop: start from a template, always see what customers and staff will see",
+      "kind": "title1",
+      "maxW": 3210,
+      "page": "owner-app"
+    },
+    "t-run": {
+      "x": 0,
+      "y": 1988,
+      "text": "Run the shop: today, customers, plan and security",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "owner-app"
+    },
+    "t-system": {
+      "x": 0,
+      "y": -300,
+      "text": "Design system: change a value once, every screen follows",
+      "kind": "title1",
+      "maxW": 4000,
+      "page": "system"
+    }
+  },
+  "designSystems": []
+}

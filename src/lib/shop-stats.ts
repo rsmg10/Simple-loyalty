@@ -1,4 +1,5 @@
-export const ACTIVE_WINDOW_DAYS = 30;
+import { product } from "../config/product";
+export const ACTIVE_WINDOW_DAYS = product.customers.activeWindowDays;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 export type StatsRow = {

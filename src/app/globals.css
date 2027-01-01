@@ -2,10 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  background-color: #fffaf0;
-}
-
 /* Arabic letters join to their neighbours — any letter-spacing (the
    tracking-* utilities) pulls them apart, so Arabic text drops it. */
 :lang(ar) {

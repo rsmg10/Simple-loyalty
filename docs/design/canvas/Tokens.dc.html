@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design system</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F2A22}a:hover{color:#141B16}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1720px; box-sizing: border-box; background: #EEEFEA; color: #1A221C; font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; padding: 56px 64px; display: flex; flex-direction: column; gap: 40px">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 13px; font-weight: 700; letter-spacing: .12em; color: #1F2A22">KHATM · DESIGN SYSTEM</span>
+      <h1 style="margin: 0; font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 44px; line-height: 1.1">One set of decisions, used everywhere</h1>
+      <p style="margin: 0; font-size: 16px; color: #545D52; max-width: 60em">Every value here lives once in the code, in <b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #1A221C">src/design/tokens.ts</b>. Product rules (stamps, limits, prices) live in <b style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #1A221C">src/config/product.ts</b>. Words live in the Arabic and English message files. Change a value there and every screen follows.</p>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+    <sc-for list="{{palettes}}" as="p" hint-placeholder-count="3">
+      <div style="display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 24px; background: #FFFFFF">
+        <b style="font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 17px">{{p.title}}</b>
+        <sc-for list="{{p.colors}}" as="c" hint-placeholder-count="4">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span style="width: 48px; height: 48px; border-radius: 14px; background: {{c.hex}}; box-shadow: inset 0 0 0 1px rgba(26,34,28,.1); display: block; flex: none"></span>
+            <span style="display: flex; flex-direction: column; flex-grow: 1; min-width: 0">
+              <b style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 13px">{{c.name}}</b>
+              <span style="font-size: 12px; color: #545D52">{{c.use}}</span>
+            </span>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #545D52">{{c.hex}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 24px; background: #FFFFFF">
+      <b style="font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 17px">Type</b>
+      <sc-for list="{{type}}" as="t" hint-placeholder-count="7">
+        <div style="display: flex; align-items: baseline; gap: 16px; border-top: 1px solid #EEEFEA; padding-top: 10px">
+          <span style="width: 150px; flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #545D52">{{t.name}} · {{t.size}}px</span>
+          <span dir="rtl" style="font-family: {{t.family}}; font-size: {{t.size}}px; font-weight: {{t.weight}}; line-height: 1.2; flex-grow: 1; text-align: right">{{t.sample}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 24px; background: #FFFFFF">
+      <b style="font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 17px">Shape and space</b>
+      <div style="display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap">
+        <sc-for list="{{radii}}" as="r" hint-placeholder-count="6">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span style="width: 56px; height: 56px; background: #E1E5DE; border: 2px solid #1F2A22; border-radius: {{r.px}}; display: block"></span>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #545D52">{{r.name}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: flex-end">
+        <sc-for list="{{space}}" as="s" hint-placeholder-count="7">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span style="width: {{s.px}}; height: {{s.px}}; background: #E0A43A; border-radius: 3px; display: block"></span>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #545D52">{{s.v}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #3F483F; line-height: 1.6">
+        <span>Touch targets at least <b>44px</b>. Main button <b>58px</b>. Till button <b>84px</b>.</span>
+        <span>Screens use <b>16px</b> side padding and <b>12px</b> between blocks.</span>
+        <span>Stamp ink animation <b>450ms</b>, off when the phone asks for reduced motion.</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 24px; background: #FFFFFF">
+    <b style="font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 17px">Components</b>
+    <div dir="rtl" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: start">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 12px; color: #545D52; font-family: 'IBM Plex Mono', monospace" dir="ltr">Ticket</span>
+        <div style="border-radius: 20px; overflow: hidden">
+          <div style="position: relative; background: #1F2A22; color: #FFFFFF; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+            <svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .13"><defs><pattern id="zl-tok" width="44" height="44" patternUnits="userSpaceOnUse"><g fill="none" stroke="#FFFFFF" stroke-width="1.2"><rect x="12" y="12" width="20" height="20"></rect><rect x="12" y="12" width="20" height="20" transform="rotate(45 22 22)"></rect></g></pattern></defs><rect width="100%" height="100%" fill="url(#zl-tok)"></rect></svg>
+            <div style="position: relative; display: flex; justify-content: space-between; font-size: 12px"><span>مقهى النخلة</span><b dir="ltr">3 / 5</b></div>
+            <div style="position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#E0A43A"></circle><circle cx="24" cy="24" r="18.5" fill="none" stroke="#241500" stroke-opacity=".38" stroke-width="1.3" stroke-dasharray="2.2 2.2"></circle><text x="24" y="31" text-anchor="middle" font-family="Readex Pro, sans-serif" font-weight="700" font-size="19" fill="#241500">ن</text></svg>
+              <svg viewBox="0 0 48 48" aria-hidden="true" style="transform: rotate(9deg)"><circle cx="24" cy="24" r="23" fill="#E0A43A"></circle><circle cx="24" cy="24" r="18.5" fill="none" stroke="#241500" stroke-opacity=".38" stroke-width="1.3" stroke-dasharray="2.2 2.2"></circle><text x="24" y="31" text-anchor="middle" font-family="Readex Pro, sans-serif" font-weight="700" font-size="19" fill="#241500">ن</text></svg>
+              <svg viewBox="0 0 48 48" aria-hidden="true" style="transform: rotate(-6deg)"><circle cx="24" cy="24" r="23" fill="#E0A43A" stroke="#FFFFFF" stroke-width="3"></circle><circle cx="24" cy="24" r="17.5" fill="none" stroke="#241500" stroke-opacity=".38" stroke-width="1.3" stroke-dasharray="2.2 2.2"></circle><text x="24" y="31" text-anchor="middle" font-family="Readex Pro, sans-serif" font-weight="700" font-size="19" fill="#241500">ن</text></svg>
+              <span style="aspect-ratio: 1; border-radius: 50%; border: 2px dashed rgba(255,255,255,.5); display: block"></span>
+              <span style="aspect-ratio: 1; border-radius: 50%; border: 2px dashed rgba(255,255,255,.5); display: block"></span>
+            </div>
+          </div>
+          <div style="background: #E0A43A; color: #241500; padding: 7px 12px; font-size: 12px; font-weight: 600">المكافأة: كابتشينو مجاني</div>
+        </div>
+        <span style="font-size: 12px; color: #545D52" dir="ltr">Inked stamp · new stamp (white ring) · empty</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 12px; color: #545D52; font-family: 'IBM Plex Mono', monospace" dir="ltr">Buttons</span>
+        <span style="height: 58px; border-radius: 18px; background: #1F2A22; color: #FFFFFF; display: grid; place-items: center; font-family: 'Readex Pro', sans-serif; font-weight: 600">الإجراء الرئيسي</span>
+        <span style="height: 52px; border-radius: 16px; background: #1A221C; color: #FFFFFF; display: grid; place-items: center; font-family: 'Readex Pro', sans-serif; font-weight: 600">تأكيد ثانوي</span>
+        <span style="height: 52px; border-radius: 16px; background: #E0A43A; color: #241500; display: grid; place-items: center; font-family: 'Readex Pro', sans-serif; font-weight: 700">مكافأة</span>
+        <span style="height: 52px; border-radius: 16px; background: #1F6F86; color: #FFFFFF; display: grid; place-items: center; font-weight: 600">واتساب</span>
+        <span style="height: 48px; border-radius: 14px; background: #FFFFFF; border: 1px solid #DCDFD6; display: grid; place-items: center; font-weight: 600">عادي</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 12px; color: #545D52; font-family: 'IBM Plex Mono', monospace" dir="ltr">Controls</span>
+        <div style="display: flex; gap: 10px; align-items: center">
+          <span style="width: 52px; height: 32px; border-radius: 999px; background: #1F6F86; position: relative; display: block"><span style="position: absolute; top: 3px; right: 23px; width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; display: block"></span></span>
+          <span style="width: 52px; height: 32px; border-radius: 999px; background: #B9BFB2; position: relative; display: block"><span style="position: absolute; top: 3px; right: 3px; width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; display: block"></span></span>
+        </div>
+        <div style="display: flex; gap: 8px">
+          <span style="height: 36px; padding: 0 12px; border-radius: 999px; background: #1A221C; color: #FFFFFF; display: grid; place-items: center; font-size: 13px; font-weight: 600">مختار</span>
+          <span style="height: 36px; padding: 0 12px; border-radius: 999px; background: #FFFFFF; border: 1px solid #DCDFD6; color: #545D52; display: grid; place-items: center; font-size: 13px; font-weight: 600">غير مختار</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: #DCDFD6">
+          <span style="height: 34px; border-radius: 9px; background: #FFFFFF; display: grid; place-items: center; font-size: 13px; font-weight: 600">ما يراه الزبون</span>
+          <span style="height: 34px; border-radius: 9px; display: grid; place-items: center; font-size: 13px; font-weight: 600; color: #545D52">ما يراه العامل</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+          <span style="height: 5px; border-radius: 5px; background: #1F2A22; display: block"></span><span style="height: 5px; border-radius: 5px; background: #1F2A22; display: block"></span><span style="height: 5px; border-radius: 5px; background: #DCDFD6; display: block"></span><span style="height: 5px; border-radius: 5px; background: #DCDFD6; display: block"></span><span style="height: 5px; border-radius: 5px; background: #DCDFD6; display: block"></span>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 12px; color: #545D52; font-family: 'IBM Plex Mono', monospace" dir="ltr">Status</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <span style="padding: 4px 10px; border-radius: 999px; background: #DCEEF2; color: #1F6F86; font-size: 12px; font-weight: 700">جاهز</span>
+          <span style="padding: 4px 10px; border-radius: 999px; background: #F8ECD4; color: #5C3D00; font-size: 12px; font-weight: 700">عرض اليوم</span>
+          <span style="padding: 4px 10px; border-radius: 999px; background: #E1E5DE; color: #1F2A22; font-size: 12px; font-weight: 700">معلومة</span>
+          <span style="padding: 4px 10px; border-radius: 999px; background: #EEEFEA; color: #545D52; font-size: 12px; font-weight: 700">موقوف</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 12px"><span style="width: 6px; height: 26px; border-radius: 4px; background: #E0A43A; display: block"></span>قريب من المكافأة</div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 12px"><span style="width: 6px; height: 26px; border-radius: 4px; background: #1F6F86; display: block"></span>مكافأة تنتظر</div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 12px"><span style="width: 6px; height: 26px; border-radius: 4px; background: #9AA396; display: block"></span>غائب</div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 12px"><span style="width: 6px; height: 26px; border-radius: 4px; background: #1F2A22; display: block"></span>مناسبة قريبة</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+    <sc-for list="{{rules}}" as="r" hint-placeholder-count="4">
+      <div style="display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 20px; background: #1A221C; color: #FFFFFF">
+        <b style="font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 16px">{{r.title}}</b>
+        <span style="font-size: 13px; color: #C5CCC2; line-height: 1.55">{{r.body}}</span>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const palettes = [
+      { title: 'Brand', colors: [
+        { name: 'brand', hex: '#1F2A22', use: 'Card, main buttons, links' },
+        { name: 'brandDeep', hex: '#141B16', use: 'Reward screen, hover' },
+        { name: 'brandSoft', hex: '#E1E5DE', use: 'Selected rows, info chips' },
+        { name: 'reward', hex: '#E0A43A', use: 'Stamps, reward stub, offers' },
+        { name: 'rewardInk', hex: '#241500', use: 'Text on reward' },
+        { name: 'rewardSoft', hex: '#F8ECD4', use: 'Offer and tip banners' }
+      ] },
+      { title: 'Ink and surfaces', colors: [
+        { name: 'ink', hex: '#1A221C', use: 'Text, dark screens, confirm' },
+        { name: 'inkMuted', hex: '#545D52', use: 'Secondary text' },
+        { name: 'canvas', hex: '#EEEFEA', use: 'Screen background' },
+        { name: 'surface', hex: '#FFFFFF', use: 'Cards, sheets, fields' },
+        { name: 'line', hex: '#DCDFD6', use: 'Borders, dividers' },
+        { name: 'nightRaised', hex: '#2A362D', use: 'Panels on dark screens' }
+      ] },
+      { title: 'Meaning', colors: [
+        { name: 'success', hex: '#1F6F86', use: 'Done, on, WhatsApp' },
+        { name: 'successSoft', hex: '#DCEEF2', use: 'Done chips, chat bubble' },
+        { name: 'danger', hex: '#B42318', use: 'Delete, errors' },
+        { name: 'inkSubtle', hex: '#9AA396', use: 'Inactive, gone quiet' },
+        { name: 'lineStrong', hex: '#B9BFB2', use: 'Switch off, empty stamps' },
+        { name: 'nightText', hex: '#C5CCC2', use: 'Body text on dark' }
+      ] }
+    ];
+    const D = "'Readex Pro', sans-serif", B = "'IBM Plex Sans Arabic', sans-serif", M = "'IBM Plex Mono', monospace";
+    const type = [
+      { name: 'display', size: 34, weight: 700, family: D, sample: 'مبروك! الكابتشينو علينا' },
+      { name: 'title1', size: 28, weight: 700, family: D, sample: 'ما نوع محلك؟' },
+      { name: 'title2', size: 22, weight: 700, family: D, sample: 'ختمان في الأيام الهادئة' },
+      { name: 'title3', size: 17, weight: 600, family: D, sample: 'مقهى النخلة' },
+      { name: 'body', size: 15, weight: 400, family: B, sample: 'كل عامل له رقم سري خاص.' },
+      { name: 'small', size: 13, weight: 400, family: B, sample: 'يُحفظ تلقائياً' },
+      { name: 'code', size: 22, weight: 600, family: M, sample: '482 917' }
+    ];
+    const radii = [
+      { name: 'sm 10', px: '10px' }, { name: 'md 14', px: '14px' }, { name: 'lg 18', px: '18px' },
+      { name: 'xl 24', px: '24px' }, { name: 'sheet 30', px: '30px' }, { name: 'pill', px: '999px' }
+    ];
+    const space = [4, 8, 12, 16, 20, 24, 32].map((v) => ({ v, px: v + 'px' }));
+    const rules = [
+      { title: 'One main action', body: 'Each screen has one obvious button. Everything else is quieter.' },
+      { title: 'Preview before saving', body: 'Anything a customer will see is shown live while the owner edits it.' },
+      { title: 'Arabic first', body: 'Layouts are designed right to left. English is a toggle, not the base.' },
+      { title: 'Never colour alone', body: 'Every state also has words or a shape: a chip, a stripe, a label.' }
+    ];
+    return { palettes, type, radii, space, rules };
+  }
+}
+</script>
+</body>
+</html>

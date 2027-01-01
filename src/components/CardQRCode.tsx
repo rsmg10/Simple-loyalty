@@ -1,6 +1,7 @@
 "use client";
 
 import { QRCodeSVG } from "qrcode.react";
+import { rawColors } from "@/design/tokens";
 
 type CardQRCodeProps = {
   value: string;
@@ -19,7 +20,7 @@ export default function CardQRCode({
       role="img"
       aria-label={label}
     >
-      <QRCodeSVG value={value} size={size} fgColor="#0a0a0a" bgColor="#fffaf0" />
+      <QRCodeSVG value={value} size={size} fgColor={rawColors.qrForeground} bgColor={rawColors.qrBackground} />
     </div>
   );
 }

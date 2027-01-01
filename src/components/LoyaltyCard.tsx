@@ -9,6 +9,7 @@ import ProgressBar from "./ProgressBar";
 import StampGrid from "./StampGrid";
 import WalletButtons from "./WalletButtons";
 import { getEncouragementCopy } from "@/lib/gamification";
+import { defaultBrandColor } from "@/design/tokens";
 
 type Shop = {
   name: string;
@@ -75,7 +76,7 @@ export default function LoyaltyCard({
       {card.rewardsAvailable > 0 && (
         <p
           className="mt-md rounded-md px-md py-sm text-body-sm font-semibold text-on-primary"
-          style={{ backgroundColor: shop.brandColor ?? "#0a0a0a" }}
+          style={{ backgroundColor: shop.brandColor ?? defaultBrandColor }}
         >
           {t.card.rewardsReady(card.rewardsAvailable, reward)}
         </p>
