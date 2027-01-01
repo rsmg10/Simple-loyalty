@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Setup: name, logo and colour</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F2A22}a:hover{color:#141B16}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #EEEFEA; color: #1A221C; font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; display: flex; flex-direction: column; gap: 16px; padding: 52px 18px 24px; overflow: hidden">
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #545D52; font-weight: 600">
+      <a href="SetupType.dc.html" style="display: flex; align-items: center; gap: 4px; min-height: 32px; color: #545D52; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"></path></svg>رجوع</a>
+      <span>الخطوة 2 من 5</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+      <span style="height: 5px; border-radius: 5px; background: #1F2A22; display: block"></span><span style="height: 5px; border-radius: 5px; background: #1F2A22; display: block"></span><span style="height: 5px; border-radius: 5px; background: #DCDFD6; display: block"></span><span style="height: 5px; border-radius: 5px; background: #DCDFD6; display: block"></span><span style="height: 5px; border-radius: 5px; background: #DCDFD6; display: block"></span>
+    </div>
+  </div>
+
+  <h1 style="margin: 0; font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.2">كيف يظهر محلك للزبون؟</h1>
+
+  <div style="border-radius: 22px; overflow: hidden; box-shadow: 0 20px 34px -22px rgba(26,34,28,.55)">
+    <div style="position: relative; background: {{color}}; color: #FFFFFF; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+      <svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .13"><defs><pattern id="zl-brand" width="44" height="44" patternUnits="userSpaceOnUse"><g fill="none" stroke="#FFFFFF" stroke-width="1.2"><rect x="12" y="12" width="20" height="20"></rect><rect x="12" y="12" width="20" height="20" transform="rotate(45 22 22)"></rect></g></pattern></defs><rect width="100%" height="100%" fill="url(#zl-brand)"></rect></svg>
+      <div style="position: relative; display: flex; align-items: center; gap: 10px">
+        <span style="width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; color: {{color}}; display: grid; place-items: center; font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 18px">ن</span>
+        <span style="font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 18px; flex-grow: 1">مقهى النخلة</span>
+        <span style="font-size: 12px; opacity: .85">معاينة</span>
+      </div>
+      <div style="position: relative; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px">
+        <sc-for list="{{dots}}" as="d" hint-placeholder-count="10">
+          <span style="aspect-ratio: 1; border-radius: 50%; display: block; box-sizing: border-box; background: {{d.bg}}; border: {{d.border}}"></span>
+        </sc-for>
+      </div>
+    </div>
+    <div style="background: #E0A43A; color: #241500; padding: 8px 16px; font-size: 13px; font-weight: 600">كابتشينو مجاني عند 10</div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <label for="shop-name" style="font-size: 13px; font-weight: 600; color: #545D52">اسم المحل كما يعرفه زبائنك</label>
+    <input id="shop-name" value="مقهى النخلة" style="height: 54px; border-radius: 16px; border: 1.5px solid #DCDFD6; background: #FFFFFF; padding: 0 16px; font: inherit; font-size: 17px; color: #1A221C">
+    <span style="font-size: 12px; color: #545D52">رابطك: <b dir="ltr" style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #1F2A22">nakhla.khatm.ly</b> · <a href="#">غيّره</a></span>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 18px; background: #FFFFFF">
+    <span style="width: 52px; height: 52px; border-radius: 50%; border: 2px dashed #B9BFB2; display: grid; place-items: center; color: #545D52; flex: none">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"></path></svg>
+    </span>
+    <div style="display: flex; flex-direction: column; flex-grow: 1">
+      <span style="font-weight: 600; font-size: 15px">الشعار</span>
+      <span style="font-size: 12px; color: #545D52">اختياري. بدونه نستخدم أول حرف من الاسم.</span>
+    </div>
+    <button style="height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #DCDFD6; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #1F2A22">صورة</button>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; font-weight: 600; color: #545D52">لون البطاقة</span>
+    <div style="display: flex; gap: 12px">
+      <sc-for list="{{swatches}}" as="s" hint-placeholder-count="6">
+        <button onClick="{{s.pick}}" aria-label="{{s.name}}" style="width: 44px; height: 44px; border-radius: 50%; border: 3px solid #EEEFEA; background: {{s.hex}}; box-shadow: {{s.ring}}; cursor: pointer"></button>
+      </sc-for>
+    </div>
+  </div>
+
+  <a href="SetupReward.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; height: 58px; border-radius: 18px; background: #1F2A22; color: #FFFFFF; font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 18px; text-decoration: none">التالي</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { color: '#1F2A22' }; }
+  renderVals() {
+    const list = [
+      { hex: '#1F2A22', name: 'زيتوني داكن' }, { hex: '#0F7A5A', name: 'أخضر' }, { hex: '#8A2E4E', name: 'عنابي' },
+      { hex: '#A3461B', name: 'برتقالي محروق' }, { hex: '#2F2A26', name: 'بني داكن' }, { hex: '#2348C9', name: 'أزرق' }
+    ];
+    const swatches = list.map((s) => ({
+      ...s,
+      ring: s.hex === this.state.color ? '0 0 0 2px #1A221C' : '0 0 0 1px #DCDFD6',
+      pick: () => this.setState({ color: s.hex })
+    }));
+    const dots = Array.from({ length: 10 }, (_, i) => ({
+      bg: i < 2 ? '#E0A43A' : 'transparent',
+      border: i < 2 ? '0' : '1.5px dashed rgba(255,255,255,.55)'
+    }));
+    return { color: this.state.color, swatches, dots };
+  }
+}
+</script>
+</body>
+</html>

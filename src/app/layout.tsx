@@ -5,6 +5,7 @@ import { messages } from "@/lib/i18n/messages";
 import { getRequestLocale } from "@/lib/i18n/server";
 import { getShop } from "@/lib/shop-repo";
 import "./globals.css";
+import { rawColors } from "@/design/tokens";
 
 // generateMetadata() needs a live DB read for the shop name — force every
 // page to render at request time instead of build time, or `next build`
@@ -35,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: rawColors.themeColor,
 };
 
 export default function RootLayout({

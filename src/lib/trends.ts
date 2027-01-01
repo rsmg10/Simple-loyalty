@@ -1,8 +1,9 @@
+import { product } from "../config/product";
 // Week-by-week numbers for the owner dashboard, from the stamp log and card
 // creation dates. Weeks are rolling 7-day windows ending now ("this week" =
 // the last 7 days), which sidesteps which day a week starts on.
 
-export const TREND_WEEKS = 8;
+export const TREND_WEEKS = product.reports.trendWeeks;
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 export type TrendEventRow = { kind: string; created_at: string; undone_at: string | null; stamps_added: number };

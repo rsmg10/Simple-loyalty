@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Palette options</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2348C9}a:hover{color:#16307F}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1000px; box-sizing: border-box; background: #F4F4F2; color: #15171C; font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; padding: 48px 56px; display: flex; flex-direction: column; gap: 28px">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 13px; font-weight: 700; letter-spacing: .12em; color: #5A5F6B">PALETTE OPTIONS</span>
+    <h1 style="margin: 0; font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 36px">Four directions, same screens</h1>
+    <p style="margin: 0; font-size: 15px; color: #5A5F6B">Each shop still picks its own card colour. The palette sets the app around the card: buttons, backgrounds, the default card and the reward colour.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; flex-grow: 1">
+    <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
+      <div style="display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: 24px; background: {{o.canvas}}; border: 1px solid rgba(0,0,0,.08)">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: {{o.muted}}">{{o.letter}}</span>
+          <b style="font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 20px; color: {{o.ink}}">{{o.name}}</b>
+          <span style="font-size: 13px; line-height: 1.5; color: {{o.muted}}; min-height: 58px">{{o.story}}</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+          <sc-for list="{{o.swatches}}" as="s" hint-placeholder-count="5">
+            <div style="display: flex; flex-direction: column; gap: 4px; align-items: center">
+              <span style="width: 100%; aspect-ratio: 1; border-radius: 12px; background: {{s.hex}}; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); display: block"></span>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: {{o.muted}}">{{s.hex}}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <div dir="rtl" style="border-radius: 20px; overflow: hidden; box-shadow: 0 18px 30px -20px rgba(0,0,0,.45)">
+          <div style="position: relative; background: {{o.card}}; color: #FFFFFF; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+            <svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .12"><rect width="100%" height="100%" fill="url(#zl-pal)"></rect></svg>
+            <div style="position: relative; display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 12px; opacity: .85">مقهى النخلة</span><b dir="ltr" style="font-family: 'Readex Pro', sans-serif; font-size: 26px; line-height: 1">3<span style="font-size: 13px; opacity: .65"> / 5</span></b></div>
+            <div style="position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+              <sc-for list="{{o.stamps}}" as="t" hint-placeholder-count="5">
+                <div style="aspect-ratio: 1; display: grid; place-items: center">
+                  <sc-if value="{{t.on}}" hint-placeholder-val="{{true}}">
+                    <svg viewBox="0 0 48 48" aria-hidden="true" style="width: 100%; transform: rotate({{t.rot}}deg)"><circle cx="24" cy="24" r="23" fill="{{o.reward}}"></circle><circle cx="24" cy="24" r="18.5" fill="none" stroke="{{o.rewardInk}}" stroke-opacity=".38" stroke-width="1.4" stroke-dasharray="2.2 2.2"></circle><text x="24" y="31" text-anchor="middle" font-family="Readex Pro, sans-serif" font-weight="700" font-size="19" fill="{{o.rewardInk}}">ن</text></svg>
+                  </sc-if>
+                  <sc-if value="{{t.off}}" hint-placeholder-val="{{false}}">
+                    <span style="width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%; border: 2px dashed rgba(255,255,255,.5); display: block"></span>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="background: {{o.reward}}; color: {{o.rewardInk}}; padding: 8px 14px; font-size: 13px; font-weight: 600">كابتشينو مجاني عند 5</div>
+        </div>
+
+        <div dir="rtl" style="display: flex; flex-direction: column; gap: 8px">
+          <span style="height: 50px; border-radius: 16px; background: {{o.action}}; color: {{o.onAction}}; display: grid; place-items: center; font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 16px">احفظ بطاقتي</span>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap">
+            <span style="padding: 5px 10px; border-radius: 999px; background: {{o.rewardSoft}}; color: {{o.rewardSoftInk}}; font-size: 12px; font-weight: 700">اليوم: ختمان</span>
+            <span style="padding: 5px 10px; border-radius: 999px; background: {{o.brandSoft}}; color: {{o.brandSoftInk}}; font-size: 12px; font-weight: 700">زبون دائم</span>
+            <span style="padding: 5px 10px; border-radius: 999px; background: #FFFFFF; color: {{o.ink}}; font-size: 12px; font-weight: 600">عادي</span>
+          </div>
+        </div>
+
+        <div dir="rtl" style="border-radius: 18px; background: {{o.night}}; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 11px; color: {{o.nightMuted}}">شاشة الكاشير</span>
+          <span style="height: 56px; border-radius: 16px; background: {{o.tillButton}}; color: {{o.onTill}}; display: grid; place-items: center; font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 18px">أضف ختمين</span>
+        </div>
+
+        <span style="margin-top: auto; font-size: 12px; line-height: 1.5; color: {{o.muted}}">{{o.tradeoff}}</span>
+      </div>
+    </sc-for>
+  </div>
+  <svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs><pattern id="zl-pal" width="44" height="44" patternUnits="userSpaceOnUse"><g fill="none" stroke="#FFFFFF" stroke-width="1.2"><rect x="12" y="12" width="20" height="20"></rect><rect x="12" y="12" width="20" height="20" transform="rotate(45 22 22)"></rect></g></pattern></defs></svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rots = [-12, 9, -4, 6, -9];
+    const stamps = rots.map((rot, i) => ({ rot, on: i < 3, off: i >= 3 }));
+    const options = [
+      {
+        letter: 'A · CURRENT', name: 'Medina cobalt',
+        story: 'Cobalt and saffron from painted doors and tiles. Bold and recognisable.',
+        canvas: '#EEF1F7', ink: '#0F1B3D', muted: '#5A6480', card: '#2348C9', action: '#2348C9', onAction: '#FFFFFF',
+        reward: '#F4B321', rewardInk: '#2E2200', rewardSoft: '#FFF4D6', rewardSoftInk: '#5C4300',
+        brandSoft: '#E3E9FB', brandSoftInk: '#2348C9', night: '#0F1B3D', nightMuted: '#9FB0DE', tillButton: '#2348C9', onTill: '#FFFFFF',
+        swatches: ['#2348C9', '#F4B321', '#0F1B3D', '#EEF1F7', '#17845A'],
+        tradeoff: 'Strong identity, but blue chrome can clash with a shop whose own card colour is green, red or brown.'
+      },
+      {
+        letter: 'B · RECOMMENDED', name: 'Ink and saffron',
+        story: 'Near-black and warm grey, with saffron as the only accent. The shop’s card colour is the star.',
+        canvas: '#F3F3F1', ink: '#15171C', muted: '#5A5F6B', card: '#15171C', action: '#15171C', onAction: '#FFFFFF',
+        reward: '#F2B233', rewardInk: '#2A1D00', rewardSoft: '#FCF0D2', rewardSoftInk: '#5A4100',
+        brandSoft: '#E6E6E3', brandSoftInk: '#15171C', night: '#15171C', nightMuted: '#A6A9B2', tillButton: '#F2B233', onTill: '#2A1D00',
+        swatches: ['#15171C', '#F2B233', '#5A5F6B', '#F3F3F1', '#1E7A52'],
+        tradeoff: 'Works with any shop colour and reads well in sunlight. Less distinctive until a shop adds its own colour.'
+      },
+      {
+        letter: 'C', name: 'Olive and date',
+        story: 'Deep olive from the groves and the amber of dates. Warm, calm, local.',
+        canvas: '#EEF0EA', ink: '#1D2A20', muted: '#56604F', card: '#2F5D3A', action: '#2F5D3A', onAction: '#FFFFFF',
+        reward: '#D9962E', rewardInk: '#241500', rewardSoft: '#F8EBD3', rewardSoftInk: '#5C3D00',
+        brandSoft: '#DFE8DD', brandSoftInk: '#2F5D3A', night: '#1D2A20', nightMuted: '#A7B3A2', tillButton: '#2F5D3A', onTill: '#FFFFFF',
+        swatches: ['#2F5D3A', '#D9962E', '#1D2A20', '#EEF0EA', '#B3261E'],
+        tradeoff: 'Feels natural and premium. Green buttons sit close to the green used for “done” and WhatsApp.'
+      },
+      {
+        letter: 'D', name: 'Sea teal and coral',
+        story: 'The Tripoli coast: deep teal with a coral reward. Bright and friendly.',
+        canvas: '#ECF3F2', ink: '#0D2B2B', muted: '#4C6262', card: '#0E6B6B', action: '#0E6B6B', onAction: '#FFFFFF',
+        reward: '#F27A5E', rewardInk: '#3A0F05', rewardSoft: '#FDE5DE', rewardSoftInk: '#7A2A16',
+        brandSoft: '#D7EBE9', brandSoftInk: '#0E6B6B', night: '#0D2B2B', nightMuted: '#9DB9B8', tillButton: '#0E6B6B', onTill: '#FFFFFF',
+        swatches: ['#0E6B6B', '#F27A5E', '#0D2B2B', '#ECF3F2', '#1E7A52'],
+        tradeoff: 'Young and fresh. Coral reads as a warning colour to some people, and needs dark text to pass contrast.'
+      }
+    ].map((o) => ({ ...o, stamps, swatches: o.swatches.map((hex) => ({ hex })) }));
+    return { options };
+  }
+}
+</script>
+</body>
+</html>

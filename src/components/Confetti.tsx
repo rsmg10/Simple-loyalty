@@ -1,13 +1,7 @@
-const PARTICLE_COLORS = [
-  "#0a0a0a",
-  "#e8b94a",
-  "#ffb084",
-  "#a4d4c5",
-  "#b8a4ed",
-  "#ff6b5a",
-];
+import { motion, rawColors } from "@/design/tokens";
+const PARTICLE_COLORS = rawColors.confetti;
 
-const PARTICLE_COUNT = 14;
+const PARTICLE_COUNT = motion.confettiParticles;
 
 export default function Confetti() {
   const particles = Array.from({ length: PARTICLE_COUNT }, (_, i) => i);

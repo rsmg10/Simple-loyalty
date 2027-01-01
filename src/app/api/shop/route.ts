@@ -9,10 +9,11 @@ import { getManagedShop } from "@/lib/route-auth";
 import { getShop } from "@/lib/shop-repo";
 import { findStaffByPin } from "@/lib/staff-repo";
 import { getSupabaseAdmin } from "@/lib/supabase";
+import { product } from "@/config/product";
 
-const MIN_STAMPS_REQUIRED = 3;
-const MAX_STAMPS_REQUIRED = 20;
-const MAX_REWARD_NAME = 40;
+const MIN_STAMPS_REQUIRED = product.stamps.minRequired;
+const MAX_STAMPS_REQUIRED = product.stamps.maxRequired;
+const MAX_REWARD_NAME = product.reward.maxNameLength;
 
 // Shop config is read from the database on every request — never prerender
 // or cache this route.
@@ -90,7 +91,7 @@ export async function PUT(request: Request) {
     update.reward_name = typeof rewardName === "string" && rewardName.trim() ? rewardName.trim() : null;
   }
   if (brandColor !== undefined) {
-    if (brandColor !== null && !isValidBrandColor(brandColor)) return bad("Brand colour must look like #1a3a3a.");
+    if (brandColor !== null && !isValidBrandColor(brandColor)) return bad("Brand colour must be a hex colour like #RRGGBB.");
     update.brand_color = brandColor;
   }
   if (welcomeBonus !== undefined) {

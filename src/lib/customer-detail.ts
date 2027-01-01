@@ -1,5 +1,6 @@
 import { ACTIVITY_COLUMNS, toActivityJson, type ActivityJson, type ActivityRow } from "./activity";
 import { toCardJson, type CardJson, type CardRow } from "./card-json";
+import { product } from "../config/product";
 
 export type CustomerDetailJson = CardJson & {
   // The manager may see the full number — they can already message it from
@@ -25,4 +26,4 @@ export function toCustomerDetail(row: CardRow & { created_at: string }, history:
 }
 
 export const HISTORY_COLUMNS = ACTIVITY_COLUMNS;
-export const HISTORY_LIMIT = 20;
+export const HISTORY_LIMIT = product.customers.historyLimit;

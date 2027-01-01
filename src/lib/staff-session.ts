@@ -1,7 +1,8 @@
 import { createHmac, timingSafeEqual } from "crypto";
+import { product } from "../config/product";
 
 export const STAFF_SESSION_COOKIE = "staff_session";
-const SESSION_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
+const SESSION_TTL_MS = product.staff.sessionHours * 60 * 60 * 1000;
 
 function sign(payload: string): string {
   const secret = process.env.STAFF_SESSION_SECRET;

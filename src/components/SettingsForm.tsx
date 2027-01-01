@@ -5,13 +5,15 @@ import { useI18n } from "./I18nProvider";
 import { eyebrowClass, inputClass, linkButtonClass, panelClass, primaryButtonClass, secondaryButtonClass } from "./ui";
 import { MAX_WELCOME_BONUS, WEEKDAYS } from "@/lib/promotions";
 import { saveShopConfig, useShopConfig } from "@/lib/shop-config";
+import { product } from "@/config/product";
+import { brandColorOptions } from "@/design/tokens";
 
-const MIN_STAMPS_REQUIRED = 3;
-const MAX_STAMPS_REQUIRED = 20;
-const LOGO_SIZE = 256;
+const MIN_STAMPS_REQUIRED = product.stamps.minRequired;
+const MAX_STAMPS_REQUIRED = product.stamps.maxRequired;
+const LOGO_SIZE = product.branding.logoSizePx;
 
 // Dark enough for white text on the card's "reward waiting" banner.
-const BRAND_COLORS = ["#1a3a3a", "#8a4b08", "#7a1f3d", "#1f4e79", "#2f5d34", "#4b2e83"];
+const BRAND_COLORS = brandColorOptions;
 
 // Shrinks the chosen image to a 256px square (cropping the middle) and
 // returns it as a data URL — small enough to store with the shop.

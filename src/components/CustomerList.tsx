@@ -4,8 +4,9 @@ import { useState } from "react";
 import { useI18n } from "./I18nProvider";
 import { whatsAppUrl } from "@/lib/customer-list";
 import { useShopCustomers } from "@/lib/shop-config";
+import { motion } from "@/design/tokens";
 
-const COPIED_FEEDBACK_MS = 2000;
+const COPIED_FEEDBACK_MS = motion.copiedFeedbackMs;
 
 export default function CustomerList() {
   const { locale, t } = useI18n();

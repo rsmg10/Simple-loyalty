@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { dirFor, type Locale } from "./i18n/locale";
+import { rawColors } from "../design/tokens";
 
 const CARD_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -27,8 +28,8 @@ export function buildWebManifest(options: {
     start_url: validCardId ? `/?card=${validCardId}` : "/",
     scope: "/",
     display: "standalone",
-    background_color: "#fffaf0",
-    theme_color: "#0a0a0a",
+    background_color: rawColors.appBackground,
+    theme_color: rawColors.themeColor,
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },

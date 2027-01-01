@@ -1,0 +1,248 @@
+/**
+ * DESIGN TOKENS: the single source of truth for every visual decision.
+ *
+ * Every colour, font, type size, radius, spacing step and animation timing
+ * the app uses is defined here and nowhere else. Tailwind's theme is built
+ * from this file (tailwind.config.ts), and the few places that need a raw
+ * value outside CSS classes (QR codes, the web manifest, wallet passes,
+ * confetti, SVG strokes) import it from here too.
+ *
+ * Rules:
+ *  - Never write a colour literal (#hex, rgb(), hsl()) in a component, page,
+ *    route or lib file. Add or reuse a token here instead.
+ *    src/design/no-hardcoded-design.test.ts fails the test run if one appears.
+ *  - Name tokens by role (brand, reward, ink, surface…), not by hue, so a
+ *    rebrand is a change of values in this file only.
+ *  - The Design canvas page "Design system" mirrors these values. When you
+ *    change one here, change it there too (and the other way round).
+ *
+ * Product rules (stamp counts, limits, prices, time windows) are not design
+ * tokens: they live in src/config/product.ts. Words live in
+ * src/lib/i18n/messages.ts.
+ */
+
+// ---------------------------------------------------------------------------
+// Colour
+// ---------------------------------------------------------------------------
+
+/** Raw palette. Components use `colors` (roles) below, never this directly. */
+const palette = {
+  // Palm night: near-black olive with date gold. Chosen after comparing the
+  // market: green is Starbucks and Careem, orange/yellow are delivery apps,
+  // purple/pink is Loopy Loyalty. See the canvas "Design system" page.
+  palm: "#1F2A22",
+  palmDeep: "#141B16",
+  palmSoft: "#E1E5DE",
+  gold: "#E0A43A",
+  goldInk: "#241500",
+  goldSoft: "#F8ECD4",
+  goldSoftInk: "#5C3D00",
+  ink: "#1A221C",
+  inkRaised: "#2A362D",
+  stoneText: "#3F483F",
+  stoneMuted: "#545D52",
+  stoneSubtle: "#9AA396",
+  stone: "#EEEFEA",
+  white: "#FFFFFF",
+  line: "#DCDFD6",
+  lineStrong: "#B9BFB2",
+  nightText: "#C5CCC2",
+  sea: "#1F6F86",
+  seaSoft: "#DCEEF2",
+  red: "#B42318",
+  // Extra card colours an owner can pick for their shop (see brandColorOptions).
+  emerald: "#0F7A5A",
+  wine: "#8A2E4E",
+  rust: "#A3461B",
+  espresso: "#2F2A26",
+  cobalt: "#2348C9",
+} as const;
+
+/** Colours by role. These names are the Tailwind colour classes. */
+export const colors = {
+  // Brand and reward
+  brand: palette.palm,
+  "brand-deep": palette.palmDeep,
+  "brand-soft": palette.palmSoft,
+  "on-brand": palette.white,
+  reward: palette.gold,
+  "reward-ink": palette.goldInk,
+  "reward-soft": palette.goldSoft,
+  "reward-soft-ink": palette.goldSoftInk,
+
+  // Text
+  ink: palette.ink,
+  body: palette.stoneText,
+  muted: palette.stoneMuted,
+  subtle: palette.stoneSubtle,
+
+  // Surfaces and lines
+  canvas: palette.stone,
+  surface: palette.white,
+  line: palette.line,
+  "line-strong": palette.lineStrong,
+  night: palette.palm,
+  "night-raised": palette.inkRaised,
+  "night-text": palette.nightText,
+
+  // Meaning
+  success: palette.sea,
+  "success-soft": palette.seaSoft,
+  error: palette.red,
+
+  // Legacy names still used by screens built before the redesign. They point
+  // at the new roles, so those screens already follow the new palette.
+  // Remove each one when the last screen using it is rebuilt.
+  primary: palette.palm,
+  "on-primary": palette.white,
+  hairline: palette.line,
+  "muted-soft": palette.stoneSubtle,
+  "brand-ochre": palette.gold,
+  "surface-soft": palette.stone,
+  "surface-card": palette.white,
+  "surface-strong": palette.line,
+  "surface-dark": palette.ink,
+} as const;
+
+/**
+ * Card colours an owner can choose in Settings. The first is the default.
+ * Stored per shop as a hex string (validated by isValidBrandColor).
+ */
+export const brandColorOptions: readonly string[] = [
+  palette.palm,
+  palette.emerald,
+  palette.wine,
+  palette.rust,
+  palette.espresso,
+  palette.cobalt,
+];
+
+/** The card colour used when a shop has not chosen one. */
+export const defaultBrandColor = palette.palm;
+
+/** Colours for places that take raw values instead of CSS classes. */
+export const rawColors = {
+  /** Browser UI bar and installed-app splash (layout + web manifest). */
+  themeColor: palette.palm,
+  appBackground: palette.stone,
+  /** QR codes: dark modules on a light ground, for reliable scanning. */
+  qrForeground: palette.ink,
+  qrBackground: palette.white,
+  /** Wallet pass colours (Google and Apple Wallet). */
+  walletPassBackground: palette.palm,
+  walletPassForeground: palette.white,
+  /** Strokes drawn on the staff screen's stamp illustration. */
+  strokeOnDark: palette.white,
+  strokeOnLight: palette.ink,
+  /** Reward celebration confetti. */
+  confetti: [palette.gold, palette.palm, palette.sea, palette.wine, palette.palmSoft, palette.goldSoft],
+} as const;
+
+/** "#1F2A22" -> "rgb(31, 42, 34)", for APIs that take rgb() strings (Apple Wallet). */
+export function toRgbString(hex: string): string {
+  const n = parseInt(hex.replace("#", ""), 16);
+  return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`;
+}
+
+// ---------------------------------------------------------------------------
+// Type
+// ---------------------------------------------------------------------------
+
+const systemSans = ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Noto Sans Arabic", "Tahoma", "sans-serif"];
+
+/**
+ * Font families. The named faces (Readex Pro, IBM Plex) are the redesign's
+ * faces; until they are loaded (next/font), the system fallbacks render.
+ */
+export const fonts = {
+  display: ["Readex Pro", ...systemSans],
+  sans: ["IBM Plex Sans Arabic", "Inter", ...systemSans],
+  mono: ["IBM Plex Mono", "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+} as const;
+
+/** Type scale: [size, { lineHeight }]. These names are the text-* classes. */
+export const fontSize = {
+  // Redesign scale (see the Design system canvas page).
+  display: ["34px", { lineHeight: "1.15" }],
+  "title-1": ["28px", { lineHeight: "1.2" }],
+  "title-2": ["22px", { lineHeight: "1.25" }],
+  "title-3": ["17px", { lineHeight: "1.35" }],
+  "body-base": ["15px", { lineHeight: "1.55" }],
+  small: ["13px", { lineHeight: "1.5" }],
+  micro: ["11px", { lineHeight: "1.4" }],
+  code: ["22px", { lineHeight: "1.2" }],
+
+  // Scale used by screens built before the redesign.
+  "display-xl": ["72px", { lineHeight: "1.0" }],
+  "display-lg": ["56px", { lineHeight: "1.05" }],
+  "display-md": ["40px", { lineHeight: "1.1" }],
+  "display-sm": ["32px", { lineHeight: "1.15" }],
+  "title-lg": ["24px", { lineHeight: "1.3" }],
+  "title-md": ["18px", { lineHeight: "1.4" }],
+  "title-sm": ["16px", { lineHeight: "1.4" }],
+  "body-md": ["16px", { lineHeight: "1.55" }],
+  "body-sm": ["14px", { lineHeight: "1.55" }],
+  caption: ["13px", { lineHeight: "1.4" }],
+  "caption-uppercase": ["12px", { lineHeight: "1.4" }],
+  button: ["14px", { lineHeight: "1.0" }],
+  "nav-link": ["14px", { lineHeight: "1.4" }],
+} as const;
+
+export const letterSpacing = {
+  "display-xl": "-2.5px",
+  "display-lg": "-2px",
+  "display-md": "-1px",
+  "display-sm": "-0.5px",
+  "title-lg": "-0.3px",
+  "caption-uppercase": "1.5px",
+} as const;
+
+// ---------------------------------------------------------------------------
+// Shape, space, elevation, size
+// ---------------------------------------------------------------------------
+
+export const radius = {
+  xs: "6px",
+  sm: "10px",
+  md: "14px",
+  lg: "18px",
+  xl: "24px",
+  sheet: "30px",
+  pill: "9999px",
+} as const;
+
+export const spacing = {
+  xxs: "4px",
+  xs: "8px",
+  sm: "12px",
+  md: "16px",
+  ml: "20px",
+  lg: "24px",
+  xl: "32px",
+  xxl: "48px",
+  section: "96px",
+} as const;
+
+export const shadow = {
+  ticket: "0 22px 36px -22px rgb(26 34 28 / 0.55)",
+  sheet: "0 -12px 30px -20px rgb(26 34 28 / 0.35)",
+} as const;
+
+/** Heights for touch controls. Nothing tappable is smaller than `touch`. */
+export const controlHeight = {
+  touch: "44px",
+  field: "52px",
+  button: "58px",
+  till: "84px",
+} as const;
+
+// ---------------------------------------------------------------------------
+// Motion (milliseconds). Every animation stops under prefers-reduced-motion.
+// ---------------------------------------------------------------------------
+
+export const motion = {
+  stampInkMs: 450,
+  celebrationMs: 2200,
+  copiedFeedbackMs: 2000,
+  confettiParticles: 14,
+} as const;

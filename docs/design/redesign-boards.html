@@ -1,0 +1,744 @@
+<title>Simple Loyalty Redesign</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: a design desk. Each role gets one row of artboards (phones, print, desktop) with a caption saying what changed. */
+:root {
+  --desk: #E7EAF2;
+  --paper: #F7F8FB;
+  --surface: #FFFFFF;
+  --surface-2: #EEF1F7;
+  --ink: #0F1B3D;
+  --muted: #5A6480;
+  --line: #DCE1EC;
+  --cobalt: #2348C9;
+  --cobalt-soft: #E3E9FB;
+  --on-cobalt: #FFFFFF;
+  --saffron: #F4B321;
+  --on-saffron: #2E2200;
+  --ok: #17845A;
+  --ok-soft: #DDF3E9;
+  --warn: #B4600B;
+  --scrim: #0B1020;
+  --on-scrim: #F2F4FA;
+  /* Print pieces stay light in both themes: they are paper. */
+  --print-bg: #FFFFFF;
+  --print-ink: #0F1B3D;
+  --print-cobalt: #2348C9;
+  --print-line: #DCE1EC;
+  --font-display: "Readex Pro", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --r-sm: 10px; --r-md: 16px; --r-lg: 24px; --r-xl: 34px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --desk: #060912; --paper: #0D1324; --surface: #141C33; --surface-2: #1B2542; --ink: #E8ECF7; --muted: #9AA4C0; --line: #27324F;
+  --cobalt: #6E8BFF; --cobalt-soft: #1E2A55; --on-cobalt: #0A0F1F; --saffron: #F6C14B; --on-saffron: #2E2200;
+  --ok: #45C48D; --ok-soft: #123326; --warn: #F0A050; --scrim: #E8ECF7; --on-scrim: #0B1020; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --desk: #060912; --paper: #0D1324; --surface: #141C33; --surface-2: #1B2542; --ink: #E8ECF7; --muted: #9AA4C0; --line: #27324F;
+  --cobalt: #6E8BFF; --cobalt-soft: #1E2A55; --on-cobalt: #0A0F1F; --saffron: #F6C14B; --on-saffron: #2E2200;
+  --ok: #45C48D; --ok-soft: #123326; --warn: #F0A050; --scrim: #E8ECF7; --on-scrim: #0B1020; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--desk); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 40px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 64px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+p { margin: 0; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--font-mono); letter-spacing: .06em; }
+
+/* Masthead */
+.mast { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: end; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-mark { width: 56px; height: 56px; border-radius: 50%; background: var(--cobalt); color: var(--on-cobalt);
+  display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 26px; transform: rotate(-8deg); }
+.brand small { display: block; color: var(--muted); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.mast h1 { font-size: clamp(34px, 5vw, 58px); font-weight: 600; line-height: 1.05; letter-spacing: -.02em; margin-top: 22px; }
+.mast h1 em { font-style: normal; color: var(--cobalt); }
+.mast .lede { color: var(--muted); font-size: 17px; max-width: 58ch; margin-top: 14px; }
+.rules { display: grid; gap: 10px; }
+.rule { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; padding: 14px 16px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+.rule b { font-family: var(--font-display); font-weight: 600; display: block; }
+.rule span { color: var(--muted); font-size: 14px; }
+.rule i { font-style: normal; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--cobalt-soft); color: var(--cobalt); font-weight: 700; font-family: var(--font-display); }
+
+/* Boards */
+.board { display: flex; flex-direction: column; gap: 22px; }
+.board-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.board-head h2 { font-size: 26px; font-weight: 600; }
+.board-head p { color: var(--muted); max-width: 70ch; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--cobalt); }
+.row { display: flex; flex-wrap: wrap; gap: 32px 28px; align-items: flex-start; }
+.art { display: flex; flex-direction: column; gap: 12px; width: 340px; max-width: 100%; }
+.art.wide { width: 100%; }
+.cap b { font-family: var(--font-display); font-weight: 600; display: block; }
+.cap span { color: var(--muted); font-size: 14px; display: block; max-width: 62ch; }
+
+/* Phone frame */
+.phone { width: 100%; height: 720px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-xl);
+  overflow: hidden; display: flex; flex-direction: column; position: relative; box-shadow: 0 18px 40px -24px rgba(15,27,61,.35); }
+.status { display: flex; justify-content: space-between; padding: 12px 24px 4px; font-size: 12px; font-weight: 600; color: var(--muted); direction: ltr; }
+.screen { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 10px 18px 18px; min-height: 0; }
+.topbar { display: flex; align-items: center; gap: 10px; }
+.topbar .grow { flex: 1; min-width: 0; }
+.logo { width: 40px; height: 40px; border-radius: 50%; background: var(--cobalt); color: var(--on-cobalt); display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 700; flex: none; }
+.shop-name { font-family: var(--font-display); font-weight: 600; font-size: 17px; line-height: 1.2; }
+.sub { color: var(--muted); font-size: 13px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.pill.cobalt { background: var(--cobalt-soft); color: var(--cobalt); }
+.pill.saffron { background: var(--saffron); color: var(--on-saffron); }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+
+/* Loyalty card */
+.lcard { background: var(--cobalt); color: var(--on-cobalt); border-radius: var(--r-lg); padding: 18px; display: flex; flex-direction: column; gap: 14px; position: relative; overflow: hidden; }
+.lcard::after { content: ""; position: absolute; inset-inline-end: -40px; top: -40px; width: 150px; height: 150px; border-radius: 50%;
+  border: 18px solid currentColor; opacity: .08; }
+.lcard .reward { font-size: 13px; opacity: .85; }
+.lcard .count { font-family: var(--font-display); font-weight: 600; font-size: 40px; line-height: 1; }
+.lcard .count small { font-size: 18px; opacity: .7; font-weight: 500; }
+.stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.st { aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; border: 2px dashed currentColor; opacity: .45; font-size: 12px; font-weight: 600; }
+.st.on { opacity: 1; border: 0; background: var(--saffron); color: var(--on-saffron); }
+.st.on svg { width: 56%; height: 56%; }
+.st.on:nth-child(3n+1) { transform: rotate(-12deg); } .st.on:nth-child(3n+2) { transform: rotate(9deg); } .st.on:nth-child(3n) { transform: rotate(-4deg); }
+.st.gift { opacity: .8; border-style: solid; }
+.lcard.ready { background: var(--saffron); color: var(--on-saffron); }
+.lcard.ready .st.on { background: var(--on-saffron); color: var(--saffron); }
+.qrbox { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.qr { width: 168px; height: 168px; color: var(--print-ink); background: var(--print-bg); padding: 8px; border-radius: 12px; }
+.qr svg { width: 100%; height: 100%; display: block; }
+.code { font-family: var(--font-mono); font-weight: 600; font-size: 22px; letter-spacing: .12em; direction: ltr; }
+.hint { color: var(--muted); font-size: 13px; text-align: center; }
+.foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); }
+
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border-radius: var(--r-md); font-weight: 600; font-family: var(--font-display); font-size: 16px; padding: 0 18px; }
+.btn.primary { background: var(--cobalt); color: var(--on-cobalt); }
+.btn.huge { height: 76px; font-size: 22px; border-radius: 20px; }
+.btn.saffron { background: var(--saffron); color: var(--on-saffron); }
+.btn.ghost { background: var(--surface); border: 1px solid var(--line); }
+.btn.small { height: 36px; font-size: 13px; border-radius: 10px; padding: 0 12px; }
+.btn.wa { background: var(--ok); color: var(--surface); }
+
+/* Staff */
+.viewfinder { flex: 1; min-height: 260px; border-radius: var(--r-lg); background: var(--scrim); color: var(--on-scrim); position: relative; display: grid; place-items: center; text-align: center; padding: 20px; overflow: hidden; }
+.viewfinder .frame { position: absolute; inset: 22% 18%; }
+.viewfinder .frame i { position: absolute; width: 34px; height: 34px; border: 4px solid var(--saffron); }
+.viewfinder .frame i:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; border-radius: 10px 0 0 0; }
+.viewfinder .frame i:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; border-radius: 0 10px 0 0; }
+.viewfinder .frame i:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 10px; }
+.viewfinder .frame i:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; border-radius: 0 0 10px 0; }
+.viewfinder .scanline { position: absolute; left: 20%; right: 20%; height: 2px; background: var(--saffron); top: 50%; box-shadow: 0 0 12px var(--saffron); animation: scan 2.4s ease-in-out infinite alternate; }
+@keyframes scan { from { top: 26%; } to { top: 74%; } }
+.viewfinder p { position: relative; margin-top: auto; align-self: end; font-size: 14px; opacity: .85; }
+.field { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 16px; border-radius: var(--r-md); background: var(--surface); border: 1.5px solid var(--line); font-size: 15px; color: var(--muted); }
+.field.filled { color: var(--ink); border-color: var(--cobalt); }
+.field b { color: var(--ink); font-family: var(--font-mono); letter-spacing: .1em; direction: ltr; }
+.label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+.split { display: flex; gap: 10px; }
+.split > * { flex: 1; min-width: 0; }
+.custhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.custhead .who { font-family: var(--font-mono); font-size: 22px; font-weight: 600; direction: ltr; }
+.mini-stamps { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; color: var(--cobalt); }
+.mini-stamps .st { border-width: 1.5px; font-size: 0; }
+.mini-stamps .st.on { background: var(--cobalt); color: var(--on-cobalt); }
+.mini-stamps .st.new { background: var(--saffron); color: var(--on-saffron); box-shadow: 0 0 0 3px var(--cobalt-soft); }
+.stepper { display: flex; align-items: center; justify-content: space-between; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 6px; }
+.stepper button { width: 52px; height: 52px; border-radius: 12px; background: var(--surface-2); font-size: 26px; font-weight: 500; }
+.stepper .v { font-family: var(--font-display); font-size: 28px; font-weight: 600; text-align: center; }
+.stepper .v small { display: block; font-size: 12px; color: var(--muted); font-family: var(--font-body); font-weight: 500; }
+.toast { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--scrim); color: var(--on-scrim); border-radius: var(--r-md); padding: 12px 14px; font-size: 14px; }
+.toast button { color: var(--saffron); font-weight: 700; }
+.card-tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+
+/* Print */
+.poster { width: 100%; aspect-ratio: 148 / 210; background: var(--print-bg); color: var(--print-ink); border-radius: 6px; padding: 26px 24px; display: flex; flex-direction: column; gap: 14px;
+  box-shadow: 0 18px 40px -24px rgba(15,27,61,.45); border: 1px solid var(--print-line); }
+.poster .p-top { display: flex; align-items: center; gap: 10px; }
+.poster .p-logo { width: 38px; height: 38px; border-radius: 50%; background: var(--print-cobalt); color: #FFFFFF; display: grid; place-items: center; font-weight: 700; font-family: var(--font-display); }
+.poster h3 { font-size: 34px; line-height: 1.1; font-weight: 700; color: var(--print-cobalt); }
+.poster .p-sub { font-size: 16px; }
+.poster .p-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: auto; }
+.poster .p-act { border: 1.5px solid var(--print-line); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; font-size: 13px; font-weight: 600; }
+.poster .p-act .qr { width: 100%; height: auto; aspect-ratio: 1; padding: 0; }
+.nfc-zone { width: 100%; aspect-ratio: 1; border-radius: 50%; border: 2.5px dashed var(--print-cobalt); display: grid; place-items: center; color: var(--print-cobalt); }
+.nfc-zone svg { width: 46%; height: 46%; }
+.poster .p-en { font-size: 12px; color: #5A6480; direction: ltr; text-align: left; }
+.poster .p-foot { display: flex; justify-content: space-between; font-size: 11px; color: #5A6480; border-top: 1px solid var(--print-line); padding-top: 8px; }
+.pvc { width: 100%; aspect-ratio: 85.6 / 54; border-radius: 14px; background: var(--print-cobalt); color: #FFFFFF; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden;
+  box-shadow: 0 18px 40px -20px rgba(15,27,61,.6); }
+.pvc::before { content: ""; position: absolute; inset-inline-start: -30px; bottom: -60px; width: 180px; height: 180px; border-radius: 50%; border: 22px solid #FFFFFF; opacity: .08; }
+.pvc .row1 { display: flex; justify-content: space-between; align-items: center; }
+.pvc svg { width: 34px; height: 34px; }
+.pvc .nm { font-family: var(--font-display); font-weight: 600; font-size: 18px; }
+.pvc .cd { font-family: var(--font-mono); letter-spacing: .14em; font-size: 15px; direction: ltr; text-align: end; }
+.sticker { width: 150px; height: 150px; border-radius: 50%; background: var(--print-bg); color: var(--print-cobalt); border: 1px solid var(--print-line); display: grid; place-items: center; text-align: center; font-size: 12px; font-weight: 600;
+  box-shadow: 0 14px 30px -18px rgba(15,27,61,.5); }
+.sticker svg { width: 46px; height: 46px; display: block; margin: 0 auto 4px; }
+.nfc-note { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 16px; display: grid; gap: 10px; font-size: 14px; }
+.nfc-note h3 { font-size: 16px; font-weight: 600; }
+.nfc-note ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 6px; color: var(--muted); }
+.nfc-note b { color: var(--ink); }
+
+/* Signup */
+.steps { display: flex; gap: 6px; }
+.steps i { flex: 1; height: 4px; border-radius: 4px; background: var(--line); }
+.steps i.on { background: var(--cobalt); }
+.input { display: flex; flex-direction: column; gap: 6px; }
+.input .box { height: 50px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); display: flex; align-items: center; padding: 0 14px; font-size: 15px; }
+.input .box.focus { border-color: var(--cobalt); box-shadow: 0 0 0 4px var(--cobalt-soft); }
+.input .help { font-size: 12px; color: var(--muted); }
+.input .help b { color: var(--cobalt); font-family: var(--font-mono); font-weight: 500; letter-spacing: 0; }
+.or { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.preview-card { background: var(--cobalt); color: var(--on-cobalt); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.preview-card .stamps { gap: 6px; }
+.preview-card .st { border-width: 1.5px; }
+.done-mark { width: 72px; height: 72px; border-radius: 50%; background: var(--ok-soft); color: var(--ok); display: grid; place-items: center; }
+.done-mark svg { width: 36px; height: 36px; }
+.task { display: flex; align-items: center; gap: 12px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+.task .ix { width: 40px; height: 40px; border-radius: 12px; background: var(--cobalt-soft); color: var(--cobalt); display: grid; place-items: center; flex: none; }
+.task .ix svg { width: 22px; height: 22px; }
+.task b { font-family: var(--font-display); font-weight: 600; display: block; }
+.task span { color: var(--muted); font-size: 13px; }
+.task.first { border-color: var(--cobalt); box-shadow: 0 0 0 3px var(--cobalt-soft); }
+
+/* Portal (desktop) */
+.scroller { overflow-x: auto; padding-bottom: 8px; }
+.desk { width: 1140px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 24px 50px -30px rgba(15,27,61,.4); }
+.desk-bar { display: flex; align-items: center; gap: 18px; padding: 14px 24px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.tabs { display: flex; gap: 4px; margin-inline-start: 12px; }
+.tabs a { padding: 8px 14px; border-radius: 10px; font-weight: 600; font-size: 14px; color: var(--muted); text-decoration: none; }
+.tabs a.on { background: var(--cobalt-soft); color: var(--cobalt); }
+.desk-bar .grow { flex: 1; }
+.desk-body { padding: 26px 28px 30px; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 22px; }
+.hero-stat { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 14px; }
+.hs-main { background: var(--cobalt); color: var(--on-cobalt); border-radius: var(--r-lg); padding: 22px; display: flex; flex-direction: column; gap: 6px; }
+.hs-main .big { font-family: var(--font-display); font-size: 56px; font-weight: 600; line-height: 1; }
+.hs-main p { font-size: 16px; }
+.hs-main small { opacity: .8; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px; display: flex; flex-direction: column; gap: 4px; }
+.kpi .v { font-family: var(--font-display); font-size: 32px; font-weight: 600; line-height: 1.1; }
+.kpi .l { color: var(--muted); font-size: 13px; }
+.kpi .d { font-size: 12px; font-weight: 600; color: var(--ok); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.panel-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.panel-h h3 { font-size: 18px; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--muted); }
+.chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.msg-row { display: grid; grid-template-columns: 6px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.msg-row .sev { width: 6px; height: 38px; border-radius: 4px; background: var(--saffron); }
+.msg-row .sev.gift { background: var(--ok); }
+.msg-row .sev.away { background: var(--muted); opacity: .5; }
+.msg-row .ph { font-family: var(--font-mono); font-weight: 600; direction: ltr; unicode-bidi: isolate; }
+.msg-row .why { color: var(--muted); font-size: 13px; }
+.msg-row.locked { opacity: .45; filter: blur(.6px); }
+.upsell { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border-radius: var(--r-md); background: var(--cobalt-soft); color: var(--cobalt); font-size: 14px; font-weight: 600; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart text { fill: var(--muted); font-size: 11px; font-family: var(--font-body); }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .bar { fill: var(--cobalt-soft); }
+.chart .bar.now { fill: var(--cobalt); }
+.chart .vlabel { fill: var(--ink); font-weight: 600; }
+.act { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 14px; padding: 8px 0; border-top: 1px solid var(--line); }
+.av { width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-weight: 700; font-size: 12px; color: var(--muted); }
+.act time { color: var(--muted); font-size: 12px; }
+
+/* Portal (mobile) */
+.bottom-nav { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); background: var(--surface); padding: 8px 6px 14px; }
+.bottom-nav a { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: var(--muted); text-decoration: none; }
+.bottom-nav a svg { width: 22px; height: 22px; }
+.bottom-nav a.on { color: var(--cobalt); }
+.m-hero { background: var(--cobalt); color: var(--on-cobalt); border-radius: var(--r-lg); padding: 16px; }
+.m-hero .big { font-family: var(--font-display); font-size: 44px; font-weight: 600; line-height: 1; }
+.m-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.m-kpis .kpi { padding: 10px; border-radius: var(--r-md); }
+.m-kpis .kpi .v { font-size: 22px; }
+.m-kpis .kpi .l { font-size: 11px; }
+.screen.scroll { overflow: hidden; }
+
+/* Settings */
+.swatches { display: flex; gap: 10px; }
+.swatches i { width: 34px; height: 34px; border-radius: 50%; display: block; border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.swatches i.on { box-shadow: 0 0 0 2px var(--ink); }
+.more { display: flex; align-items: center; justify-content: space-between; padding: 14px; border: 1px dashed var(--line); border-radius: var(--r-md); color: var(--muted); font-size: 14px; }
+.more b { color: var(--ink); font-weight: 600; }
+.stepper.compact button { width: 44px; height: 44px; }
+.stepper.compact .v { font-size: 22px; }
+
+/* Changes table */
+.changes { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.changes table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 14px; }
+.changes th, .changes td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.changes th { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.changes td:first-child { font-family: var(--font-display); font-weight: 600; white-space: nowrap; }
+.changes tr:last-child td { border-bottom: 0; }
+.cut { color: var(--warn); font-weight: 600; }
+
+@media (max-width: 860px) {
+  .mast { grid-template-columns: 1fr; }
+  .art { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .viewfinder .scanline { animation: none; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bean" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5c5 0 8.5 4.3 8.5 9.5S17 21.5 12 21.5 3.5 17.2 3.5 12 7 2.5 12 2.5Zm1.2 2.2c-1.9 2.3-2.2 4.4-1 6.6 1.3 2.4 1 4.9-1 7.6 4.6-.2 7.3-3.6 7.3-6.9 0-3.4-2.2-6.5-5.3-7.3Z"/></symbol>
+  <symbol id="gift" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1.2C7 7 9 7 12 7Zm0 0c1.5-3 5-3.5 5-1.2C17 7 15 7 12 7Z"/></symbol>
+  <symbol id="nfc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M9.5 6a9 9 0 0 1 0 12"/><path d="M13 3.5a13 13 0 0 1 0 17"/></g></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="print" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 11 12 4l8 7v9h-5v-5H9v5H4z"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.8.7 3 2.4 3.5 5.2" stroke-linecap="round"/></g></symbol>
+  <symbol id="badge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M8 17c.7-1.7 2.1-2.5 4-2.5s3.3.8 4 2.5"/></g></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke-linecap="round"/></g></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Zm4.6 13.3c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.9-4.5-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.1 1.4Z"/></symbol>
+</svg>
+
+<div class="wrap">
+
+<header class="mast">
+  <div>
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">خ</div>
+      <div><b style="font-family:var(--font-display);font-size:20px">Khatm · ختم</b><small>Working name · digital stamp card</small></div>
+    </div>
+    <h1>One screen per person. <em>Every stamp in one tap.</em></h1>
+    <p class="lede">A full redesign of the customer card, the counter, the staff screen, owner signup and the owner portal. Arabic first, built for cheap Android phones and mobile data, with a new identity of its own: cobalt ink and a saffron stamp, taken from the painted doors and tiles of the old medina.</p>
+  </div>
+  <div class="rules">
+    <div class="rule"><i>1</i><div><b>One main action per screen</b><span>Customer shows a code. Staff taps one button. Owner messages regulars.</span></div></div>
+    <div class="rule"><i>2</i><div><b>The phone number is the card</b><span>A lost phone or cleared browser never loses stamps. Staff can stamp from 4 digits.</span></div></div>
+    <div class="rule"><i>3</i><div><b>Never block the counter</b><span>Plan limits touch the owner's tools, never stamping or rewards.</span></div></div>
+    <div class="rule"><i>4</i><div><b>Arabic first, English one tap away</b><span>Right-to-left layouts are designed, not mirrored after the fact.</span></div></div>
+  </div>
+</header>
+
+<!-- CUSTOMER -->
+<section class="board">
+  <div class="board-head"><span class="eyebrow">Customer</span><h2>The card</h2><p>No app, no account. The code sits above the fold, so a customer opens the card and turns the phone around.</p></div>
+  <div class="row">
+    <div class="art">
+      <div class="phone" dir="rtl" lang="ar">
+        <div class="status"><span>9:41</span><span>4G ▮▮▮</span></div>
+        <div class="screen">
+          <div class="topbar"><div class="logo">ن</div><div class="grow"><div class="shop-name">مقهى النخلة</div><div class="sub">بطاقة الأختام</div></div><span class="pill">EN</span></div>
+          <div class="lcard">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px">
+              <div><div class="reward">المكافأة: كابتشينو مجاني</div><div class="count num" dir="ltr">6 <small>/ 10</small></div></div>
+              <span class="pill saffron">باقي 4</span>
+            </div>
+            <div class="stamps" dir="rtl">
+              <span class="st on"><svg><use href="#bean"/></svg></span><span class="st on"><svg><use href="#bean"/></svg></span><span class="st on"><svg><use href="#bean"/></svg></span><span class="st on"><svg><use href="#bean"/></svg></span><span class="st on"><svg><use href="#bean"/></svg></span>
+              <span class="st on"><svg><use href="#bean"/></svg></span><span class="st">7</span><span class="st">8</span><span class="st">9</span><span class="st gift"><svg width="16" height="16"><use href="#gift"/></svg></span>
+            </div>
+          </div>
+          <div class="qrbox">
+            <div class="qr" data-qr="482917"></div>
+            <div class="code">482 917</div>
+            <div class="hint">أظهر هذا الرمز للعامل عند الطلب</div>
+          </div>
+          <div class="foot"><span>رقمك محفوظ <b class="num" dir="ltr" style="color:var(--ink)">•• 5521</b></span><button class="btn ghost small">أضفها للشاشة الرئيسية</button></div>
+        </div>
+      </div>
+      <div class="cap"><b>Card, collecting</b><span>The stamp count is the biggest number on the screen. A 6-digit code replaces the 36-character id, and the saved phone number is shown so the customer trusts the card can't be lost.</span></div>
+    </div>
+
+    <div class="art">
+      <div class="phone" lang="en">
+        <div class="status"><span>9:41</span><span>4G ▮▮▮</span></div>
+        <div class="screen">
+          <div class="topbar"><div class="logo">N</div><div class="grow"><div class="shop-name">Al-Nakhla Café</div><div class="sub">Stamp card</div></div><span class="pill">عربي</span></div>
+          <div class="lcard ready">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+              <span class="pill" style="background:var(--on-saffron);color:var(--saffron)">1 reward waiting</span>
+              <svg width="28" height="28"><use href="#gift"/></svg>
+            </div>
+            <div class="count" style="font-size:30px">Your free cappuccino is ready</div>
+            <div class="reward">Use it today or on any visit. Your next card has already started: <b class="num">1 / 10</b>.</div>
+          </div>
+          <div class="qrbox">
+            <div class="qr" data-qr="482917"></div>
+            <div class="code">482 917</div>
+            <div class="hint">Show this when you order. Staff tap “Use reward”.</div>
+          </div>
+          <div class="foot"><span>Number saved <b class="num" style="color:var(--ink)">•• 5521</b></span><span>Privacy</span></div>
+        </div>
+      </div>
+      <div class="cap"><b>Card, reward ready</b><span>The whole card turns saffron so it reads across a counter. Rewards are saved, not spent on the last stamp, so the customer chooses when to use one.</span></div>
+    </div>
+
+    <div class="art">
+      <div class="phone" dir="rtl" lang="ar">
+        <div class="status"><span>9:41</span><span>4G ▮▮▮</span></div>
+        <div class="screen">
+          <div class="topbar"><div class="logo">ن</div><div class="grow"><div class="shop-name">مقهى النخلة</div><div class="sub">أول ختم لك</div></div></div>
+          <div class="preview-card" style="padding:16px">
+            <div style="font-family:var(--font-display);font-size:22px;font-weight:600">أهلاً بك! حصلت على ختمك الأول</div>
+            <div class="stamps"><span class="st on"><svg><use href="#bean"/></svg></span><span class="st on"><svg><use href="#bean"/></svg></span><span class="st">3</span><span class="st">4</span><span class="st">5</span></div>
+            <div style="font-size:13px;opacity:.85">ختم ترحيبي إضافي من المقهى</div>
+          </div>
+          <div class="card-tile">
+            <div style="font-family:var(--font-display);font-weight:600;font-size:17px">احفظ بطاقتك برقم هاتفك</div>
+            <div class="sub">إذا غيّرت هاتفك، تبقى أختامك. لا رسائل مزعجة.</div>
+            <div class="field filled" dir="ltr"><span style="color:var(--muted)">+218</span><b>91 234 5521</b></div>
+            <button class="btn primary">احفظ</button>
+            <button class="btn small" style="color:var(--muted)">لاحقاً</button>
+          </div>
+          <div class="foot" style="justify-content:center"><span>المقهى قد يراسلك على واتساب بالعروض</span></div>
+        </div>
+      </div>
+      <div class="cap"><b>First stamp: save with a phone number</b><span>Asked once, right after the first stamp, when the customer already has something to keep. One field, one button, a clear “later”.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTER / NFC -->
+<section class="board">
+  <div class="board-head"><span class="eyebrow">Counter</span><h2>Poster, NFC sticker and NFC card</h2><p>Scan or tap to join. NFC works because a tag only holds the café's link: iPhones and Android phones open it with no app.</p></div>
+  <div class="row">
+    <div class="art">
+      <div class="poster" dir="rtl" lang="ar">
+        <div class="p-top"><div class="p-logo">ن</div><b style="font-family:var(--font-display);font-size:17px">مقهى النخلة</b></div>
+        <h3>اجمع 10 أختام، والكابتشينو العاشر علينا</h3>
+        <div class="p-sub">بدون تطبيق وبدون تسجيل. يكفي هاتفك.</div>
+        <div class="p-actions">
+          <div class="p-act"><div class="qr" data-qr="nakhla"></div>امسح الرمز</div>
+          <div class="p-act"><div class="nfc-zone"><svg><use href="#nfc"/></svg></div>أو المس هنا بهاتفك</div>
+        </div>
+        <div class="p-en">Collect 10 stamps, your 10th cappuccino is on us. Scan or tap your phone.</div>
+        <div class="p-foot"><span dir="ltr">nakhla.khatm.ly</span><span>Khatm ختم</span></div>
+      </div>
+      <div class="cap"><b>Counter poster (A5 table tent)</b><span>Generated at signup with the café's name, reward and stamp count. The circle marks where an NFC sticker goes behind the paper.</span></div>
+    </div>
+
+    <div class="art">
+      <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+        <div class="sticker" lang="ar"><div><svg><use href="#nfc"/></svg>المس بهاتفك<br><span style="font-weight:500;color:#5A6480">Tap your phone</span></div></div>
+        <div class="nfc-note" style="flex:1;min-width:150px">
+          <h3>NFC sticker</h3>
+          <span style="color:var(--muted)">NTAG213, about 1 LYD each. Written once with the café link. Goes on the counter, the poster or the till.</span>
+        </div>
+      </div>
+      <div class="pvc" lang="ar" dir="rtl">
+        <div class="row1"><span class="nm">مقهى النخلة</span><svg><use href="#nfc"/></svg></div>
+        <div><div style="font-size:12px;opacity:.8">بطاقة الأختام</div><div class="cd">482 917</div></div>
+      </div>
+      <div class="nfc-note">
+        <h3>What NFC can and can't do on the web</h3>
+        <ul>
+          <li><b>Customer taps the sticker:</b> works on iPhone and Android. It opens the café link, which opens their card.</li>
+          <li><b>Staff taps a customer's plastic card:</b> works only in Chrome on Android (Web NFC). The card holds the card code, so staff stamp it like a scan.</li>
+          <li><b>Staff tapping a customer's phone:</b> not possible from a web app on either platform. QR, phone number and code cover it.</li>
+        </ul>
+      </div>
+      <div class="cap"><b>Plastic NFC card (optional, Pro)</b><span>For regulars without a smartphone or with no data. Sold by the café or given to its best customers.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STAFF -->
+<section class="board">
+  <div class="board-head"><span class="eyebrow">Staff</span><h2>The till screen</h2><p>Three ways in, one screen out. Whether staff scan, type 4 digits or tap an NFC card, they land on the same result with one big button.</p></div>
+  <div class="row">
+    <div class="art">
+      <div class="phone" dir="rtl" lang="ar">
+        <div class="status"><span>10:42</span><span>4G ▮▮▮</span></div>
+        <div class="screen">
+          <div class="topbar"><div class="logo">ن</div><div class="grow"><div class="shop-name">الكاشير</div><div class="sub">مقهى النخلة</div></div><span class="pill cobalt">أحمد</span></div>
+          <span class="pill saffron" style="align-self:flex-start">اليوم: أختام مضاعفة</span>
+          <div class="viewfinder"><div class="frame"><i></i><i></i><i></i><i></i></div><div class="scanline"></div><p>وجّه الكاميرا إلى رمز الزبون</p></div>
+          <div class="stack">
+            <span class="label">أو اكتب آخر 4 أرقام من الهاتف أو رمز البطاقة</span>
+            <div class="field filled"><b>5521</b><span style="margin-inline-start:auto" class="pill ok">زبون واحد</span></div>
+          </div>
+          <button class="btn ghost"><svg width="20" height="20"><use href="#nfc"/></svg>المس بطاقة NFC</button>
+        </div>
+      </div>
+      <div class="cap"><b>Find the customer</b><span>The camera opens immediately. Below it, the last 4 digits of a phone number find a card. Today's promotion is shown so staff don't need to remember it.</span></div>
+    </div>
+
+    <div class="art">
+      <div class="phone" dir="rtl" lang="ar">
+        <div class="status"><span>10:42</span><span>4G ▮▮▮</span></div>
+        <div class="screen">
+          <div class="topbar"><button class="pill" aria-label="رجوع">→ رجوع</button><div class="grow"></div><span class="pill cobalt">أحمد</span></div>
+          <div class="card-tile">
+            <div class="custhead"><span class="who">•• 5521</span><span class="pill">الزيارة 14</span></div>
+            <div class="mini-stamps"><span class="st on"></span><span class="st on"></span><span class="st on"></span><span class="st on"></span><span class="st on"></span><span class="st on"></span><span class="st"></span><span class="st"></span><span class="st"></span><span class="st"></span></div>
+            <div class="sub"><b class="num" style="color:var(--ink)">6 / 10</b> · كابتشينو مجاني</div>
+          </div>
+          <div class="stepper"><button aria-label="أقل">−</button><div class="v num">2<small>أختام (مضاعفة اليوم)</small></div><button aria-label="أكثر">+</button></div>
+          <button class="btn primary huge">أضف ختمين</button>
+          <button class="btn saffron"><svg width="20" height="20"><use href="#gift"/></svg>استخدم مكافأة (1)</button>
+          <div class="foot" style="justify-content:center">للإضافة لاحقاً: الزبون يعطيك رقمه</div>
+        </div>
+      </div>
+      <div class="cap"><b>One customer, one button</b><span>The button says exactly what will happen. The stepper defaults to today's promotion. A reward button appears only when there is one waiting.</span></div>
+    </div>
+
+    <div class="art">
+      <div class="phone" dir="rtl" lang="ar">
+        <div class="status"><span>10:43</span><span>4G ▮▮▮</span></div>
+        <div class="screen">
+          <div class="topbar"><div class="logo">ن</div><div class="grow"><div class="shop-name">الكاشير</div><div class="sub">مقهى النخلة</div></div><span class="pill cobalt">أحمد</span></div>
+          <div class="card-tile" style="align-items:center;text-align:center;padding:26px 16px">
+            <div class="done-mark"><svg><use href="#check"/></svg></div>
+            <div style="font-family:var(--font-display);font-size:24px;font-weight:600">تمت إضافة ختمين</div>
+            <div class="mini-stamps" style="width:100%"><span class="st on"></span><span class="st on"></span><span class="st on"></span><span class="st on"></span><span class="st on"></span><span class="st on"></span><span class="st new"></span><span class="st new"></span><span class="st"></span><span class="st"></span></div>
+            <div class="sub"><b class="num" style="color:var(--ink)">8 / 10</b> · باقي ختمين على المكافأة</div>
+          </div>
+          <button class="btn primary">الزبون التالي</button>
+          <div style="margin-top:auto" class="toast"><span>أضفت ختمين لـ <b class="num" dir="ltr">•• 5521</b></span><button>تراجع</button></div>
+        </div>
+      </div>
+      <div class="cap"><b>Done, with undo</b><span>The confirmation shows the new stamps in saffron. Undo stays on screen for 10 minutes. “Next customer” goes straight back to the camera.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNUP -->
+<section class="board">
+  <div class="board-head"><span class="eyebrow">Owner signup</span><h2>From zero to a printed poster in 3 screens</h2><p>Only what's needed to stamp the first customer. Logo, colours, staff and promotions wait in Settings.</p></div>
+  <div class="row">
+    <div class="art">
+      <div class="phone" lang="en">
+        <div class="status"><span>9:41</span><span>4G ▮▮▮</span></div>
+        <div class="screen">
+          <div class="steps"><i class="on"></i><i></i><i></i></div>
+          <div class="brand" style="margin-top:6px"><div class="brand-mark" style="width:42px;height:42px;font-size:20px">خ</div><b style="font-family:var(--font-display)">Khatm</b></div>
+          <h3 style="font-size:28px;font-weight:600;line-height:1.15">A stamp card for your café, ready in 3 minutes</h3>
+          <p class="sub" style="font-size:14px">Free for your first 50 customers. No card details needed.</p>
+          <button class="btn ghost">Continue with Google</button>
+          <div class="or">or</div>
+          <div class="input"><span class="label">Email</span><div class="box focus">owner@alnakhla.ly</div></div>
+          <div class="input"><span class="label">Password</span><div class="box">••••••••••</div></div>
+          <button class="btn primary">Create account</button>
+          <div class="foot" style="justify-content:center">Already have a café? <b style="color:var(--cobalt)">Sign in</b></div>
+        </div>
+      </div>
+      <div class="cap"><b>1 · Account</b><span>Google first, since it needs no confirmation email. Email still works for everyone else.</span></div>
+    </div>
+
+    <div class="art">
+      <div class="phone" lang="en">
+        <div class="status"><span>9:42</span><span>4G ▮▮▮</span></div>
+        <div class="screen">
+          <div class="steps"><i class="on"></i><i class="on"></i><i></i></div>
+          <h3 style="font-size:22px;font-weight:600">Your card</h3>
+          <div class="preview-card">
+            <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-family:var(--font-display)">Al-Nakhla Café</b><span class="num" style="font-size:13px;opacity:.85">0 / 10</span></div>
+            <div class="stamps"><span class="st">1</span><span class="st">2</span><span class="st">3</span><span class="st">4</span><span class="st">5</span><span class="st">6</span><span class="st">7</span><span class="st">8</span><span class="st">9</span><span class="st gift"><svg width="12" height="12"><use href="#gift"/></svg></span></div>
+            <div style="font-size:12px;opacity:.85">Reward: free cappuccino</div>
+          </div>
+          <div class="input"><span class="label">Café name</span><div class="box">Al-Nakhla Café</div><span class="help">Your link: <b>alnakhla.khatm.ly</b> · change</span></div>
+          <div class="input"><span class="label">Reward</span><div class="box focus">Free cappuccino</div></div>
+          <div class="split" style="align-items:end">
+            <div class="input"><span class="label">Stamps needed</span><div class="stepper compact"><button>−</button><div class="v num">10</div><button>+</button></div></div>
+            <div class="input"><span class="label">Manager PIN</span><div class="box num" style="height:58px;letter-spacing:.3em">• • • •</div></div>
+          </div>
+          <button class="btn primary" style="margin-top:auto">Create my card</button>
+        </div>
+      </div>
+      <div class="cap"><b>2 · Café details</b><span>Four fields with a live preview. The link is suggested from the name. For an Arabic-only name it falls back to a short code the owner can change.</span></div>
+    </div>
+
+    <div class="art">
+      <div class="phone" lang="en">
+        <div class="status"><span>9:44</span><span>4G ▮▮▮</span></div>
+        <div class="screen">
+          <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+          <div class="done-mark" style="margin-top:8px"><svg><use href="#check"/></svg></div>
+          <h3 style="font-size:26px;font-weight:600;line-height:1.15">Al-Nakhla Café is live</h3>
+          <p class="sub" style="font-size:14px">Three things to do before your next customer:</p>
+          <div class="task first"><div class="ix"><svg><use href="#print"/></svg></div><div><b>Print your counter poster</b><span>A5, with your QR code</span></div></div>
+          <div class="task"><div class="ix"><svg><use href="#phone"/></svg></div><div><b>Open the staff screen here</b><span>Any phone or tablet you already have</span></div></div>
+          <div class="task"><div class="ix"><svg><use href="#bean"/></svg></div><div><b>Stamp yourself first</b><span>Scan your own poster to try it</span></div></div>
+          <div class="foot" style="justify-content:center;margin-top:auto">Go to my dashboard</div>
+        </div>
+      </div>
+      <div class="cap"><b>3 · Ready</b><span>A checklist that ends with a real stamp. That first stamp is the activation metric we track in the admin page.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTAL -->
+<section class="board">
+  <div class="board-head"><span class="eyebrow">Owner portal</span><h2>Today: who came back, and who to message</h2><p>Four tabs: Today, Customers, Staff, Settings. The first thing an owner sees answers “is this working?”, and the second is something they can do about it.</p></div>
+  <div class="art wide">
+    <div class="scroller">
+      <div class="desk" lang="en">
+        <div class="desk-bar">
+          <div class="logo">N</div><b style="font-family:var(--font-display)">Al-Nakhla Café</b>
+          <nav class="tabs"><a class="on" href="#portal">Today</a><a href="#portal">Customers</a><a href="#portal">Staff</a><a href="#portal">Settings</a></nav>
+          <div class="grow"></div>
+          <span class="pill">Free plan · <span class="num">38 of 50</span> customers</span>
+          <span class="pill">عربي</span>
+        </div>
+        <div class="desk-body">
+          <div class="hero-stat">
+            <div class="hs-main"><small>December</small><div class="big num">23</div><p>customers came back this month</p><small class="num">Return rate 41% · up from 34% in November</small></div>
+            <div class="kpi"><span class="l">Active in the last 30 days</span><span class="v num">112</span><span class="d num">+18</span></div>
+            <div class="kpi"><span class="l">New customers this month</span><span class="v num">40</span><span class="d num">+9</span></div>
+            <div class="kpi"><span class="l">Rewards used this month</span><span class="v num">31</span><span class="d num">+5</span></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-h"><h3>Who to message today</h3><span class="sub">Ready-written messages, sent from your own WhatsApp</span></div>
+            <div class="chips"><span class="chip on">All 9</span><span class="chip">1 stamp away · 4</span><span class="chip">Reward waiting · 2</span><span class="chip">Not seen in 30 days · 3</span></div>
+            <div>
+              <div class="msg-row"><span class="sev"></span><div><div class="ph">+218 91 234 5521</div><div class="why">1 stamp from a free cappuccino · last visit 2 days ago</div></div><button class="btn wa small"><svg width="16" height="16"><use href="#wa"/></svg>WhatsApp</button></div>
+              <div class="msg-row"><span class="sev gift"></span><div><div class="ph">+218 92 870 1143</div><div class="why">Reward waiting since 12 Dec</div></div><button class="btn wa small"><svg width="16" height="16"><use href="#wa"/></svg>WhatsApp</button></div>
+              <div class="msg-row"><span class="sev"></span><div><div class="ph">+218 94 455 0098</div><div class="why">1 stamp from a free cappuccino · last visit today</div></div><button class="btn wa small"><svg width="16" height="16"><use href="#wa"/></svg>WhatsApp</button></div>
+              <div class="msg-row"><span class="sev away"></span><div><div class="ph">+218 91 602 7310</div><div class="why">Regular, 11 visits · not seen for 34 days</div></div><button class="btn wa small"><svg width="16" height="16"><use href="#wa"/></svg>WhatsApp</button></div>
+              <div class="msg-row locked" aria-hidden="true"><span class="sev away"></span><div><div class="ph">+218 9• ••• ••••</div><div class="why">Regular · not seen for 41 days</div></div><span class="btn ghost small">WhatsApp</span></div>
+            </div>
+            <div class="upsell"><span>5 more customers to message. Pro unlocks every customer for 75 LYD a month.</span><button class="btn primary small">See Pro</button></div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:22px;min-width:0">
+            <div class="panel chart">
+              <div class="panel-h"><h3>Visits per week</h3><span class="sub">Last 8 weeks</span></div>
+              <svg viewBox="0 0 420 170" role="img" aria-label="Weekly visits rising from 41 to 76 over 8 weeks">
+                <line class="grid" x1="30" x2="415" y1="140" y2="140"/><line class="grid" x1="30" x2="415" y1="80" y2="80" stroke-dasharray="3 4"/><line class="grid" x1="30" x2="415" y1="20" y2="20" stroke-dasharray="3 4"/>
+                <text x="24" y="144" text-anchor="end">0</text><text x="24" y="84" text-anchor="end">40</text><text x="24" y="24" text-anchor="end">80</text>
+                <rect class="bar" x="40" y="78.5" width="34" height="61.5" rx="5"/>
+                <rect class="bar" x="87" y="68" width="34" height="72" rx="5"/>
+                <rect class="bar" x="134" y="72.5" width="34" height="67.5" rx="5"/>
+                <rect class="bar" x="181" y="54.5" width="34" height="85.5" rx="5"/>
+                <rect class="bar" x="228" y="47" width="34" height="93" rx="5"/>
+                <rect class="bar" x="275" y="53" width="34" height="87" rx="5"/>
+                <rect class="bar" x="322" y="35" width="34" height="105" rx="5"/>
+                <rect class="bar now" x="369" y="26" width="34" height="114" rx="5"/>
+                <text class="vlabel" x="386" y="20" text-anchor="middle">76</text>
+                <text x="57" y="158" text-anchor="middle">4 Nov</text><text x="198" y="158" text-anchor="middle">25 Nov</text><text x="386" y="158" text-anchor="middle">This wk</text>
+              </svg>
+            </div>
+            <div class="panel">
+              <div class="panel-h"><h3>Recent activity</h3><span class="sub">All staff</span></div>
+              <div>
+                <div class="act"><span class="av">A</span><span>Ahmed added 2 stamps · <span class="num">•• 5521</span></span><time>10:42</time></div>
+                <div class="act"><span class="av">S</span><span>Salma gave a reward · <span class="num">•• 1143</span></span><time>10:15</time></div>
+                <div class="act"><span class="av">A</span><span>Ahmed undid a stamp · <span class="num">•• 0098</span></span><time>09:58</time></div>
+                <div class="act"><span class="av">S</span><span>New customer · <span class="num">•• 7702</span></span><time>09:31</time></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cap"><b>Today, desktop</b><span>One headline number, three supporting ones, then the action list. Each row has a colour stripe for its reason: saffron for close to a reward, green for a reward waiting, grey for gone quiet. On the free plan the list stops at 50 customers, and stamping is never limited.</span></div>
+  </div>
+
+  <div class="row">
+    <div class="art">
+      <div class="phone" dir="rtl" lang="ar">
+        <div class="status"><span>8:15</span><span>4G ▮▮▮</span></div>
+        <div class="screen scroll">
+          <div class="topbar"><div class="logo">ن</div><div class="grow"><div class="shop-name">مقهى النخلة</div><div class="sub">اليوم</div></div><span class="pill">مجاني · <span class="num">38/50</span></span></div>
+          <div class="m-hero"><div style="font-size:13px;opacity:.85">ديسمبر</div><div class="big num">23</div><div>زبوناً رجعوا هذا الشهر</div></div>
+          <div class="m-kpis"><div class="kpi"><span class="v num">112</span><span class="l">نشط 30 يوم</span></div><div class="kpi"><span class="v num">40</span><span class="l">جديد</span></div><div class="kpi"><span class="v num">31</span><span class="l">مكافآت</span></div></div>
+          <div class="panel" style="padding:14px;gap:4px">
+            <div class="panel-h"><h3 style="font-size:16px">راسلهم اليوم</h3><span class="pill">9</span></div>
+            <div class="msg-row"><span class="sev"></span><div><div class="ph">091 234 5521</div><div class="why">ختم واحد على المكافأة</div></div><button class="btn wa small" aria-label="واتساب"><svg width="16" height="16"><use href="#wa"/></svg></button></div>
+            <div class="msg-row"><span class="sev gift"></span><div><div class="ph">092 870 1143</div><div class="why">مكافأة تنتظره</div></div><button class="btn wa small" aria-label="واتساب"><svg width="16" height="16"><use href="#wa"/></svg></button></div>
+            <div class="msg-row"><span class="sev away"></span><div><div class="ph">091 602 7310</div><div class="why">زبون دائم · غائب 34 يوماً</div></div><button class="btn wa small" aria-label="واتساب"><svg width="16" height="16"><use href="#wa"/></svg></button></div>
+          </div>
+        </div>
+        <nav class="bottom-nav"><a class="on" href="#portal"><svg><use href="#home"/></svg>اليوم</a><a href="#portal"><svg><use href="#users"/></svg>الزبائن</a><a href="#portal"><svg><use href="#badge"/></svg>العمال</a><a href="#portal"><svg><use href="#gear"/></svg>الإعدادات</a></nav>
+      </div>
+      <div class="cap"><b>Today, owner's phone</b><span>Most owners will run the café from their phone, so the portal is designed mobile-first. The same four tabs move to a bottom bar.</span></div>
+    </div>
+
+    <div class="art">
+      <div class="phone" lang="en">
+        <div class="status"><span>8:20</span><span>4G ▮▮▮</span></div>
+        <div class="screen">
+          <div class="topbar"><div class="grow"><div class="shop-name">Settings</div><div class="sub">Changes show on every card straight away</div></div></div>
+          <div class="input"><span class="label">Café name</span><div class="box">Al-Nakhla Café</div></div>
+          <div class="input"><span class="label">Reward</span><div class="box">Free cappuccino</div></div>
+          <div class="split" style="align-items:end">
+            <div class="input"><span class="label">Stamps needed</span><div class="stepper compact"><button>−</button><div class="v num">10</div><button>+</button></div></div>
+            <div class="input"><span class="label">Logo</span><div class="box" style="height:58px;gap:10px"><span class="logo" style="width:34px;height:34px">N</span>Change</div></div>
+          </div>
+          <div class="input"><span class="label">Card colour</span><div class="swatches"><i class="on" style="background:#2348C9"></i><i style="background:#0F7A5A"></i><i style="background:#8A2E4E"></i><i style="background:#B4600B"></i><i style="background:#2F2A26"></i></div></div>
+          <div class="more"><span><b>More options</b><br>Welcome bonus, double-stamp days, time zone, branches</span><span aria-hidden="true">›</span></div>
+          <div class="more"><span><b>Security</b><br>Manager PIN, staff PINs, password</span><span aria-hidden="true">›</span></div>
+          <button class="btn primary" style="margin-top:auto">Save</button>
+        </div>
+      </div>
+      <div class="cap"><b>Settings, trimmed</b><span>The five things every café sets stay visible. Promotions, time zone and branches move behind “More options”. Recovering the manager PIN is now a setting, so it no longer needs SQL.</span></div>
+    </div>
+
+    <div class="art">
+      <div class="phone" lang="en">
+        <div class="status"><span>8:22</span><span>4G ▮▮▮</span></div>
+        <div class="screen">
+          <div class="topbar"><div class="grow"><div class="shop-name">Customers</div><div class="sub num">38 customers · 31 with a phone number</div></div></div>
+          <div class="field"><span>Search by phone or card code</span></div>
+          <div class="chips"><span class="chip on">Recent</span><span class="chip">Regulars</span><span class="chip">Reward waiting</span></div>
+          <div class="panel" style="padding:4px 14px;gap:0">
+            <div class="msg-row"><span class="sev"></span><div><div class="ph">+218 91 234 5521</div><div class="why num">8 / 10 · 14 visits · today</div></div><span class="sub">›</span></div>
+            <div class="msg-row"><span class="sev gift"></span><div><div class="ph">+218 92 870 1143</div><div class="why num">1 reward · 9 visits · 12 Dec</div></div><span class="sub">›</span></div>
+            <div class="msg-row"><span class="sev away"></span><div><div class="ph">+218 91 602 7310</div><div class="why num">3 / 10 · 11 visits · 27 Nov</div></div><span class="sub">›</span></div>
+            <div class="msg-row"><span class="sev away"></span><div><div class="ph">Card 730 115</div><div class="why num">2 / 10 · no phone · 20 Nov</div></div><span class="sub">›</span></div>
+          </div>
+          <button class="btn ghost">Copy all numbers for a WhatsApp broadcast</button>
+        </div>
+      </div>
+      <div class="cap"><b>Customers</b><span>One list with search and three filters. Opening a customer shows their history, with fixing a stamp count and deleting the card kept on that detail screen.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHANGES -->
+<section class="board">
+  <div class="board-head"><span class="eyebrow">Summary</span><h2>What changes in the app</h2><p>Mostly moving, merging and hiding. Most of the behaviour already exists in the code.</p></div>
+  <div class="changes">
+    <table>
+      <thead><tr><th>Area</th><th>Today</th><th>Redesign</th><th>Code impact</th></tr></thead>
+      <tbody>
+        <tr><td>Identity</td><td>Copied from another company's brand guide (design.md)</td><td>Own identity: cobalt ink, saffron stamp, Readex Pro and IBM Plex Sans Arabic</td><td>New tokens in tailwind.config.ts, rewrite design.md</td></tr>
+        <tr><td>Customer card</td><td>Card, QR, phone, email, wallet buttons on one page</td><td>Count, stamps, code. Phone asked once after the first stamp</td><td>Hide email and wallets per country</td></tr>
+        <tr><td>Staff screen</td><td>Scan, manual code, then actions</td><td>Camera plus 4-digit phone search, one big button, undo toast</td><td>Reorder StampScanner, reuse card lookup</td></tr>
+        <tr><td>NFC</td><td>None</td><td>Sticker on the poster (all phones). Plastic card read by Android staff phones</td><td>Sticker: none. Card: Web NFC reader on /staff</td></tr>
+        <tr><td>Signup</td><td>Email signup, then name, subdomain, PIN</td><td>Google or email, then 4 fields with preview, then a checklist</td><td>Add reward and stamps to onboarding, new ready page</td></tr>
+        <tr><td>Portal</td><td>Overview, Customers, Staff, Settings tabs</td><td>Today first, mobile bottom bar, plan chip and upsell</td><td>Reorder panels, add plan state</td></tr>
+        <tr><td>Settings</td><td>All options on one form</td><td>Five fields, then “More options” and “Security”</td><td class="cut">Move promotions, time zone and branches behind a disclosure</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</div>
+
+<script>
+// Draws a decorative QR-style code (not scannable) so mockups look real at rest.
+(function () {
+  function rand(seed) { let h = 2166136261; for (const c of String(seed)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return function () { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 1000) / 1000; }; }
+  function finder(x, y) { return '<rect x="' + x + '" y="' + y + '" width="7" height="7" fill="currentColor"/><rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="5" height="5" fill="#FFFFFF"/><rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="3" height="3" fill="currentColor"/>'; }
+  document.querySelectorAll("[data-qr]").forEach(function (el) {
+    const n = 25, r = rand(el.dataset.qr); let cells = "";
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const inFinder = (x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9);
+      if (!inFinder && r() > 0.52) cells += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
+    }
+    el.innerHTML = '<svg viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges" aria-label="Card QR code (sample)"><rect width="' + n + '" height="' + n + '" fill="#FFFFFF"/><g fill="currentColor">' + cells + '</g>' + finder(0, 0) + finder(n - 7, 0) + finder(0, n - 7) + '</svg>';
+  });
+})();
+</script>

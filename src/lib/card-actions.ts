@@ -1,5 +1,6 @@
 import { toCardJson, type CardJson, type CardRow } from "./card-json";
 import { getSupabaseAdmin } from "./supabase";
+import { product } from "../config/product";
 
 // Thin wrappers over the database functions in migration 0005. Every card
 // change happens inside one of them: atomic under concurrent staff, scoped
@@ -7,7 +8,7 @@ import { getSupabaseAdmin } from "./supabase";
 // in stamp_events.
 
 // How long staff can undo a stamp or reward handover from the counter.
-export const UNDO_WINDOW_MINUTES = 10;
+export const UNDO_WINDOW_MINUTES = product.staff.undoWindowMinutes;
 
 type RpcResult = { event_id?: string; bonus?: number; card?: CardRow; error?: string } | null;
 

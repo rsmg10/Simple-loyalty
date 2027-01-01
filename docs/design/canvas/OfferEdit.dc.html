@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Edit an offer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F2A22}a:hover{color:#141B16}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #EEEFEA; color: #1A221C; font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; display: flex; flex-direction: column; gap: 12px; padding: 52px 16px 20px; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <a href="OfferNew.dc.html" aria-label="رجوع" style="width: 44px; height: 44px; border-radius: 14px; background: #FFFFFF; color: #1A221C; display: grid; place-items: center; text-decoration: none">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"></path></svg>
+    </a>
+    <h1 style="margin: 0; font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 21px; line-height: 1.2">ختمان في الأيام الهادئة</h1>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 20px; background: #FFFFFF">
+    <div role="tablist" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: #EEEFEA">
+      <sc-for list="{{views}}" as="v" hint-placeholder-count="2">
+        <button role="tab" onClick="{{v.pick}}" style="height: 36px; border-radius: 9px; border: 0; background: {{v.bg}}; color: {{v.fg}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{v.label}}</button>
+      </sc-for>
+    </div>
+    <sc-if value="{{isCustomer}}" hint-placeholder-val="{{true}}">
+      <div style="border-radius: 16px; overflow: hidden">
+        <div style="background: #1F2A22; color: #FFFFFF; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px">
+          <span>مقهى النخلة</span><b dir="ltr" style="font-family: 'Readex Pro', sans-serif; font-size: 18px">6 / 10</b>
+        </div>
+        <div style="background: #E0A43A; color: #241500; padding: 8px 12px; font-size: 13px; font-weight: 700">اليوم {{dayName}}: كل زيارة بختمين</div>
+      </div>
+      <span style="font-size: 12px; color: #545D52">يظهر على بطاقة كل زبون وعلى ملصق الطاولة في أيام العرض.</span>
+    </sc-if>
+    <sc-if value="{{isStaff}}" hint-placeholder-val="{{false}}">
+      <div style="border-radius: 16px; background: #1A221C; color: #FFFFFF; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+        <div style="padding: 6px 10px; border-radius: 10px; background: #E0A43A; color: #241500; font-size: 12px; font-weight: 700">اليوم {{dayName}}: كل زيارة بختمين</div>
+        <div style="display: flex; align-items: center; justify-content: space-between; font-size: 13px"><span>عدد الأختام يبدأ تلقائياً من</span><b style="font-family: 'Readex Pro', sans-serif; font-size: 20px">{{mult}}</b></div>
+      </div>
+      <span style="font-size: 12px; color: #545D52">العامل لا يحتاج أن يتذكر شيئاً. الزر يضيف العدد الصحيح.</span>
+    </sc-if>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; font-weight: 600; color: #545D52">الأيام</span>
+    <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px">
+      <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+        <button onClick="{{d.toggle}}" aria-pressed="{{d.pressed}}" style="height: 46px; border-radius: 12px; border: 0; background: {{d.bg}}; color: {{d.fg}}; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; padding: 0">{{d.short}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 13px; font-weight: 600; color: #545D52">الأختام لكل زيارة</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: #FFFFFF">
+        <sc-for list="{{mults}}" as="m" hint-placeholder-count="2">
+          <button onClick="{{m.pick}}" style="height: 40px; border-radius: 9px; border: 0; background: {{m.bg}}; color: {{m.fg}}; font-family: 'Readex Pro', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer">{{m.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 13px; font-weight: 600; color: #545D52">الساعات</span>
+      <div style="height: 48px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 14px; font-weight: 600">طوال اليوم<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="color: #545D52"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"></path></svg></div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; border-radius: 18px; background: #FFFFFF; padding: 0 14px">
+    <div style="display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-size: 14px"><span>المدة</span><b>مستمر حتى توقفه</b></div>
+    <button onClick="{{toggleTell}}" style="display: flex; align-items: center; gap: 10px; min-height: 60px; border: 0; border-top: 1px solid #EEEFEA; background: transparent; font: inherit; color: #1A221C; text-align: right; cursor: pointer; padding: 0">
+      <span style="display: flex; flex-direction: column; flex-grow: 1"><span style="font-size: 14px; font-weight: 600">أخبر زبائنك على واتساب</span><span style="font-size: 12px; color: #545D52">رسالة جاهزة لـ 31 زبوناً، ترسلها من هاتفك</span></span>
+      <span style="width: 52px; height: 32px; border-radius: 999px; background: {{tellBg}}; position: relative; flex: none; display: block"><span style="position: absolute; top: 3px; right: {{tellKnob}}; width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; display: block; box-shadow: 0 1px 3px rgba(0,0,0,.3)"></span></span>
+    </button>
+  </div>
+
+  <a href="Offers.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; height: 58px; border-radius: 18px; background: #1F2A22; color: #FFFFFF; font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 18px; text-decoration: none">شغّل العرض</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { view: 'customer', days: { sun: true, mon: true }, mult: 2, tell: true };
+  }
+  renderVals() {
+    const s = this.state;
+    const all = [
+      { id: 'sat', short: 'سبت', name: 'السبت' }, { id: 'sun', short: 'أحد', name: 'الأحد' }, { id: 'mon', short: 'إثنين', name: 'الإثنين' },
+      { id: 'tue', short: 'ثلاثاء', name: 'الثلاثاء' }, { id: 'wed', short: 'أربعاء', name: 'الأربعاء' }, { id: 'thu', short: 'خميس', name: 'الخميس' }, { id: 'fri', short: 'جمعة', name: 'الجمعة' }
+    ];
+    const days = all.map((d) => {
+      const on = !!s.days[d.id];
+      return { ...d, pressed: on ? 'true' : 'false', bg: on ? '#1F2A22' : '#FFFFFF', fg: on ? '#FFFFFF' : '#545D52',
+        toggle: () => this.setState({ days: { ...s.days, [d.id]: !on } }) };
+    });
+    const firstOn = all.find((d) => s.days[d.id]);
+    const views = [{ id: 'customer', label: 'ما يراه الزبون' }, { id: 'staff', label: 'ما يراه العامل' }].map((v) => ({
+      ...v, bg: v.id === s.view ? '#FFFFFF' : 'transparent', fg: v.id === s.view ? '#1A221C' : '#545D52',
+      pick: () => this.setState({ view: v.id })
+    }));
+    const mults = [2, 3].map((m) => ({
+      label: '×' + m, bg: m === s.mult ? '#1F2A22' : 'transparent', fg: m === s.mult ? '#FFFFFF' : '#1A221C',
+      pick: () => this.setState({ mult: m })
+    }));
+    return {
+      views, days, mults, mult: s.mult,
+      isCustomer: s.view === 'customer', isStaff: s.view === 'staff',
+      dayName: firstOn ? firstOn.name : '—',
+      tellBg: s.tell ? '#1F6F86' : '#B9BFB2', tellKnob: s.tell ? '23px' : '3px',
+      toggleTell: () => this.setState({ tell: !s.tell })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Staff</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F2A22}a:hover{color:#141B16}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #EEEFEA; color: #1A221C; font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; display: flex; flex-direction: column; gap: 12px; padding: 52px 16px 20px; overflow: hidden; position: relative">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <a href="ShopHub.dc.html" aria-label="رجوع" style="width: 44px; height: 44px; border-radius: 14px; background: #FFFFFF; color: #1A221C; display: grid; place-items: center; text-decoration: none">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"></path></svg>
+    </a>
+    <h1 style="margin: 0; font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 24px; flex-grow: 1">العمّال</h1>
+    <button onClick="{{openAdd}}" style="display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border-radius: 14px; border: 0; background: #1F2A22; color: #FFFFFF; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 5v14M5 12h14"></path></svg>أضف
+    </button>
+  </div>
+
+  <div style="display: flex; flex-direction: column; border-radius: 20px; background: #FFFFFF; padding: 0 14px">
+    <sc-for list="{{people}}" as="p" hint-placeholder-count="4">
+      <div style="display: flex; align-items: center; gap: 12px; min-height: 72px; border-top: {{p.line}}; opacity: {{p.opacity}}">
+        <span style="width: 42px; height: 42px; border-radius: 50%; background: {{p.tint}}; color: {{p.ink}}; display: grid; place-items: center; font-weight: 700; flex: none">{{p.initial}}</span>
+        <div style="display: flex; flex-direction: column; flex-grow: 1; min-width: 0">
+          <span style="display: flex; align-items: center; gap: 6px"><b style="font-size: 15px">{{p.name}}</b><span style="padding: 1px 8px; border-radius: 999px; background: #EEEFEA; color: #545D52; font-size: 11px; font-weight: 700">{{p.role}}</span></span>
+          <span style="font-size: 12px; color: #545D52">{{p.meta}}</span>
+        </div>
+        <span style="font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 18px">{{p.today}}</span>
+      </div>
+    </sc-for>
+  </div>
+  <span style="font-size: 12px; color: #545D52; padding: 0 4px">الرقم بجانب كل اسم: أختام اليوم. إيقاف العامل يحفظ سجله.</span>
+
+  <div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 20px; background: #FFFFFF">
+    <span style="font-weight: 600; font-size: 15px">ما يستطيع كل دور فعله</span>
+    <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+      <div style="display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)); gap: 6px"><span></span><b style="text-align: center">عامل</b><b style="text-align: center">مدير</b></div>
+      <sc-for list="{{perms}}" as="r" hint-placeholder-count="5">
+        <div style="display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)); gap: 6px; align-items: center">
+          <span style="color: #3F483F">{{r.label}}</span>
+          <span style="text-align: center; color: {{r.staffColor}}; font-weight: 700">{{r.staff}}</span>
+          <span style="text-align: center; color: #1F6F86; font-weight: 700">✓</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <sc-if value="{{adding}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0; background: rgba(26,34,28,.45); display: flex; flex-direction: column; justify-content: flex-end">
+      <div style="background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 12px 18px 26px; display: flex; flex-direction: column; gap: 12px">
+        <span style="align-self: center; width: 40px; height: 5px; border-radius: 5px; background: #DCDFD6; display: block"></span>
+        <b style="font-family: 'Readex Pro', sans-serif; font-size: 20px">عامل جديد</b>
+        <label for="staff-name" style="font-size: 13px; font-weight: 600; color: #545D52">الاسم</label>
+        <input id="staff-name" value="يوسف" style="height: 52px; border-radius: 14px; border: 1.5px solid #1F2A22; padding: 0 14px; font: inherit; font-size: 16px; color: #1A221C">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 14px; background: #EEEFEA">
+          <span style="flex-grow: 1; font-size: 13px">رقمه السري: <b dir="ltr" style="font-family: 'IBM Plex Mono', monospace; font-size: 18px; letter-spacing: .14em">6158</b></span>
+          <span style="font-size: 12px; color: #1F2A22; font-weight: 600">رقم آخر</span>
+        </div>
+        <button onClick="{{closeAdd}}" style="height: 54px; border-radius: 16px; border: 0; background: #1F6F86; color: #FFFFFF; font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 16px; cursor: pointer">أضفه وأرسل له الرقم على واتساب</button>
+        <button onClick="{{closeAdd}}" style="height: 40px; border: 0; background: transparent; color: #545D52; font: inherit; font-size: 14px; cursor: pointer">إلغاء</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { adding: false }; }
+  renderVals() {
+    const list = [
+      { name: 'أنت', initial: 'م', role: 'مدير', meta: 'الرقم السري: يفتح كل شيء', today: '—', tint: '#1F2A22', ink: '#FFFFFF', opacity: 1 },
+      { name: 'أحمد', initial: 'أ', role: 'عامل', meta: 'الفترة الصباحية · آخر ختم 10:42', today: '28', tint: '#F8ECD4', ink: '#5C3D00', opacity: 1 },
+      { name: 'سلمى', initial: 'س', role: 'عامل', meta: 'الفترة المسائية · آخر ختم أمس', today: '18', tint: '#DCEEF2', ink: '#1F6F86', opacity: 1 },
+      { name: 'خالد', initial: 'خ', role: 'موقوف', meta: 'أوقف في 20 نوفمبر · سجله محفوظ', today: '0', tint: '#EEEFEA', ink: '#545D52', opacity: 0.55 }
+    ];
+    const people = list.map((p, i) => ({ ...p, line: i === 0 ? '0' : '1px solid #EEEFEA' }));
+    const perms = [
+      { label: 'إضافة أختام ومكافآت', staff: '✓', staffColor: '#1F6F86' },
+      { label: 'التراجع خلال 10 دقائق', staff: '✓', staffColor: '#1F6F86' },
+      { label: 'رؤية أرقام الزبائن', staff: '—', staffColor: '#9AA396' },
+      { label: 'العروض والإعدادات', staff: '—', staffColor: '#9AA396' },
+      { label: 'تعديل رصيد زبون', staff: '—', staffColor: '#9AA396' }
+    ];
+    return {
+      people, perms, adding: this.state.adding,
+      openAdd: () => this.setState({ adding: true }),
+      closeAdd: () => this.setState({ adding: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

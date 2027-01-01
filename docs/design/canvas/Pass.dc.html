@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Home screen icon and wallet pass</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#E0A43A}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #1A221C; color: #FFFFFF; font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; display: flex; flex-direction: column; gap: 14px; padding: 52px 24px 24px; overflow: hidden">
+  <span style="font-size: 12px; font-weight: 600; color: #A3AD9F">الشاشة الرئيسية</span>
+  <div style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 14px; justify-items: center">
+    <sc-for list="{{apps}}" as="a" hint-placeholder-count="8">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 64px">
+        <sc-if value="{{a.ours}}" hint-placeholder-val="{{false}}">
+          <a href="Hub.dc.html" aria-label="بطاقاتي" style="width: 60px; height: 60px; border-radius: 16px; background: #1F2A22; display: grid; place-items: center; box-shadow: 0 0 0 3px #E0A43A; text-decoration: none">
+            <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true" style="transform: rotate(-10deg)"><circle cx="24" cy="24" r="23" fill="#E0A43A"></circle><circle cx="24" cy="24" r="18.5" fill="none" stroke="#241500" stroke-opacity=".38" stroke-width="1.6" stroke-dasharray="2.4 2.4"></circle><text x="24" y="31" text-anchor="middle" font-family="Readex Pro, sans-serif" font-weight="700" font-size="19" fill="#241500">خ</text></svg>
+          </a>
+          <span style="font-size: 11px; font-weight: 600">بطاقاتي</span>
+        </sc-if>
+        <sc-if value="{{a.other}}" hint-placeholder-val="{{true}}">
+          <span style="width: 60px; height: 60px; border-radius: 16px; background: #2F3B32; display: block"></span>
+          <span style="width: 36px; height: 6px; border-radius: 4px; background: #2F3B32; display: block; margin-top: 5px"></span>
+        </sc-if>
+      </div>
+    </sc-for>
+    <div style="position: absolute; top: 88px; right: 0; width: 230px; border-radius: 18px; background: #FFFFFF; color: #1A221C; box-shadow: 0 20px 40px -12px rgba(0,0,0,.6); overflow: hidden">
+      <sc-for list="{{quick}}" as="q" hint-placeholder-count="3">
+        <a href="Card.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border-top: {{q.line}}; color: #1A221C; text-decoration: none; font-size: 14px">
+          <span style="width: 26px; height: 26px; border-radius: 50%; background: {{q.color}}; color: #FFFFFF; display: grid; place-items: center; font-size: 11px; font-weight: 700; flex: none">{{q.initial}}</span>
+          <span style="flex-grow: 1">{{q.name}}</span>
+          <b dir="ltr" style="font-family: 'Readex Pro', sans-serif; font-size: 13px">{{q.count}}</b>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+
+  <span style="margin-top: 96px; font-size: 12px; font-weight: 600; color: #A3AD9F">بطاقة المحفظة</span>
+  <div style="border-radius: 20px; overflow: hidden; box-shadow: 0 24px 40px -20px rgba(0,0,0,.7)">
+    <div style="position: relative; background: #1F2A22; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">
+      <svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .12"><defs><pattern id="zl-pass" width="44" height="44" patternUnits="userSpaceOnUse"><g fill="none" stroke="#FFFFFF" stroke-width="1.2"><rect x="12" y="12" width="20" height="20"></rect><rect x="12" y="12" width="20" height="20" transform="rotate(45 22 22)"></rect></g></pattern></defs><rect width="100%" height="100%" fill="url(#zl-pass)"></rect></svg>
+      <div style="position: relative; display: flex; align-items: center; gap: 10px">
+        <span style="width: 32px; height: 32px; border-radius: 50%; background: #FFFFFF; color: #1F2A22; display: grid; place-items: center; font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 14px">ن</span>
+        <span style="font-family: 'Readex Pro', sans-serif; font-weight: 600; font-size: 16px; flex-grow: 1">مقهى النخلة</span>
+        <span style="display: flex; flex-direction: column; align-items: flex-end"><span style="font-size: 10px; opacity: .8">الأختام</span><b dir="ltr" style="font-family: 'Readex Pro', sans-serif; font-size: 20px; line-height: 1">7 / 10</b></span>
+      </div>
+      <div style="position: relative; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px">
+        <sc-for list="{{stamps}}" as="s" hint-placeholder-count="10">
+          <span style="aspect-ratio: 1; border-radius: 50%; display: block; background: {{s.bg}}; border: {{s.border}}; box-sizing: border-box"></span>
+        </sc-for>
+      </div>
+      <div style="position: relative; display: flex; justify-content: space-between; font-size: 12px">
+        <span style="display: flex; flex-direction: column"><span style="opacity: .8">المكافأة</span><b style="font-size: 14px">كابتشينو مجاني</b></span>
+        <span style="display: flex; flex-direction: column; align-items: flex-end"><span style="opacity: .8">الرمز</span><b dir="ltr" style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: .1em">482 917</b></span>
+      </div>
+    </div>
+    <div style="background: #FFFFFF; padding: 14px; display: flex; justify-content: center">
+      <svg width="104" height="104" viewBox="0 0 21 21" role="img" aria-label="رمز البطاقة" shape-rendering="crispEdges">
+        <g fill="#1A221C"><rect x="0" y="0" width="7" height="7"></rect><rect x="14" y="0" width="7" height="7"></rect><rect x="0" y="14" width="7" height="7"></rect><rect x="8" y="0" width="1" height="2"></rect><rect x="10" y="1" width="2" height="1"></rect><rect x="9" y="3" width="1" height="3"></rect><rect x="8" y="8" width="2" height="2"></rect><rect x="11" y="8" width="1" height="3"></rect><rect x="13" y="9" width="2" height="1"></rect><rect x="16" y="8" width="1" height="2"></rect><rect x="18" y="9" width="3" height="1"></rect><rect x="3" y="9" width="3" height="1"></rect><rect x="8" y="11" width="1" height="2"></rect><rect x="10" y="12" width="3" height="1"></rect><rect x="14" y="11" width="1" height="3"></rect><rect x="8" y="14" width="2" height="1"></rect><rect x="11" y="15" width="1" height="2"></rect><rect x="9" y="17" width="3" height="1"></rect><rect x="13" y="16" width="2" height="1"></rect><rect x="16" y="15" width="1" height="3"></rect><rect x="18" y="14" width="2" height="1"></rect><rect x="17" y="19" width="3" height="1"></rect><rect x="19" y="16" width="2" height="2"></rect></g>
+        <g fill="#FFFFFF"><rect x="1" y="1" width="5" height="5"></rect><rect x="15" y="1" width="5" height="5"></rect><rect x="1" y="15" width="5" height="5"></rect></g>
+        <g fill="#1A221C"><rect x="2" y="2" width="3" height="3"></rect><rect x="16" y="2" width="3" height="3"></rect><rect x="2" y="16" width="3" height="3"></rect></g>
+      </svg>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const apps = Array.from({ length: 8 }, (_, i) => ({ ours: i === 0, other: i !== 0 }));
+    const quick = [
+      { name: 'مقهى النخلة', initial: 'ن', count: '7/10', color: '#1F2A22', line: '0' },
+      { name: 'حلويات الياسمين', initial: 'ي', count: '2/8', color: '#8A2E4E', line: '1px solid #EEEFEA' },
+      { name: 'صالون الأناقة', initial: 'أ', count: '4/6', color: '#2348C9', line: '1px solid #EEEFEA' }
+    ];
+    const stamps = Array.from({ length: 10 }, (_, i) => ({
+      bg: i < 7 ? '#E0A43A' : 'transparent',
+      border: i < 7 ? '0' : '1.5px dashed rgba(255,255,255,.5)'
+    }));
+    return { apps, quick, stamps };
+  }
+}
+</script>
+</body>
+</html>

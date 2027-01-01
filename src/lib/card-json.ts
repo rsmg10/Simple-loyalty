@@ -1,4 +1,5 @@
 import { maskPhone } from "./phone";
+import { product } from "../config/product";
 
 export type CardRow = {
   id: string;
@@ -71,7 +72,7 @@ export function applyStamp(card: {
 }
 
 // Upper bound on stamps in one go — a big order, not a typo'd "100".
-export const MAX_STAMPS_PER_PURCHASE = 10;
+export const MAX_STAMPS_PER_PURCHASE = product.stamps.maxPerVisit;
 
 // Several stamps from one purchase, applied one at a time so a purchase that
 // crosses the threshold completes the card and carries the rest onto the

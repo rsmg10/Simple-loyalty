@@ -1,8 +1,9 @@
+import { product } from "../config/product";
 // Who's worth a WhatsApp message today: customers one stamp from a reward,
 // and regulars who've stopped coming. Only customers who added a phone
 // number (and were told the café may message them) can appear.
 
-export const LAPSED_AFTER_DAYS = 30;
+export const LAPSED_AFTER_DAYS = product.customers.lapsedAfterDays;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 export type ReminderRow = {
