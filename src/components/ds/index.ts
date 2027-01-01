@@ -1,7 +1,7 @@
 // Shared components built from the Design canvas. Screens import from here.
 export { BottomNav, type BottomNavItem } from "./BottomNav";
 export { BottomSheet, DockedSheet } from "./BottomSheet";
-export { Button, buttonClass, type ButtonVariant } from "./Button";
+export { Button, buttonClass, type ButtonSize, type ButtonVariant } from "./Button";
 export { Badge, Chip, type BadgeTone } from "./Chip";
 export { Icon, iconPaths, type IconName } from "./icons";
 export { InkStamp, InkStampGrid } from "./InkStamp";
@@ -13,4 +13,4 @@ export { shopInitial, stampRotation, stampStates, type StampState } from "./stam
 export { TilePattern } from "./TilePattern";
 export { Ticket, TicketRow } from "./Ticket";
 export { Toggle, ToggleTrack } from "./Toggle";
-export { cx } from "./cx";
+export { cx, focusRing, hitArea } from "./cx";

@@ -11,6 +11,8 @@ type InkStampProps = {
   showNumber?: boolean;
   /** Small stamps (ten in a row) use a heavier ring so it stays visible. */
   dense?: boolean;
+  /** Ink this stamp in after a delay (welcome stamps, one by one). */
+  inkDelayMs?: number;
 };
 
 /**
@@ -21,7 +23,7 @@ type InkStampProps = {
  *  - pending: about to be added (staff preview); white disc
  *  - empty: dashed outline
  */
-export function InkStamp({ state, initial, index, showNumber = false, dense = false }: InkStampProps) {
+export function InkStamp({ state, initial, index, showNumber = false, dense = false, inkDelayMs }: InkStampProps) {
   if (state === "empty") {
     return (
       <span
@@ -41,8 +43,8 @@ export function InkStamp({ state, initial, index, showNumber = false, dense = fa
     <svg
       viewBox="0 0 48 48"
       aria-hidden="true"
-      className={cx("aspect-square w-full", isNew && "motion-safe:animate-ink-in")}
-      style={{ rotate: `${stampRotation(index)}deg` }}
+      className={cx("aspect-square w-full", (isNew || inkDelayMs !== undefined) && "motion-safe:animate-ink-in")}
+      style={{ rotate: `${stampRotation(index)}deg`, animationDelay: inkDelayMs !== undefined ? `${inkDelayMs}ms` : undefined }}
     >
       <circle
         cx="24"
@@ -69,7 +71,7 @@ export function InkStamp({ state, initial, index, showNumber = false, dense = fa
 }
 
 const COLUMNS = { 5: "grid-cols-5", 8: "grid-cols-8", 10: "grid-cols-10" } as const;
-const GAPS = { xs: "gap-1", sm: "gap-1.5", md: "gap-2.5" } as const;
+const GAPS = { xs: "gap-1", sm: "gap-1.5", ms: "gap-2", md: "gap-2.5" } as const;
 
 type InkStampGridProps = {
   total: number;
@@ -83,6 +85,8 @@ type InkStampGridProps = {
   gap?: keyof typeof GAPS;
   showNumbers?: boolean;
   dense?: boolean;
+  /** Ink the inked stamps in one by one: first delay and gap between them (ms). */
+  stagger?: { delayMs: number; stepMs: number };
   /** Read by screen readers instead of the drawings, e.g. "3 of 10 stamps". */
   label: string;
 };
@@ -98,12 +102,21 @@ export function InkStampGrid({
   gap = "md",
   showNumbers,
   dense,
+  stagger,
   label,
 }: InkStampGridProps) {
   return (
     <div role="img" aria-label={label} className={cx("relative grid", COLUMNS[columns], GAPS[gap])}>
       {stampStates(total, have, { adding, fresh }).map((state, i) => (
-        <InkStamp key={i} state={state} initial={initial} index={i} showNumber={showNumbers} dense={dense} />
+        <InkStamp
+          key={i}
+          state={state}
+          initial={initial}
+          index={i}
+          showNumber={showNumbers}
+          dense={dense}
+          inkDelayMs={stagger && state !== "empty" ? stagger.delayMs + i * stagger.stepMs : undefined}
+        />
       ))}
     </div>
   );

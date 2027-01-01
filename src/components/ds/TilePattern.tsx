@@ -8,10 +8,10 @@ import { cx } from "./cx";
  * other brand panels. Colour follows `currentColor` (text colour of the
  * parent), so it works on any shop colour.
  */
-export function TilePattern({ ticks = false, className }: { ticks?: boolean; className?: string }) {
+export function TilePattern({ ticks = false, faint = false, className }: { ticks?: boolean; faint?: boolean; className?: string }) {
   const id = `tile-${useId().replace(/:/g, "")}`;
   return (
-    <svg aria-hidden="true" className={cx("pointer-events-none absolute inset-0 h-full w-full opacity-[.13]", className)}>
+    <svg aria-hidden="true" className={cx("pointer-events-none absolute inset-0 h-full w-full", faint ? "opacity-pattern-faint" : "opacity-pattern", className)}>
       <defs>
         <pattern id={id} width="44" height="44" patternUnits="userSpaceOnUse">
           <g fill="none" stroke="currentColor" strokeWidth="1.2">

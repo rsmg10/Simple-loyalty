@@ -19,8 +19,19 @@ const VARIANTS = {
 
 export type ButtonVariant = keyof typeof VARIANTS;
 
+/** Height and type overrides some artboards use for a variant. */
+const SIZES = {
+  /** 56px, 17px (save sheet, reward screen). */
+  lg: "h-14 text-title-3",
+  /** 58px, 18px (join form). */
+  xl: "h-button text-button-lg",
+} as const;
+
+export type ButtonSize = keyof typeof SIZES;
+
 type CommonProps = {
   variant?: ButtonVariant;
+  size?: ButtonSize;
   /** Full width of its container (default). */
   block?: boolean;
   className?: string;
@@ -30,11 +41,12 @@ type CommonProps = {
 type ButtonAsButton = CommonProps & React.ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined };
 type ButtonAsLink = CommonProps & { href: string } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href">;
 
-export function buttonClass(variant: ButtonVariant = "primary", block = true, className?: string): string {
+export function buttonClass(variant: ButtonVariant = "primary", block = true, className?: string, size?: ButtonSize): string {
   return cx(
     "inline-flex select-none items-center justify-center gap-2 px-4 text-center no-underline transition-opacity duration-control disabled:opacity-60 aria-disabled:opacity-60",
     focusRing,
     VARIANTS[variant],
+    size && SIZES[size],
     block && "w-full",
     className,
   );
@@ -42,16 +54,16 @@ export function buttonClass(variant: ButtonVariant = "primary", block = true, cl
 
 export function Button(props: ButtonAsButton | ButtonAsLink) {
   if (props.href !== undefined) {
-    const { variant, block = true, className, children, href, ...rest } = props;
+    const { variant, size, block = true, className, children, href, ...rest } = props;
     return (
-      <Link href={href} className={buttonClass(variant, block, className)} {...rest}>
+      <Link href={href} className={buttonClass(variant, block, className, size)} {...rest}>
         {children}
       </Link>
     );
   }
-  const { variant, block = true, className, children, type = "button", ...rest } = props;
+  const { variant, size, block = true, className, children, type = "button", ...rest } = props;
   return (
-    <button type={type} className={buttonClass(variant, block, className)} {...rest}>
+    <button type={type} className={buttonClass(variant, block, className, size)} {...rest}>
       {children}
     </button>
   );

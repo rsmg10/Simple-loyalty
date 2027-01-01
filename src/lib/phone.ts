@@ -2,7 +2,7 @@
 // matches whether staff type "091 234 5678", "+218 91-234-5678" or the
 // number in Arabic-Indic digits from an Arabic keyboard.
 
-const DEFAULT_COUNTRY_CODE = "218"; // Libya
+export const DEFAULT_COUNTRY_CODE = "218"; // Libya
 const LIBYA_MOBILE = /^2189\d{8}$/;
 
 export function defaultPhoneCountryCode(): string {

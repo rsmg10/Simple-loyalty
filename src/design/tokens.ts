@@ -44,6 +44,7 @@ const palette = {
   stoneSubtle: "#9AA396",
   stone: "#EEEFEA",
   white: "#FFFFFF",
+  stoneMist: "#F1F3EE",
   line: "#DCDFD6",
   lineStrong: "#B9BFB2",
   nightText: "#C5CCC2",
@@ -88,6 +89,8 @@ export const colors = {
   // Surfaces and lines
   canvas: palette.stone,
   surface: palette.white,
+  /** A picked option in a list of choices (save sheet). */
+  "surface-selected": palette.stoneMist,
   line: palette.line,
   "line-strong": palette.lineStrong,
   night: palette.palm,
@@ -110,8 +113,6 @@ export const colors = {
   "muted-soft": palette.stoneSubtle,
   "brand-ochre": palette.gold,
   "surface-soft": palette.stone,
-  "surface-card": palette.white,
-  "surface-strong": palette.line,
   "surface-dark": palette.ink,
 } as const;
 
@@ -217,6 +218,14 @@ export const fontSize = {
   count: ["36px", { lineHeight: "1" }],
   hero: ["56px", { lineHeight: "0.95" }],
   "sheet-title": ["20px", { lineHeight: "1.25" }],
+  /** Reward screen heading. */
+  celebrate: ["34px", { lineHeight: "1.12" }],
+  /** Join screen heading. */
+  "title-xl": ["30px", { lineHeight: "1.15" }],
+  /** Reward name on the torn stub, save sheet title. */
+  "reward-title": ["24px", { lineHeight: "1.15" }],
+  /** Phone number field. */
+  phone: ["19px", { lineHeight: "1.2" }],
   /** The − and + on steppers. */
   "stepper-glyph": ["24px", { lineHeight: "1" }],
   "stepper-glyph-lg": ["30px", { lineHeight: "1" }],
@@ -246,6 +255,8 @@ export const letterSpacing = {
   "caption-uppercase": "1.5px",
   /** Card codes and PINs (numbers read aloud). */
   code: "0.12em",
+  /** Phone number field. */
+  phone: "0.06em",
   /** Small label on the ticket ("Stamp card"). */
   eyebrow: "0.04em",
 } as const;
@@ -307,6 +318,12 @@ export const shadow = {
   ticket: "0 20px 34px -22px rgb(26 34 28 / 0.55)",
   /** Compact ticket on the staff screen. */
   "ticket-sm": "0 18px 30px -22px rgb(26 34 28 / 0.5)",
+  /** The tilted new card on the join screen. */
+  "ticket-join": "0 26px 40px -22px rgb(26 34 28 / 0.6)",
+  /** The torn-off reward stub. */
+  stub: "0 24px 40px -20px rgb(0 0 0 / 0.55)",
+  /** Focus halo around the active phone field. */
+  "field-focus": "0 0 0 4px rgb(31 42 34 / 0.12)",
   sheet: "0 -12px 30px -20px rgb(26 34 28 / 0.35)",
   /** The gold till button. */
   till: "0 14px 24px -14px rgb(122 78 0 / 0.6)",
@@ -314,10 +331,18 @@ export const shadow = {
   knob: "0 1px 3px rgb(0 0 0 / 0.3)",
 } as const;
 
+/** Opacities of the tile pattern over brand panels. */
+export const opacity = {
+  pattern: "0.13",
+  "pattern-faint": "0.08",
+} as const;
+
 /** Border widths beyond Tailwind's 1, 2, 4 and 8px. */
 export const borderWidth = {
   /** Fields, the pending-stamp ring on small stamps. */
   "1.5": "1.5px",
+  /** The picked radio in the save sheet. */
+  "7": "7px",
 } as const;
 
 /** Heights for touch controls. Nothing tappable is smaller than `touch`. */
@@ -343,6 +368,8 @@ export const size = {
   "stripe-h": "34px",
   /** Round notch cut into each side of the ticket's perforation. */
   notch: "22px",
+  /** Smaller notch on the join screen's ticket. */
+  "notch-sm": "18px",
   /** Toggle track and knob. */
   "toggle-w": "52px",
   "toggle-h": "32px",
@@ -359,10 +386,13 @@ export const size = {
   avatar: "42px",
   /** Minimum width of a stepper's value. */
   "stepper-value": "36px",
-  /** QR code in the card's code panel. */
+  /** QR codes: card code panel, reward stub. */
   "qr-card": "118px",
+  "qr-reward": "78px",
   /** Settings list row. */
   row: "54px",
+  /** "3 more for a free cappuccino" beside the card's count. */
+  "reward-copy": "9em",
   /** Widest a phone-layout column (sheets, customer screens) grows. */
   phone: "430px",
 } as const;
@@ -379,7 +409,25 @@ export const motion = {
   /** Stamp ink-in: starts this much larger and this faint, then settles. */
   stampInkFromScale: 1.6,
   stampInkFromOpacity: 0.2,
+  /** Join screen: the new card drops in tilted, then its welcome stamps ink in one by one. */
+  joinTicketMs: 700,
+  joinTicketTiltDeg: -2,
+  joinTicketFromTiltDeg: -6,
+  joinTicketFromYPx: 30,
+  joinStampDelayMs: 500,
+  joinStampStaggerMs: 250,
+  /** Reward screen: the stub tears off and hangs at an angle. */
+  tearMs: 800,
+  rewardStubTiltDeg: -4,
+  tearFromYPx: -24,
   celebrationMs: 2200,
   copiedFeedbackMs: 2000,
   confettiParticles: 14,
+} as const;
+
+/** The bitten edge along the top of the torn reward stub. */
+export const tornEdge = {
+  tile: "14px",
+  depth: "8px",
+  bite: "5px",
 } as const;

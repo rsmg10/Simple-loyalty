@@ -26,6 +26,10 @@ type BottomSheetProps = {
   open: boolean;
   onClose: () => void;
   title: React.ReactNode;
+  /** Line under the title. */
+  description?: React.ReactNode;
+  /** `lg` for sheets that are a screen's main content (save to phone). */
+  titleSize?: "md" | "lg";
   children: React.ReactNode;
   /** Accessible name of the close control on the backdrop. */
   closeLabel: string;
@@ -37,7 +41,7 @@ type BottomSheetProps = {
  * tap on the backdrop closes it; focus moves in and returns on close. Slides
  * up unless the phone asks for reduced motion.
  */
-export function BottomSheet({ open, onClose, title, children, closeLabel, className }: BottomSheetProps) {
+export function BottomSheet({ open, onClose, title, description, titleSize = "md", children, closeLabel, className }: BottomSheetProps) {
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -68,9 +72,12 @@ export function BottomSheet({ open, onClose, title, children, closeLabel, classN
         className={cx(PANEL, "relative mx-auto w-full max-w-phone px-4.5 outline-none motion-safe:animate-sheet-in", className)}
       >
         <Handle />
-        <h2 id={titleId} className="font-display text-sheet-title font-bold text-ink">
-          {title}
-        </h2>
+        <div className="flex flex-col gap-1">
+          <h2 id={titleId} className={cx("font-display font-bold text-ink", titleSize === "lg" ? "text-reward-title" : "text-sheet-title")}>
+            {title}
+          </h2>
+          {description && <p className="text-ui text-muted">{description}</p>}
+        </div>
         {children}
       </div>
     </div>

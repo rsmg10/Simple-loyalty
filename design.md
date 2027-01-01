@@ -104,7 +104,9 @@ In-between steps the artboards use: `micro` 11, `note` 12, `ui` 14, `lead` 16,
 Shared components built from the canvas live in `src/components/ds/` (Ticket,
 InkStamp, Button, Chip and Badge, Toggle, Segmented, Stepper, BottomSheet,
 BottomNav, ListRow, ProgressSteps). Screens use these instead of their own
-class lists. In development, `/dev/components` shows each one in every state.
+class lists. In development, `/dev/components` shows each one in every state,
+and `/dev/screens/<join|card|card-double|reward|save>` shows the customer
+screens (`src/components/customer/`) with sample data, no database needed.
 
 ## Rules
 

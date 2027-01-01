@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 import { buildTheme, channels, themeVars, type ShopTheme } from "./src/design/theme";
 import {
   borderWidth,
@@ -9,9 +10,11 @@ import {
   letterSpacing,
   radius,
   motion,
+  opacity,
   shadow,
   size,
   spacing,
+  tornEdge,
 } from "./src/design/tokens";
 
 // The theme is generated from src/design/tokens.ts. Do not add values here:
@@ -61,6 +64,7 @@ const config: Config = {
       minWidth: { ...controlHeight, ...size },
       size: { ...controlHeight, ...size },
       borderWidth: { ...borderWidth },
+      opacity: { ...opacity },
       keyframes: {
         "ink-in": {
           from: { transform: `scale(${motion.stampInkFromScale})`, opacity: `${motion.stampInkFromOpacity}` },
@@ -70,10 +74,20 @@ const config: Config = {
           from: { transform: "translateY(100%)" },
           to: { transform: "translateY(0)" },
         },
+        "ticket-in": {
+          from: { translate: `0 ${motion.joinTicketFromYPx}px`, rotate: `${motion.joinTicketFromTiltDeg}deg`, opacity: "0.3" },
+          to: { translate: "0 0", rotate: `${motion.joinTicketTiltDeg}deg`, opacity: "1" },
+        },
+        tear: {
+          from: { translate: `0 ${motion.tearFromYPx}px`, rotate: "0deg" },
+          to: { translate: "0 0", rotate: `${motion.rewardStubTiltDeg}deg` },
+        },
       },
       animation: {
         "ink-in": `ink-in ${motion.stampInkMs}ms cubic-bezier(0.2, 1.3, 0.4, 1) both`,
         "sheet-in": `sheet-in ${motion.sheetMs}ms cubic-bezier(0.2, 0.8, 0.2, 1) both`,
+        "ticket-in": `ticket-in ${motion.joinTicketMs}ms cubic-bezier(0.2, 1.2, 0.4, 1) both`,
+        tear: `tear ${motion.tearMs}ms cubic-bezier(0.2, 1.3, 0.4, 1) both`,
       },
       transitionDuration: {
         control: `${motion.controlMs}ms`,
@@ -82,7 +96,15 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // .torn-top: bites out the top edge of the reward stub with a mask, so
+    // whatever is behind it shows through (no colour needed).
+    plugin(({ addUtilities }) => {
+      const { tile, depth, bite } = tornEdge;
+      const mask = `radial-gradient(circle at calc(${tile} / 2) 0, transparent ${bite}, black calc(${bite} + 0.5px)) 0 0 / ${tile} ${depth} repeat-x, linear-gradient(black, black) 0 ${depth} / 100% 100% no-repeat`;
+      addUtilities({ ".torn-top": { "-webkit-mask": mask, mask } });
+    }),
+  ],
 };
 
 export default config;

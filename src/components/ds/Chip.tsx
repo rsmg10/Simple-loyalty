@@ -33,6 +33,10 @@ const TONES = {
   info: "bg-brand-soft text-brand",
   paused: "bg-canvas text-muted",
   onSurface: "bg-surface text-muted",
+  /** On the card: the shop's reward colour. */
+  reward: "bg-reward text-reward-ink",
+  /** On dark screens. */
+  onDark: "bg-on-brand/[.14] text-on-brand",
 } as const;
 
 export type BadgeTone = keyof typeof TONES;
