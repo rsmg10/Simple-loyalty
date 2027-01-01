@@ -93,9 +93,11 @@ export const colors = {
   night: palette.palm,
   "night-raised": palette.inkRaised,
   "night-text": palette.nightText,
+  "on-night": palette.white,
 
   // Meaning
   success: palette.sea,
+  "on-success": palette.white,
   "success-soft": palette.seaSoft,
   error: palette.red,
 
@@ -177,9 +179,20 @@ const systemSans = ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto",
  * faces; until they are loaded (next/font), the system fallbacks render.
  */
 export const fonts = {
-  display: ["Readex Pro", ...systemSans],
-  sans: ["IBM Plex Sans Arabic", "Inter", ...systemSans],
-  mono: ["IBM Plex Mono", "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+  display: ["var(--font-display)", "Readex Pro", ...systemSans],
+  sans: ["var(--font-sans)", "IBM Plex Sans Arabic", "Inter", ...systemSans],
+  mono: ["var(--font-mono)", "IBM Plex Mono", "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+} as const;
+
+/**
+ * The CSS variables next/font sets for each face (src/design/fonts.ts loads
+ * them and the root layout puts the classes on <html>). The weights are the
+ * ones the Design canvas uses.
+ */
+export const fontFaces = {
+  display: { variable: "--font-display", weights: ["400", "500", "600", "700"] },
+  sans: { variable: "--font-sans", weights: ["400", "500", "600", "700"] },
+  mono: { variable: "--font-mono", weights: ["500", "600"] },
 } as const;
 
 /** Type scale: [size, { lineHeight }]. These names are the text-* classes. */
@@ -193,6 +206,20 @@ export const fontSize = {
   small: ["13px", { lineHeight: "1.5" }],
   micro: ["11px", { lineHeight: "1.4" }],
   code: ["22px", { lineHeight: "1.2" }],
+  // Steps the canvas artboards use between the named sizes above.
+  note: ["12px", { lineHeight: "1.4" }],
+  ui: ["14px", { lineHeight: "1.4" }],
+  lead: ["16px", { lineHeight: "1.4" }],
+  "button-lg": ["18px", { lineHeight: "1.2" }],
+  till: ["23px", { lineHeight: "1.2" }],
+  "count-sm": ["26px", { lineHeight: "1.1" }],
+  "code-lg": ["26px", { lineHeight: "1.2" }],
+  count: ["36px", { lineHeight: "1" }],
+  hero: ["56px", { lineHeight: "0.95" }],
+  "sheet-title": ["20px", { lineHeight: "1.25" }],
+  /** The − and + on steppers. */
+  "stepper-glyph": ["24px", { lineHeight: "1" }],
+  "stepper-glyph-lg": ["30px", { lineHeight: "1" }],
 
   // Scale used by screens built before the redesign.
   "display-xl": ["72px", { lineHeight: "1.0" }],
@@ -217,6 +244,10 @@ export const letterSpacing = {
   "display-sm": "-0.5px",
   "title-lg": "-0.3px",
   "caption-uppercase": "1.5px",
+  /** Card codes and PINs (numbers read aloud). */
+  code: "0.12em",
+  /** Small label on the ticket ("Stamp card"). */
+  eyebrow: "0.04em",
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -231,6 +262,21 @@ export const radius = {
   xl: "24px",
   sheet: "30px",
   pill: "9999px",
+  // Radii the canvas uses for specific parts.
+  /** Selected tab inside a segmented control. */
+  segment: "9px",
+  /** Stepper buttons, segmented track, small square icon buttons. */
+  control: "12px",
+  /** Fields and 52px buttons. */
+  field: "16px",
+  /** Grouped list panels, the small ticket. */
+  panel: "20px",
+  /** Compact ticket and the till button. */
+  "ticket-sm": "22px",
+  /** The card-home ticket. */
+  ticket: "26px",
+  /** Thin bars: progress steps, sheet handle. */
+  bar: "5px",
 } as const;
 
 export const spacing = {
@@ -243,11 +289,35 @@ export const spacing = {
   xl: "32px",
   xxl: "48px",
   section: "96px",
+  // Quarter steps of Tailwind's 4px-per-unit numeric scale (p-1 = 4px,
+  // p-1.5 = 6px…) that the canvas uses and Tailwind does not have.
+  "0.75": "3px",
+  "1.25": "5px",
+  "1.75": "7px",
+  "4.5": "18px",
+  "7.5": "30px",
+  "5.5": "22px",
+  "6.5": "26px",
 } as const;
 
 export const shadow = {
-  ticket: "0 22px 36px -22px rgb(26 34 28 / 0.55)",
+  /** Card-home ticket. */
+  "ticket-lg": "0 24px 40px -24px rgb(26 34 28 / 0.55)",
+  /** Ticket previews (setup, editors). */
+  ticket: "0 20px 34px -22px rgb(26 34 28 / 0.55)",
+  /** Compact ticket on the staff screen. */
+  "ticket-sm": "0 18px 30px -22px rgb(26 34 28 / 0.5)",
   sheet: "0 -12px 30px -20px rgb(26 34 28 / 0.35)",
+  /** The gold till button. */
+  till: "0 14px 24px -14px rgb(122 78 0 / 0.6)",
+  /** The round knob of a toggle. */
+  knob: "0 1px 3px rgb(0 0 0 / 0.3)",
+} as const;
+
+/** Border widths beyond Tailwind's 1, 2, 4 and 8px. */
+export const borderWidth = {
+  /** Fields, the pending-stamp ring on small stamps. */
+  "1.5": "1.5px",
 } as const;
 
 /** Heights for touch controls. Nothing tappable is smaller than `touch`. */
@@ -258,12 +328,57 @@ export const controlHeight = {
   till: "84px",
 } as const;
 
+/**
+ * Fixed sizes of component parts, from the canvas. Usable as w-*, h-*,
+ * size-*, min-w-* and min-h-* classes.
+ */
+export const size = {
+  /** Thin progress bars (setup steps). */
+  "progress": "5px",
+  /** Sheet grab handle. */
+  "handle-w": "40px",
+  "handle-h": "5px",
+  /** Status stripe at the start of a list row. */
+  "stripe-w": "6px",
+  "stripe-h": "34px",
+  /** Round notch cut into each side of the ticket's perforation. */
+  notch: "22px",
+  /** Toggle track and knob. */
+  "toggle-w": "52px",
+  "toggle-h": "32px",
+  knob: "26px",
+  /** Chips and segmented tabs (the 44px hit area extends past them). */
+  chip: "36px",
+  /** Stepper buttons: small (forms) and large (till). */
+  stepper: "46px",
+  "stepper-lg": "60px",
+  /** Bottom navigation item and icon. */
+  "nav-item": "48px",
+  "nav-icon": "24px",
+  /** Shop initial avatar on the card home. */
+  avatar: "42px",
+  /** Minimum width of a stepper's value. */
+  "stepper-value": "36px",
+  /** QR code in the card's code panel. */
+  "qr-card": "118px",
+  /** Settings list row. */
+  row: "54px",
+  /** Widest a phone-layout column (sheets, customer screens) grows. */
+  phone: "430px",
+} as const;
+
 // ---------------------------------------------------------------------------
 // Motion (milliseconds). Every animation stops under prefers-reduced-motion.
 // ---------------------------------------------------------------------------
 
 export const motion = {
   stampInkMs: 450,
+  /** Toggle knob, segmented tab and sheet transitions. */
+  controlMs: 180,
+  sheetMs: 260,
+  /** Stamp ink-in: starts this much larger and this faint, then settles. */
+  stampInkFromScale: 1.6,
+  stampInkFromOpacity: 0.2,
   celebrationMs: 2200,
   copiedFeedbackMs: 2000,
   confettiParticles: 14,

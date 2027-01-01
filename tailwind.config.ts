@@ -1,13 +1,16 @@
 import type { Config } from "tailwindcss";
 import { buildTheme, channels, themeVars, type ShopTheme } from "./src/design/theme";
 import {
+  borderWidth,
   colors,
   controlHeight,
   fonts,
   fontSize,
   letterSpacing,
   radius,
+  motion,
   shadow,
+  size,
   spacing,
 } from "./src/design/tokens";
 
@@ -51,8 +54,32 @@ const config: Config = {
       spacing: { ...spacing },
       letterSpacing: { ...letterSpacing },
       boxShadow: { ...shadow },
-      minHeight: { ...controlHeight },
-      height: { ...controlHeight },
+      minHeight: { ...controlHeight, ...size },
+      height: { ...controlHeight, ...size },
+      width: { ...size },
+      maxWidth: { ...size },
+      minWidth: { ...controlHeight, ...size },
+      size: { ...controlHeight, ...size },
+      borderWidth: { ...borderWidth },
+      keyframes: {
+        "ink-in": {
+          from: { transform: `scale(${motion.stampInkFromScale})`, opacity: `${motion.stampInkFromOpacity}` },
+          to: { transform: "scale(1)", opacity: "1" },
+        },
+        "sheet-in": {
+          from: { transform: "translateY(100%)" },
+          to: { transform: "translateY(0)" },
+        },
+      },
+      animation: {
+        "ink-in": `ink-in ${motion.stampInkMs}ms cubic-bezier(0.2, 1.3, 0.4, 1) both`,
+        "sheet-in": `sheet-in ${motion.sheetMs}ms cubic-bezier(0.2, 0.8, 0.2, 1) both`,
+      },
+      transitionDuration: {
+        control: `${motion.controlMs}ms`,
+        sheet: `${motion.sheetMs}ms`,
+        ink: `${motion.stampInkMs}ms`,
+      },
     },
   },
   plugins: [],

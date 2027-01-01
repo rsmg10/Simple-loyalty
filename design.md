@@ -69,7 +69,8 @@ Indigo and date, and Wine and gold.
 ## Type
 
 Readex Pro for headings and numbers. IBM Plex Sans Arabic for text. IBM Plex Mono
-for codes. Until these faces are loaded, the system fallbacks in `fonts` render.
+for codes. They are loaded with `next/font` in `src/design/fonts.ts` (weights in
+`fontFaces`), and the system fallbacks in `fonts` render until they arrive.
 
 | Token | Size | Use |
 |---|---|---|
@@ -81,13 +82,29 @@ for codes. Until these faces are loaded, the system fallbacks in `fonts` render.
 | `small` | 13 | Secondary text, chips |
 | `code` | 22 mono | Card codes |
 
+In-between steps the artboards use: `micro` 11, `note` 12, `ui` 14, `lead` 16,
+`sheet-title` 20, `button-lg` 18, `till` 23, `count-sm` / `code-lg` 26,
+`count` 36, `hero` 56 (the card's stamp count).
+
 ## Shape, space, motion
 
-- Radius: `sm` 10, `md` 14, `lg` 18, `xl` 24, `sheet` 30, `pill`.
+- Radius: `sm` 10, `md` 14, `lg` 18, `xl` 24, `sheet` 30, `pill`, plus part
+  radii from the artboards: `bar` 5, `segment` 9, `control` 12, `field` 16,
+  `panel` 20, `ticket-sm` 22, `ticket` 26.
+- Part sizes (toggle, knob, chip, stepper, notch, stripe…) are in `size`.
+- Numeric spacing follows Tailwind's 4px-per-unit scale; the tokens add the
+  quarter steps the artboards need (3, 5, 7, 18, 22, 26, 30px).
 - Space: 4, 8, 12, 16, 20, 24, 32. Screens use 16px side padding and 12px
   between blocks.
 - Control heights: 44 minimum, 52 fields, 58 main button, 84 till button.
 - Motion: stamp ink 450ms, celebration 2.2s. Everything stops under reduced motion.
+
+## Components
+
+Shared components built from the canvas live in `src/components/ds/` (Ticket,
+InkStamp, Button, Chip and Badge, Toggle, Segmented, Stepper, BottomSheet,
+BottomNav, ListRow, ProgressSteps). Screens use these instead of their own
+class lists. In development, `/dev/components` shows each one in every state.
 
 ## Rules
 
