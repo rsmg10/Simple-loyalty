@@ -8,7 +8,8 @@ export type ShopConfig = {
   shopName: string;
   stampsRequired: number;
   rewardName: string | null; // null = the default reward in the viewer's language
-  brandColor: string | null;
+  brandColor: string | null; // null = the default theme
+  accentColor: string | null; // null = the default theme
   logoUrl: string | null;
   welcomeBonus: number;
   doubleStampWeekdays: number[];
@@ -27,6 +28,7 @@ const DEFAULT_CONFIG: ShopConfigJson = {
   stampsRequired: 9,
   rewardName: null,
   brandColor: null,
+  accentColor: null,
   logoUrl: null,
   welcomeBonus: 0,
   doubleStampWeekdays: [],
@@ -149,6 +151,7 @@ export async function saveShopConfig(config: {
   staffPin?: string;
   rewardName?: string | null;
   brandColor?: string | null;
+  accentColor?: string | null;
   welcomeBonus?: number;
   doubleStampWeekdays?: number[];
 }): Promise<{ ok: true } | { ok: false; error: string }> {

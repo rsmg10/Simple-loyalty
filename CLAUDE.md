@@ -7,11 +7,11 @@ Arabic first (RTL), English as a toggle.
 
 | Decision | Lives in | Never |
 |---|---|---|
-| Colours, fonts, type sizes, radii, spacing, shadows, motion timings, the owner's card colour choices | `src/design/tokens.ts` | A `#hex`, `rgb()` or `hsl()` in any other file. `src/design/no-hardcoded-design.test.ts` fails if one appears. |
+| Colours, fonts, type sizes, radii, spacing, shadows, motion timings, the owner theme presets | `src/design/tokens.ts` (theme building: `src/design/theme.ts`) | A `#hex`, `rgb()` or `hsl()` in any other file. `src/design/no-hardcoded-design.test.ts` fails if one appears. |
 | Tailwind theme | Generated from the tokens in `tailwind.config.ts` | Adding values directly to the Tailwind config |
 | Product rules: stamp defaults and limits, undo window, "gone quiet" days, plan limits, prices | `src/config/product.ts` | Repeating one of these numbers in a route, screen or lib file |
 | Words the user reads, in Arabic and English | `src/lib/i18n/messages.ts` | Literal UI text in a component |
-| Per-shop settings (reward, stamps, promotions, brand colour) | The `shops` table, edited from the owner app | Defaults other than the ones in `product.ts` |
+| Per-shop settings (reward, stamps, promotions, theme colours) | The `shops` table, edited from the owner app | Defaults other than the ones in `product.ts` |
 | Shared class strings for repeated controls | `src/components/ui.ts` | Copy-pasting long class lists across screens |
 
 To change the look: edit `src/design/tokens.ts`, then mirror the change on the

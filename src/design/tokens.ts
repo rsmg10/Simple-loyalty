@@ -50,12 +50,21 @@ const palette = {
   sea: "#1F6F86",
   seaSoft: "#DCEEF2",
   red: "#B42318",
-  // Extra card colours an owner can pick for their shop (see brandColorOptions).
+  // Colours used by the shop theme presets (see themePresets).
   emerald: "#0F7A5A",
   wine: "#8A2E4E",
   rust: "#A3461B",
   espresso: "#2F2A26",
   cobalt: "#2348C9",
+  // Preset-only colours (see themePresets).
+  saffron: "#F4B321",
+  oliveGrove: "#33563A",
+  dateAmber: "#D08A2E",
+  seaTeal: "#0E6B6B",
+  coral: "#F27A5E",
+  indigo: "#2E3A8C",
+  dateGold: "#D9962E",
+  black: "#000000",
 } as const;
 
 /** Colours by role. These names are the Tailwind colour classes. */
@@ -105,19 +114,32 @@ export const colors = {
 } as const;
 
 /**
- * Card colours an owner can choose in Settings. The first is the default.
- * Stored per shop as a hex string (validated by isValidBrandColor).
+ * Shop themes. An owner picks one of these in Settings, or sets their own two
+ * colours. `brand` colours the card and main buttons; `accent` colours the
+ * stamps, reward stub and the till button. Everything else a screen needs
+ * (text on those colours, soft tints, a deeper shade) is derived from the two
+ * in src/design/theme.ts, with contrast checked, so any pick stays readable.
+ * The first preset is the default. Names shown to owners are in the i18n
+ * messages under settingsExtra.themes.
  */
-export const brandColorOptions: readonly string[] = [
-  palette.palm,
-  palette.emerald,
-  palette.wine,
-  palette.rust,
-  palette.espresso,
-  palette.cobalt,
-];
+export const themePresets = [
+  { id: "palmNight", brand: palette.palm, accent: palette.gold },
+  { id: "oliveGrove", brand: palette.oliveGrove, accent: palette.dateAmber },
+  { id: "medinaCobalt", brand: palette.cobalt, accent: palette.saffron },
+  { id: "seaTeal", brand: palette.seaTeal, accent: palette.coral },
+  { id: "indigoDate", brand: palette.indigo, accent: palette.dateGold },
+  { id: "wine", brand: palette.wine, accent: palette.gold },
+] as const;
 
-/** The card colour used when a shop has not chosen one. */
+export type ThemePresetId = (typeof themePresets)[number]["id"];
+
+/** Colours the theme builder mixes with and falls back to for text. */
+export const themeBase = {
+  light: palette.white,
+  dark: palette.ink,
+  black: palette.black,
+} as const;
+
 export const defaultBrandColor = palette.palm;
 
 /** Colours for places that take raw values instead of CSS classes. */

@@ -26,6 +26,7 @@ export async function GET() {
     stampsRequired: shop.stampsRequired,
     rewardName: shop.rewardName,
     brandColor: shop.brandColor,
+    accentColor: shop.accentColor,
     // Versioned so phones cache the image until it changes.
     logoUrl: shop.logoUpdatedAt ? `/api/shop/logo?v=${new Date(shop.logoUpdatedAt).getTime()}` : null,
     welcomeBonus: shop.welcomeBonus,
@@ -44,6 +45,7 @@ type ShopUpdateBody = {
   staffPin?: unknown;
   rewardName?: unknown;
   brandColor?: unknown;
+  accentColor?: unknown;
   welcomeBonus?: unknown;
   doubleStampWeekdays?: unknown;
 };
@@ -60,7 +62,7 @@ export async function PUT(request: Request) {
   if (!body) {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
-  const { name, stampsRequired, staffPin, rewardName, brandColor, welcomeBonus, doubleStampWeekdays } = body;
+  const { name, stampsRequired, staffPin, rewardName, brandColor, accentColor, welcomeBonus, doubleStampWeekdays } = body;
   const bad = (error: string) => NextResponse.json({ error }, { status: 400 });
 
   if (typeof name !== "string" || !name.trim()) return bad("Shop name is required");
@@ -93,6 +95,10 @@ export async function PUT(request: Request) {
   if (brandColor !== undefined) {
     if (brandColor !== null && !isValidBrandColor(brandColor)) return bad("Brand colour must be a hex colour like #RRGGBB.");
     update.brand_color = brandColor;
+  }
+  if (accentColor !== undefined) {
+    if (accentColor !== null && !isValidBrandColor(accentColor)) return bad("Reward colour must be a hex colour like #RRGGBB.");
+    update.accent_color = accentColor;
   }
   if (welcomeBonus !== undefined) {
     if (typeof welcomeBonus !== "number" || !Number.isInteger(welcomeBonus) || welcomeBonus < 0 || welcomeBonus > MAX_WELCOME_BONUS) {

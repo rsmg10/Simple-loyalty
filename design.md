@@ -52,8 +52,19 @@ shop's own card colour lead. The options compared are kept on the canvas
 | `success` / `success-soft` | #1F6F86 / #DCEEF2 | Done, on |
 | `error` | #B42318 | Delete, errors |
 
-An owner chooses their card colour from `brandColorOptions` in the tokens file:
-palm, emerald, wine, rust, espresso or cobalt.
+## Owner colours
+
+These are the default theme. In Settings, an owner picks one of the presets in
+`themePresets` or sets two colours of their own: **card and buttons** (`brand`)
+and **stamps and rewards** (`reward`). `src/design/theme.ts` derives everything
+else from those two (text on each, soft tints, a deeper shade), with contrast
+checked. The root layout applies the result as CSS variables, and Tailwind's
+`brand-*` and `reward-*` classes read them, so every themed screen follows the
+shop. Stored per shop as `brand_color` and `accent_color`; null means the
+default, so shops that never change it follow any future default.
+
+The presets are Palm night (default), Olive grove, Medina cobalt, Sea and coral,
+Indigo and date, and Wine and gold.
 
 ## Type
 

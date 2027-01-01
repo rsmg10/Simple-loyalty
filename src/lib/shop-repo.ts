@@ -5,7 +5,7 @@ import { getSupabaseAdmin } from "./supabase";
 const SHOP_SLUG_HEADER = "x-shop-slug";
 // Not logo_data_url: that's the image itself, only read by /api/shop/logo.
 const SHOP_COLUMNS =
-  "id, name, stamps_required, staff_pin_hash, failed_pin_attempts, pin_locked_until, owner_user_id, slug, reward_name, brand_color, logo_updated_at, welcome_bonus, double_stamp_weekdays, timezone, group_id";
+  "id, name, stamps_required, staff_pin_hash, failed_pin_attempts, pin_locked_until, owner_user_id, slug, reward_name, brand_color, accent_color, logo_updated_at, welcome_bonus, double_stamp_weekdays, timezone, group_id";
 
 export type Shop = {
   id: string;
@@ -18,6 +18,7 @@ export type Shop = {
   slug: string | null;
   rewardName: string | null;
   brandColor: string | null;
+  accentColor: string | null;
   logoUpdatedAt: string | null;
   welcomeBonus: number;
   doubleStampWeekdays: number[];
@@ -36,6 +37,7 @@ function toShop(data: {
   slug: string | null;
   reward_name: string | null;
   brand_color: string | null;
+  accent_color: string | null;
   logo_updated_at: string | null;
   welcome_bonus: number;
   double_stamp_weekdays: number[];
@@ -53,6 +55,7 @@ function toShop(data: {
     slug: data.slug,
     rewardName: data.reward_name,
     brandColor: data.brand_color,
+    accentColor: data.accent_color,
     logoUpdatedAt: data.logo_updated_at,
     welcomeBonus: data.welcome_bonus,
     doubleStampWeekdays: data.double_stamp_weekdays,

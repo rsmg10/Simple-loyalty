@@ -6,14 +6,12 @@ import { eyebrowClass, inputClass, linkButtonClass, panelClass, primaryButtonCla
 import { MAX_WELCOME_BONUS, WEEKDAYS } from "@/lib/promotions";
 import { saveShopConfig, useShopConfig } from "@/lib/shop-config";
 import { product } from "@/config/product";
-import { brandColorOptions } from "@/design/tokens";
+import { applyTheme, buildTheme } from "@/design/theme";
+import ThemePicker from "./ThemePicker";
 
 const MIN_STAMPS_REQUIRED = product.stamps.minRequired;
 const MAX_STAMPS_REQUIRED = product.stamps.maxRequired;
 const LOGO_SIZE = product.branding.logoSizePx;
-
-// Dark enough for white text on the card's "reward waiting" banner.
-const BRAND_COLORS = brandColorOptions;
 
 // Shrinks the chosen image to a 256px square (cropping the middle) and
 // returns it as a data URL — small enough to store with the shop.
@@ -49,6 +47,7 @@ export default function SettingsForm() {
   const [staffPin, setStaffPin] = useState("");
   const [rewardName, setRewardName] = useState("");
   const [brandColor, setBrandColor] = useState<string | null>(null);
+  const [accentColor, setAccentColor] = useState<string | null>(null);
   const [welcomeBonus, setWelcomeBonus] = useState(0);
   const [doubleDays, setDoubleDays] = useState<number[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -64,6 +63,7 @@ export default function SettingsForm() {
       setStampsRequired(String(config.stampsRequired));
       setRewardName(config.rewardName ?? "");
       setBrandColor(config.brandColor);
+      setAccentColor(config.accentColor);
       setWelcomeBonus(config.welcomeBonus);
       setDoubleDays(config.doubleStampWeekdays);
     }
@@ -92,6 +92,7 @@ export default function SettingsForm() {
       staffPin: trimmedPin || undefined,
       rewardName: rewardName.trim() || null,
       brandColor,
+      accentColor,
       welcomeBonus,
       doubleStampWeekdays: [...doubleDays].sort(),
     });
@@ -103,6 +104,7 @@ export default function SettingsForm() {
     }
     setStaffPin("");
     setSaved(true);
+    applyTheme(buildTheme(brandColor, accentColor));
     config.reload();
   }
 
@@ -168,30 +170,14 @@ export default function SettingsForm() {
           <span className="mt-xxs block text-caption text-muted">{t.settingsExtra.rewardNameHint}</span>
         </label>
 
-        <fieldset>
-          <legend className="text-title-sm font-semibold text-ink">{t.settingsExtra.brandColor}</legend>
-          <div className="mt-xs flex flex-wrap gap-xs">
-            <button
-              type="button"
-              onClick={() => setBrandColor(null)}
-              aria-pressed={brandColor === null}
-              className={`h-9 rounded-pill border px-sm text-caption font-semibold text-ink ${brandColor === null ? "border-ink ring-2 ring-ink" : "border-hairline"}`}
-            >
-              {t.settingsExtra.defaultColor}
-            </button>
-            {BRAND_COLORS.map((color) => (
-              <button
-                key={color}
-                type="button"
-                onClick={() => setBrandColor(color)}
-                aria-pressed={brandColor === color}
-                aria-label={color}
-                className={`h-9 w-9 rounded-full ${brandColor === color ? "ring-2 ring-ink ring-offset-2 ring-offset-canvas" : ""}`}
-                style={{ backgroundColor: color }}
-              />
-            ))}
-          </div>
-        </fieldset>
+        <ThemePicker
+          brandColor={brandColor}
+          accentColor={accentColor}
+          onChange={(brand, accent) => {
+            setBrandColor(brand);
+            setAccentColor(accent);
+          }}
+        />
 
         <div>
           <p className="text-title-sm font-semibold text-ink">{t.settingsExtra.logo}</p>

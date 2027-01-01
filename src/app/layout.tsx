@@ -5,7 +5,7 @@ import { messages } from "@/lib/i18n/messages";
 import { getRequestLocale } from "@/lib/i18n/server";
 import { getShop } from "@/lib/shop-repo";
 import "./globals.css";
-import { rawColors } from "@/design/tokens";
+import { buildTheme, toCssVars } from "@/design/theme";
 
 // generateMetadata() needs a live DB read for the shop name — force every
 // page to render at request time instead of build time, or `next build`
@@ -35,19 +35,31 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = {
-  themeColor: rawColors.themeColor,
-};
+// The shop's theme (Settings > Theme), or the default when the request has
+// no shop (e.g. the root domain of a multi-tenant deployment).
+async function shopTheme() {
+  try {
+    const shop = await getShop();
+    return buildTheme(shop.brandColor, shop.accentColor);
+  } catch {
+    return buildTheme(null, null);
+  }
+}
 
-export default function RootLayout({
+export async function generateViewport(): Promise<Viewport> {
+  return { themeColor: (await shopTheme()).brand };
+}
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const locale = getRequestLocale();
+  const theme = await shopTheme();
 
   return (
-    <html lang={locale} dir={dirFor(locale)}>
+    <html lang={locale} dir={dirFor(locale)} style={toCssVars(theme)}>
       <body className="bg-canvas font-sans text-body antialiased">
         <I18nProvider initialLocale={locale}>{children}</I18nProvider>
       </body>
