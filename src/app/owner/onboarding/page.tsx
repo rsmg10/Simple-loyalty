@@ -1,12 +1,13 @@
 import { notFound, redirect } from "next/navigation";
-import CreateShopForm from "@/components/CreateShopForm";
+import { OnboardingFlow } from "@/components/onboarding/OnboardingFlow";
 import { getOwnerUserId } from "@/lib/owner-auth";
 import { getShopByOwnerUserId } from "@/lib/shop-repo";
 
+// The 5-step shop setup. Multi-tenant only: a single-café deployment
+// already has its one shop.
 export default async function OwnerOnboardingPage() {
-  // Only exists for a multi-tenant deployment — a single-café deployment
-  // already has its one shop and has nowhere for a second one to go.
-  if (!process.env.APP_ROOT_DOMAIN) {
+  const rootDomain = process.env.APP_ROOT_DOMAIN;
+  if (!rootDomain) {
     notFound();
   }
 
@@ -17,12 +18,8 @@ export default async function OwnerOnboardingPage() {
 
   const existingShop = await getShopByOwnerUserId(ownerUserId);
   if (existingShop) {
-    redirect(`https://${existingShop.slug ?? ""}.${process.env.APP_ROOT_DOMAIN}/setup`);
+    redirect(`https://${existingShop.slug ?? ""}.${rootDomain}/setup`);
   }
 
-  return (
-    <main className="flex min-h-screen items-center justify-center bg-canvas p-lg py-xxl">
-      <CreateShopForm />
-    </main>
-  );
+  return <OnboardingFlow rootDomain={rootDomain} />;
 }

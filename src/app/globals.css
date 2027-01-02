@@ -3,8 +3,9 @@
 @tailwind utilities;
 
 /* Arabic letters join to their neighbours — any letter-spacing (the
-   tracking-* utilities) pulls them apart, so Arabic text drops it. */
-:lang(ar) {
+   tracking-* utilities) pulls them apart, so Arabic text drops it. Codes and
+   phone numbers set left to right (dir="ltr") keep their tracking. */
+:lang(ar):not([dir="ltr"], [dir="ltr"] *) {
   letter-spacing: normal !important;
 }
 
