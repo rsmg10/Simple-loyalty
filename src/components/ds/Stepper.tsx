@@ -10,8 +10,8 @@ type StepperProps = {
   /** Accessible names of the two buttons. */
   decreaseLabel: string;
   increaseLabel: string;
-  /** `md` sits at the end of a form row; `lg` is the till's own panel. */
-  size?: "md" | "lg";
+  /** `md` sits at the end of a form row; `lg` is the till's own panel; `tablet` the counter tablet's. */
+  size?: "md" | "lg" | "tablet";
   /** Small line under the value (till: "stamps to add"). */
   note?: React.ReactNode;
   className?: string;
@@ -27,6 +27,11 @@ const SIZES = {
     wrap: "flex items-center justify-between rounded-lg bg-surface p-2",
     button: "size-stepper-lg rounded-md text-stepper-glyph-lg",
     value: "font-display text-count font-bold",
+  },
+  tablet: {
+    wrap: "flex items-center justify-between rounded-lg bg-surface p-2",
+    button: "size-stepper-md rounded-md text-title-1",
+    value: "font-display text-count-md font-bold",
   },
 } as const;
 

@@ -5,16 +5,16 @@ import { useState } from "react";
 import { useI18n } from "@/components/I18nProvider";
 import LanguageToggle from "@/components/LanguageToggle";
 import StaffPinGate from "@/components/StaffPinGate";
-import StampScanner from "@/components/StampScanner";
+import { StaffTill } from "@/components/staff/StaffTill";
 
 export default function StaffPage() {
   const { t } = useI18n();
   const [unlocked, setUnlocked] = useState(false);
-
+  if (unlocked) return <StaffTill />;
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-md bg-canvas p-lg">
-      {unlocked ? <StampScanner /> : <StaffPinGate onUnlock={() => setUnlocked(true)} />}
-      <Link href="/setup" className="text-body-sm text-muted underline underline-offset-2">
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-canvas p-6">
+      <StaffPinGate onUnlock={() => setUnlocked(true)} />
+      <Link href="/setup" className="min-h-touch text-ui text-muted underline underline-offset-2">
         {t.staff.setupLink}
       </Link>
       <LanguageToggle />

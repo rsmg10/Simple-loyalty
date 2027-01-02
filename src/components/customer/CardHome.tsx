@@ -97,8 +97,8 @@ export function CardHome({
           <div className="flex min-w-0 flex-col gap-1.5">
             <span className="font-display text-lead font-semibold">{c.codeTitle}</span>
             {card.phoneHint && (
-              <span dir="ltr" className="text-end font-mono text-code-lg font-semibold tracking-code">
-                {card.phoneHint}
+              <span className="font-mono text-code-lg font-semibold">
+                <bdi dir="ltr" className="tracking-code">{card.phoneHint}</bdi>
               </span>
             )}
             <span className="text-note text-muted">{card.phoneHint ? c.codeHintPhone : c.codeHintScan}</span>

@@ -105,8 +105,10 @@ Shared components built from the canvas live in `src/components/ds/` (Ticket,
 InkStamp, Button, Chip and Badge, Toggle, Segmented, Stepper, BottomSheet,
 BottomNav, ListRow, ProgressSteps). Screens use these instead of their own
 class lists. In development, `/dev/components` shows each one in every state,
-and `/dev/screens/<join|card|card-double|reward|save>` shows the customer
-screens (`src/components/customer/`) with sample data, no database needed.
+and `/dev/screens/<screen>` shows the customer screens (`src/components/customer/`:
+join, card, card-double, reward, save) and the staff till (`src/components/staff/`:
+staff-scan, staff-stamp, staff-reward, staff-done, and `till` for the counter
+tablet at 1024px and wider) with sample data, no database needed.
 
 ## Rules
 

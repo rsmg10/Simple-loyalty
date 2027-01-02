@@ -51,8 +51,8 @@ export function RewardScreen({
             <span className="font-display text-reward-title font-bold">{reward}</span>
             <span className="text-small">{r.anyVisit}</span>
             {card.phoneHint && (
-              <span dir="ltr" className="mt-0.5 text-end font-mono text-button-lg font-semibold tracking-code">
-                {card.phoneHint}
+              <span className="mt-0.5 font-mono text-button-lg font-semibold">
+                <bdi dir="ltr" className="tracking-code">{card.phoneHint}</bdi>
               </span>
             )}
           </div>

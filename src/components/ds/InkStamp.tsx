@@ -13,6 +13,8 @@ type InkStampProps = {
   dense?: boolean;
   /** Ink this stamp in after a delay (welcome stamps, one by one). */
   inkDelayMs?: number;
+  /** Empty slots on a white panel use a grey outline instead of a light one. */
+  onLight?: boolean;
 };
 
 /**
@@ -23,13 +25,14 @@ type InkStampProps = {
  *  - pending: about to be added (staff preview); white disc
  *  - empty: dashed outline
  */
-export function InkStamp({ state, initial, index, showNumber = false, dense = false, inkDelayMs }: InkStampProps) {
+export function InkStamp({ state, initial, index, showNumber = false, dense = false, inkDelayMs, onLight = false }: InkStampProps) {
   if (state === "empty") {
     return (
       <span
         aria-hidden="true"
         className={cx(
-          "grid aspect-square w-full place-items-center rounded-full border-dashed border-on-brand/50 text-small font-semibold text-on-brand/70",
+          "grid aspect-square w-full place-items-center rounded-full border-dashed text-small font-semibold",
+          onLight ? "border-line-strong text-muted" : "border-on-brand/50 text-on-brand/70",
           dense ? "border-1.5" : "border-2",
         )}
       >
@@ -85,6 +88,7 @@ type InkStampGridProps = {
   gap?: keyof typeof GAPS;
   showNumbers?: boolean;
   dense?: boolean;
+  onLight?: boolean;
   /** Ink the inked stamps in one by one: first delay and gap between them (ms). */
   stagger?: { delayMs: number; stepMs: number };
   /** Read by screen readers instead of the drawings, e.g. "3 of 10 stamps". */
@@ -103,6 +107,7 @@ export function InkStampGrid({
   showNumbers,
   dense,
   stagger,
+  onLight,
   label,
 }: InkStampGridProps) {
   return (
@@ -115,6 +120,7 @@ export function InkStampGrid({
           index={i}
           showNumber={showNumbers}
           dense={dense}
+          onLight={onLight}
           inkDelayMs={stagger && state !== "empty" ? stagger.delayMs + i * stagger.stepMs : undefined}
         />
       ))}

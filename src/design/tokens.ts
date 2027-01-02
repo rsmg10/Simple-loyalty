@@ -48,6 +48,8 @@ const palette = {
   line: "#DCDFD6",
   lineStrong: "#B9BFB2",
   nightText: "#C5CCC2",
+  nightMuted: "#A3AD9F",
+  nightDeep: "#0E130F",
   sea: "#1F6F86",
   seaSoft: "#DCEEF2",
   red: "#B42318",
@@ -97,6 +99,10 @@ export const colors = {
   "night-raised": palette.inkRaised,
   "night-text": palette.nightText,
   "on-night": palette.white,
+  /** Secondary text on dark screens (staff till). */
+  "night-muted": palette.nightMuted,
+  /** The camera window on the staff till. */
+  "night-deep": palette.nightDeep,
 
   // Meaning
   success: palette.sea,
@@ -216,8 +222,13 @@ export const fontSize = {
   "count-sm": ["26px", { lineHeight: "1.1" }],
   "code-lg": ["26px", { lineHeight: "1.2" }],
   count: ["36px", { lineHeight: "1" }],
+  /** Stamp counts on the till: phone ticket, tablet ticket and stepper. */
+  "count-till": ["30px", { lineHeight: "1" }],
+  "count-md": ["32px", { lineHeight: "1" }],
   hero: ["56px", { lineHeight: "0.95" }],
   "sheet-title": ["20px", { lineHeight: "1.25" }],
+  /** "Next customer" on the staff till. */
+  "button-xl": ["21px", { lineHeight: "1.2" }],
   /** Reward screen heading. */
   celebrate: ["34px", { lineHeight: "1.12" }],
   /** Join screen heading. */
@@ -257,6 +268,8 @@ export const letterSpacing = {
   code: "0.12em",
   /** Phone number field. */
   phone: "0.06em",
+  /** Digits typed on the till keypad. */
+  keypad: "0.3em",
   /** Small label on the ticket ("Stamp card"). */
   eyebrow: "0.04em",
 } as const;
@@ -307,6 +320,13 @@ export const spacing = {
   "1.75": "7px",
   "4.5": "18px",
   "7.5": "30px",
+  /** Top padding of owner and staff screens. */
+  "13": "52px",
+  /** "Next customer" button height. */
+  "18": "72px",
+  /** Where the scan frame sits inside the camera window. */
+  "scan-x": "96px",
+  "scan-top": "34px",
   "5.5": "22px",
   "6.5": "26px",
 } as const;
@@ -322,6 +342,8 @@ export const shadow = {
   "ticket-join": "0 26px 40px -22px rgb(26 34 28 / 0.6)",
   /** The torn-off reward stub. */
   stub: "0 24px 40px -20px rgb(0 0 0 / 0.55)",
+  /** Glow of the camera scan line; the colour comes from a shadow-{colour} class. */
+  glow: "0 0 12px 0 rgb(0 0 0)",
   /** Focus halo around the active phone field. */
   "field-focus": "0 0 0 4px rgb(31 42 34 / 0.12)",
   sheet: "0 -12px 30px -20px rgb(26 34 28 / 0.35)",
@@ -389,6 +411,19 @@ export const size = {
   /** QR codes: card code panel, reward stub. */
   "qr-card": "118px",
   "qr-reward": "78px",
+  /** Staff till (phone): camera window, keypad keys, lookup field. */
+  camera: "250px",
+  key: "52px",
+  lookup: "56px",
+  "scan-corner": "30px",
+  /** Staff till (tablet): bigger keys and field, the tall stamp button, the keypad column. */
+  "key-lg": "66px",
+  "lookup-lg": "62px",
+  "till-lg": "96px",
+  "stepper-md": "56px",
+  /** Secondary buttons and fields on setup and staff screens. */
+  "button-md": "54px",
+  "till-keypad": "380px",
   /** Settings list row. */
   row: "54px",
   /** "3 more for a free cappuccino" beside the card's count. */
@@ -420,14 +455,30 @@ export const motion = {
   tearMs: 800,
   rewardStubTiltDeg: -4,
   tearFromYPx: -24,
+  /** The till camera's scan line sweeps between these heights, back and forth. */
+  scanLineMs: 2200,
+  scanLineFrom: "18%",
+  scanLineTo: "78%",
   celebrationMs: 2200,
   copiedFeedbackMs: 2000,
   confettiParticles: 14,
 } as const;
 
-/** The bitten edge along the top of the torn reward stub. */
+/** The bitten edge along the top of the torn reward stub (customer) and the served-reward panel (staff). */
 export const tornEdge = {
   tile: "14px",
   depth: "8px",
   bite: "5px",
+} as const;
+
+export const tornEdgeLarge = {
+  tile: "16px",
+  depth: "10px",
+  bite: "6px",
+} as const;
+
+/** Layout switches. */
+export const layout = {
+  /** From this width the staff till shows the counter-tablet layout. */
+  tabletMinWidthPx: 1024,
 } as const;
