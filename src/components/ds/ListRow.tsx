@@ -32,6 +32,8 @@ type ListRowProps = {
   trailing?: React.ReactNode;
   href?: string;
   onClick?: () => void;
+  /** Draw the hairline above the first row too (a list under a heading). */
+  dividerFirst?: boolean;
   /** Danger rows (delete) use the error colour. */
   tone?: "default" | "danger";
   className?: string;
@@ -41,7 +43,7 @@ type ListRowProps = {
  * One row in a ListGroup: settings links (title, value, chevron) or people
  * (stripe, title, subtitle, action). Rows after the first get a hairline.
  */
-export function ListRow({ title, subtitle, value, stripe, trailing, href, onClick, tone = "default", className }: ListRowProps) {
+export function ListRow({ title, subtitle, value, stripe, trailing, href, onClick, dividerFirst = false, tone = "default", className }: ListRowProps) {
   const body = (
     <>
       {stripe && <span aria-hidden="true" className={cx("block h-stripe-h w-stripe-w flex-none rounded", STRIPES[stripe])} />}
@@ -54,7 +56,8 @@ export function ListRow({ title, subtitle, value, stripe, trailing, href, onClic
     </>
   );
   const row = cx(
-    "flex w-full items-center border-t border-canvas first:border-t-0 no-underline",
+    "flex w-full items-center border-t border-canvas no-underline",
+    !dividerFirst && "first:border-t-0",
     stripe ? "min-h-14 gap-2.5" : "min-h-row gap-3",
     className,
   );

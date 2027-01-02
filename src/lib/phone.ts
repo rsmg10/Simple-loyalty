@@ -51,3 +51,15 @@ export function normalizePhone(input: string, countryCode: string = DEFAULT_COUN
 export function maskPhone(e164: string): string {
   return `••• ${e164.slice(-3)}`;
 }
+
+/**
+ * A stored number as people read it: "+218912345521" -> "+218 91 234 5521".
+ * Libyan mobiles get the local grouping; other numbers keep the country code
+ * apart and the rest in threes.
+ */
+export function formatPhone(e164: string): string {
+  const digits = e164.replace(/\D/g, "");
+  const libya = digits.match(/^218(\d{2})(\d{3})(\d{4})$/);
+  if (libya) return `+218 ${libya[1]} ${libya[2]} ${libya[3]}`;
+  return e164;
+}

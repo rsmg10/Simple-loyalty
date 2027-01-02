@@ -1,12 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import ShopSetupForm from "@/components/ShopSetupForm";
+import LanguageToggle from "@/components/LanguageToggle";
+import { OwnerApp } from "@/components/owner/OwnerApp";
 import StaffPinGate from "@/components/StaffPinGate";
 
-// The original /setup behavior, unchanged — every shop that hasn't linked
-// an owner account (shop.ownerUserId unset) stays on this path forever.
+// Single-café deployments without an owner account: the manager PIN opens the owner app.
 export default function SetupPinFlow() {
   const [unlocked, setUnlocked] = useState(false);
-  return unlocked ? <ShopSetupForm /> : <StaffPinGate requireManager onUnlock={() => setUnlocked(true)} />;
+  if (unlocked) return <OwnerApp />;
+  return (
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-canvas p-6">
+      <StaffPinGate requireManager onUnlock={() => setUnlocked(true)} />
+      <LanguageToggle />
+    </main>
+  );
 }

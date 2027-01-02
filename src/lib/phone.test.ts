@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { defaultPhoneCountryCode, maskPhone, normalizePhone, toAsciiDigits } from "./phone";
+import { defaultPhoneCountryCode, maskPhone, normalizePhone, toAsciiDigits, formatPhone } from "./phone";
 
 describe("normalizePhone (Libya default)", () => {
   it.each([
@@ -71,5 +71,14 @@ describe("toAsciiDigits", () => {
 describe("maskPhone", () => {
   it("shows only the last three digits", () => {
     expect(maskPhone("+218912345678")).toBe("••• 678");
+  });
+});
+
+describe("formatPhone", () => {
+  it("groups Libyan mobiles like people say them", () => {
+    expect(formatPhone("+218912345521")).toBe("+218 91 234 5521");
+  });
+  it("leaves other numbers as stored", () => {
+    expect(formatPhone("+4479460000")).toBe("+4479460000");
   });
 });

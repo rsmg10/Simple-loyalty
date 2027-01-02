@@ -108,7 +108,8 @@ class lists. In development, `/dev/components` shows each one in every state,
 and `/dev/screens/<screen>` shows the customer screens (`src/components/customer/`:
 join, card, card-double, reward, save) and the staff till (`src/components/staff/`:
 staff-scan, staff-stamp, staff-reward, staff-done, and `till` for the counter
-tablet at 1024px and wider) with sample data, no database needed.
+tablet at 1024px and wider) and the owner app (`src/components/owner/`:
+owner-today, owner-customers, owner-customer) with sample data, no database needed.
 
 ## Rules
 

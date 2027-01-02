@@ -46,13 +46,19 @@ export function useShopConfig(): ShopConfig {
 
 // GETs JSON from one of the app's own routes, with a reload for after a
 // change. `error` covers network failures and non-2xx responses alike.
-export function useJson<T>(url: string): { data: T | null; loading: boolean; error: boolean; reload: () => void } {
+export function useJson<T>(url: string | null): { data: T | null; loading: boolean; error: boolean; reload: () => void } {
   const [data, setData] = useState<T | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    // No URL: nothing to load (e.g. no customer picked).
+    if (url === null) {
+      setData(null);
+      setLoading(false);
+      return;
+    }
     let cancelled = false;
     fetch(url)
       .then((res) => (res.ok ? res.json() : Promise.reject(res)))

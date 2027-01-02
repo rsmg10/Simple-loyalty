@@ -13,6 +13,11 @@ import { StaffStampScreen } from "@/components/staff/StaffStampScreen";
 import { TillTablet } from "@/components/staff/TillTablet";
 import type { CardRecord } from "@/lib/card-store";
 import type { TillDone } from "@/lib/till";
+import { BottomNav } from "@/components/ds";
+import { CustomerDetailScreen } from "@/components/owner/CustomerDetailScreen";
+import { CustomersScreen } from "@/components/owner/CustomersScreen";
+import { TodayScreen } from "@/components/owner/TodayScreen";
+import type { ReminderListsJson } from "@/lib/owner-today";
 
 
 // Sample data matching the canvas artboards (10 stamps, 2 welcome stamps).
@@ -45,6 +50,36 @@ const served: TillDone = {
   undoFailed: false,
   at: 0,
 };
+const rc = (phone: string, stampsEarned: number, lastStampedAt: string | null) => ({ phone, stampsEarned, stampsRequired: 10, lastStampedAt });
+const lists: ReminderListsJson = {
+  rewardWaiting: [rc("+218928701143", 3, "2026-12-12T10:00:00Z")],
+  oneAway: [rc("+218944550098", 9, "2027-01-01T10:00:00Z")],
+  lapsed: [rc("+218916027310", 3, "2026-11-28T10:00:00Z")],
+};
+const customers = [
+  { phone: "+218912345521", lifetimeStamps: 26, stampsEarned: 8, stampsRequired: 10, lastStampedAt: "2027-01-02T10:00:00Z" },
+  { phone: "+218928701143", lifetimeStamps: 13, stampsEarned: 3, stampsRequired: 10, lastStampedAt: "2026-12-12T10:00:00Z" },
+  { phone: "+218944550098", lifetimeStamps: 9, stampsEarned: 9, stampsRequired: 10, lastStampedAt: "2027-01-01T10:00:00Z" },
+  { phone: "+218916027310", lifetimeStamps: 13, stampsEarned: 3, stampsRequired: 10, lastStampedAt: "2026-11-28T10:00:00Z" },
+];
+const history = [
+  { id: "h1", kind: "stamp" as const, cardId: CARD_ID, customer: "••• 521", staffName: "Ahmed", stampsAdded: 1, bonusStamps: 1, rewardsEarned: 0, rewardsUsed: 0, createdAt: "2027-01-02T10:42:00Z", undone: false },
+  { id: "h2", kind: "redeem" as const, cardId: CARD_ID, customer: "••• 521", staffName: "Salma", stampsAdded: 0, bonusStamps: 0, rewardsEarned: 0, rewardsUsed: 1, createdAt: "2026-12-20T09:10:00Z", undone: false },
+  { id: "h3", kind: "stamp" as const, cardId: CARD_ID, customer: "••• 521", staffName: null, stampsAdded: 1, bonusStamps: 0, rewardsEarned: 0, rewardsUsed: 0, createdAt: "2026-12-18T09:10:00Z", undone: true },
+];
+const fmt = (iso: string) => new Date(iso).toISOString().slice(5, 10);
+
+function OwnerFrame({ tab, children }: { tab: string; children: React.ReactNode }) {
+  const { t } = useI18n();
+  const items = (["today", "offers", "customers", "shop", "more"] as const).map((id) => ({ id, label: t.ownerNav[id], href: `#${id}`, icon: id }));
+  return (
+    <div className="mx-auto flex h-dvh max-w-phone flex-col overflow-hidden bg-canvas text-ink">
+      {children}
+      <BottomNav items={items} activeId={tab} label={t.ownerNav.label} />
+    </div>
+  );
+}
+
 const stamped: TillDone = { ...served, kind: "stamp", card: { ...staffCard, stampsEarned: 8 }, added: 2 };
 
 export function ScreenPreview({ screen }: { screen: ScreenId }) {
@@ -68,6 +103,47 @@ export function ScreenPreview({ screen }: { screen: ScreenId }) {
           <CardHome shop={shop} card={base} cardId={CARD_ID} onOpenOptions={noop} />
           <SaveSheet open onClose={noop} cardId={CARD_ID} installMode="native" onInstall={async () => false} appleWalletEnabled googleWalletEnabled={false} />
         </>
+      );
+    case "owner-today":
+      return (
+        <OwnerFrame tab="today">
+          <TodayScreen
+            shopName={shop.name}
+            logoUrl={null}
+            greeting="morning"
+            weekday="Thursday"
+            returning={23}
+            returnRate={41}
+            week={{ visits: 46, newCustomers: 4, rewardsUsed: 5 }}
+            targets={[
+              { ...lists.lapsed[0], reason: "quiet" },
+              { ...lists.rewardWaiting[0], reason: "waiting" },
+              { ...lists.oneAway[0], reason: "near" },
+            ]}
+            now={new Date("2027-01-02T10:00:00Z")}
+          />
+        </OwnerFrame>
+      );
+    case "owner-customers":
+      return (
+        <OwnerFrame tab="customers">
+          <CustomersScreen customers={customers} lists={lists} formatDate={fmt} onOpen={noop} searchError={false} copied={false} onCopyAll={noop} />
+        </OwnerFrame>
+      );
+    case "owner-customer":
+      return (
+        <OwnerFrame tab="customers">
+          <CustomerDetailScreen
+            customer={{ ...staffCard, stampsEarned: 8, redemptions: 1, phone: "+218912345521", visits: 14, lifetimeStamps: 26, lastStampedAt: null, createdAt: "2026-09-03T10:00:00Z", history } as never}
+            reward={reward}
+            formatDate={fmt}
+            formatDateTime={fmt}
+            busy={false}
+            onBack={noop}
+            onSetStamps={async () => true}
+            onDelete={noop}
+          />
+        </OwnerFrame>
       );
     case "staff-scan":
       return (

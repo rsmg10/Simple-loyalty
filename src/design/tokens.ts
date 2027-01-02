@@ -226,6 +226,8 @@ export const fontSize = {
   "count-till": ["30px", { lineHeight: "1" }],
   "count-md": ["32px", { lineHeight: "1" }],
   hero: ["56px", { lineHeight: "0.95" }],
+  /** The owner's "came back" number. */
+  "hero-md": ["52px", { lineHeight: "1" }],
   "sheet-title": ["20px", { lineHeight: "1.25" }],
   /** "Next customer" on the staff till. */
   "button-xl": ["21px", { lineHeight: "1.2" }],
@@ -424,8 +426,12 @@ export const size = {
   /** Secondary buttons and fields on setup and staff screens. */
   "button-md": "54px",
   "till-keypad": "380px",
-  /** Settings list row. */
+  /** Settings list row, customer row, search field. */
   row: "54px",
+  "row-lg": "66px",
+  /** History row in the customer detail. */
+  "row-md": "50px",
+  search: "50px",
   /** "3 more for a free cappuccino" beside the card's count. */
   "reward-copy": "9em",
   /** Widest a phone-layout column (sheets, customer screens) grows. */

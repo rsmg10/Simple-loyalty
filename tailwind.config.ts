@@ -113,6 +113,8 @@ const config: Config = {
       addUtilities({
         ".torn-top": { "-webkit-mask": small, mask: small },
         ".torn-top-lg": { "-webkit-mask": large, mask: large },
+        // Horizontally scrolling chip rows without a visible scrollbar.
+        ".no-scrollbar": { "scrollbar-width": "none", "&::-webkit-scrollbar": { display: "none" } },
       });
     }),
   ],
