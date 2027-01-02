@@ -4,13 +4,14 @@ import { useI18n } from "@/components/I18nProvider";
 import { cx, focusRing, shopInitial } from "@/components/ds";
 
 /** The shop's logo, or its initial on the shop colour. */
-export function ShopAvatar({ name, logoUrl }: { name: string; logoUrl: string | null }) {
+export function ShopAvatar({ name, logoUrl, size = "md" }: { name: string; logoUrl: string | null; size?: "md" | "lg" }) {
+  const box = size === "lg" ? "size-14" : "size-avatar";
   if (logoUrl) {
     // eslint-disable-next-line @next/next/no-img-element -- small, already-sized image from our own API
-    return <img src={logoUrl} alt="" className="size-avatar flex-none rounded-full object-cover" />;
+    return <img src={logoUrl} alt="" className={cx(box, "flex-none rounded-full object-cover")} />;
   }
   return (
-    <span aria-hidden="true" className="grid size-avatar flex-none place-items-center rounded-full bg-brand font-display text-button-lg font-bold text-on-brand">
+    <span aria-hidden="true" className={cx(box, "grid flex-none place-items-center rounded-full bg-brand font-display font-bold text-on-brand", size === "lg" ? "text-title-2" : "text-button-lg")}>
       {shopInitial(name)}
     </span>
   );

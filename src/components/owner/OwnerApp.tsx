@@ -4,18 +4,25 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useI18n } from "@/components/I18nProvider";
 import { BottomNav, type BottomNavItem } from "@/components/ds";
-import SettingsForm from "@/components/SettingsForm";
-import StaffManager from "@/components/StaffManager";
 import { motion } from "@/design/tokens";
 import type { CustomerDetailJson } from "@/lib/customer-detail";
 import { returnRatePercent } from "@/lib/shop-stats";
-import { useJson, useShopConfig, useShopCustomers, useShopStats } from "@/lib/shop-config";
+import { useJson, useShopCustomers, useShopStats } from "@/lib/shop-config";
 import type { TrendWeek } from "@/lib/trends";
 import { greetingFor, messageToday, type ReminderListsJson } from "@/lib/owner-today";
 import { CustomerDetailScreen } from "./CustomerDetailScreen";
 import { CustomersScreen } from "./CustomersScreen";
-import { OwnerScreen } from "./parts";
+import { ActivityScreen } from "./ActivityScreen";
+import { DoubleEditorScreen, RewardEditorScreen } from "./EditorScreens";
+import { toLogoDataUrl, uploadLogo } from "./logo-upload";
+import { MoreScreen } from "./MoreScreen";
+import { OffersScreen } from "./OffersScreen";
+import { CardDesignScreen, ShopHubScreen } from "./ShopScreens";
+import { StaffScreen } from "./StaffScreen";
 import { TodayScreen } from "./TodayScreen";
+import { useShopSettings } from "./useShopSettings";
+import type { StaffMember } from "@/lib/staff-repo";
+import type { ActivityJson } from "@/lib/activity";
 
 export const OWNER_TABS = ["today", "offers", "customers", "shop", "more"] as const;
 export type OwnerTab = (typeof OWNER_TABS)[number];
@@ -33,7 +40,11 @@ export function OwnerApp({ footer }: { footer?: React.ReactNode }) {
   const tab: OwnerTab = (OWNER_TABS as readonly string[]).includes(tabParam ?? "") ? (tabParam as OwnerTab) : "today";
   const cardParam = params.get("card");
 
-  const config = useShopConfig();
+  const { config, save, saving, error: saveError } = useShopSettings();
+  const view = params.get("view");
+  const staffList = useJson<{ staff: StaffMember[] }>(tab === "shop" ? "/api/shop/staff" : null);
+  const [logoError, setLogoError] = useState(false);
+  const activity = useJson<{ events: ActivityJson[] }>(tab === "shop" && view === "activity" ? "/api/shop/activity" : null);
   const stats = useShopStats();
   const { customers } = useShopCustomers();
   const reminders = useJson<ReminderListsJson>("/api/shop/reminders");
@@ -132,14 +143,128 @@ export function OwnerApp({ footer }: { footer?: React.ReactNode }) {
         onCopyAll={copyAll}
       />
     );
-  } else {
-    // Rebuilt in the next step (offers, shop, more).
+  } else if (tab === "offers" && view === "reward") {
     screen = (
-      <OwnerScreen>
-        {tab === "more" && <StaffManager />}
-        <SettingsForm />
-        {footer}
-      </OwnerScreen>
+      <RewardEditorScreen
+        initial={{ rewardName: config.rewardName ?? "", stampsRequired: config.stampsRequired, welcomeBonus: config.welcomeBonus }}
+        saving={saving}
+        error={saveError}
+        onBack={() => go({ tab: "offers" })}
+        onSave={async (draft) => {
+          if (await save({ rewardName: draft.rewardName.trim() || null, stampsRequired: draft.stampsRequired })) go({ tab: "offers" });
+        }}
+      />
+    );
+  } else if (tab === "offers" && view === "double") {
+    screen = (
+      <DoubleEditorScreen
+        shopName={config.shopName}
+        initialDays={config.doubleStampWeekdays}
+        saving={saving}
+        error={saveError}
+        onBack={() => go({ tab: "offers" })}
+        onSave={async (days) => {
+          if (await save({ doubleStampWeekdays: days })) go({ tab: "offers" });
+        }}
+        onStop={async () => {
+          if (await save({ doubleStampWeekdays: [] })) go({ tab: "offers" });
+        }}
+      />
+    );
+  } else if (tab === "offers") {
+    screen = (
+      <OffersScreen
+        reward={reward}
+        stampsRequired={config.stampsRequired}
+        welcomeBonus={config.welcomeBonus}
+        doubleDays={config.doubleStampWeekdays}
+        saving={saving}
+        onEditReward={() => go({ tab: "offers", view: "reward" })}
+        onEditDouble={() => go({ tab: "offers", view: "double" })}
+        onSetWelcome={(count) => save({ welcomeBonus: count })}
+        onStopDouble={() => save({ doubleStampWeekdays: [] })}
+      />
+    );
+  } else if (tab === "shop" && view === "design") {
+    screen = (
+      <CardDesignScreen
+        shopName={config.shopName}
+        reward={reward}
+        stampsRequired={config.stampsRequired}
+        brandColor={config.brandColor}
+        accentColor={config.accentColor}
+        saving={saving}
+        onChange={(brandColor, accentColor) => save({ brandColor, accentColor })}
+        onBack={() => go({ tab: "shop" })}
+      />
+    );
+  } else if (tab === "shop" && view === "activity") {
+    screen = <ActivityScreen events={activity.data?.events ?? []} formatDateTime={formatDateTime} onBack={() => go({ tab: "shop" })} />;
+  } else if (tab === "shop" && view === "staff") {
+    screen = (
+      <StaffScreen
+        shopName={config.shopName}
+        staff={staffList.data?.staff ?? []}
+        busy={busy}
+        onBack={() => go({ tab: "shop" })}
+        onAdd={async (name, pin) => {
+          setBusy(true);
+          const res = await fetch("/api/shop/staff", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, pin }),
+          }).catch(() => null);
+          setBusy(false);
+          if (res?.ok) {
+            staffList.reload();
+            return null;
+          }
+          const code = (await res?.json().catch(() => null))?.code as keyof typeof t.staffMgmt.errors | undefined;
+          return t.staffMgmt.errors[code && code in t.staffMgmt.errors ? code : "failed"];
+        }}
+        onSetActive={async (member, active) => {
+          setBusy(true);
+          await fetch(`/api/shop/staff/${member.id}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ active }),
+          }).catch(() => null);
+          setBusy(false);
+          staffList.reload();
+        }}
+      />
+    );
+  } else if (tab === "shop") {
+    screen = (
+      <ShopHubScreen
+        shopName={config.shopName}
+        logoUrl={config.logoUrl}
+        host={typeof window === "undefined" ? "" : window.location.host}
+        staffCount={staffList.data?.staff.filter((m) => m.active).length ?? 0}
+        logoError={logoError}
+        onOpen={(v) => (v === "details" ? go({ tab: "more" }) : go({ tab: "shop", view: v }))}
+        onLogo={async (file) => {
+          if (!file) return;
+          setLogoError(false);
+          try {
+            if (await uploadLogo(await toLogoDataUrl(file))) config.reload();
+            else setLogoError(true);
+          } catch {
+            setLogoError(true);
+          }
+        }}
+      />
+    );
+  } else {
+    screen = (
+      <MoreScreen
+        shopName={config.shopName}
+        saving={saving}
+        error={saveError}
+        onSaveName={(shopName) => save({ shopName })}
+        onSavePin={(staffPin) => save({ staffPin })}
+        footer={footer}
+      />
     );
   }
 

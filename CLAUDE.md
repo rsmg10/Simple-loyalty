@@ -13,7 +13,6 @@ Arabic first (RTL), English as a toggle.
 | Words the user reads, in Arabic and English | `src/lib/i18n/messages.ts` | Literal UI text in a component |
 | Per-shop settings (reward, stamps, promotions, theme colours) | The `shops` table, edited from the owner app | Defaults other than the ones in `product.ts` |
 | Shared components from the canvas (Ticket, InkStamp, Button…) | `src/components/ds/` (gallery at `/dev/components`) | Rebuilding a canvas control inside a screen |
-| Shared class strings for older controls | `src/components/ui.ts` | Copy-pasting long class lists across screens |
 
 To change the look: edit `src/design/tokens.ts`, then mirror the change on the
 "Design system" page of the Design canvas (link in `design.md`).

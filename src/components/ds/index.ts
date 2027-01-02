@@ -7,6 +7,7 @@ export { Icon, iconPaths, type IconName } from "./icons";
 export { InkStamp, InkStampGrid } from "./InkStamp";
 export { ListGroup, ListRow, type StripeTone } from "./ListRow";
 export { StampDots } from "./StampDots";
+export { TextField } from "./TextField";
 export { ProgressSteps } from "./ProgressSteps";
 export { Segmented } from "./Segmented";
 export { Stepper } from "./Stepper";

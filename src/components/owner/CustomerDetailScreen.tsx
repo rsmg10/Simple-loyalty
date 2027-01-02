@@ -20,7 +20,7 @@ export type CustomerDetailProps = {
   onDelete: () => void;
 };
 
-const BADGE: Record<ActivityJson["kind"], string> = {
+export const ACTIVITY_BADGE: Record<ActivityJson["kind"], string> = {
   stamp: "bg-brand-soft text-brand",
   redeem: "bg-reward-soft text-reward-soft-ink",
   adjust: "bg-canvas text-muted",
@@ -87,7 +87,7 @@ export function CustomerDetailScreen(p: CustomerDetailProps) {
         {c.history.length === 0 && <p className="border-t border-canvas py-3 text-small text-muted">{d.noHistory}</p>}
         {c.history.map((e) => (
           <div key={e.id} className="flex min-h-row-md items-center gap-2.5 border-t border-canvas text-ui">
-            <span aria-hidden="true" dir="ltr" className={cx("grid size-7.5 flex-none place-items-center rounded-full text-note font-bold", BADGE[e.kind])}>
+            <span aria-hidden="true" dir="ltr" className={cx("grid size-7.5 flex-none place-items-center rounded-full text-note font-bold", ACTIVITY_BADGE[e.kind])}>
               {badge(e)}
             </span>
             <span className={cx("flex-grow", e.undone && "text-muted")}>{what(e)}</span>

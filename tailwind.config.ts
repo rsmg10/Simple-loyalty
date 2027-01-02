@@ -40,7 +40,6 @@ const themedColors = {
   // Legacy aliases of the themed roles.
   primary: themed("brand"),
   "on-primary": themed("onBrand"),
-  "brand-ochre": themed("accent"),
 };
 
 const config: Config = {

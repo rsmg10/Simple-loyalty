@@ -31,6 +31,13 @@ export const product = {
   promotions: {
     /** Extra stamps a customer can get on their first visit. */
     maxWelcomeBonus: 3,
+    /** Welcome stamps when an owner turns the offer on (the canvas suggests two). */
+    suggestedWelcomeBonus: 2,
+  },
+
+  calendar: {
+    /** Day the week starts on in day pickers (0 = Sunday). Libya's week starts on Saturday. */
+    weekStartsOn: 6,
   },
 
   staff: {

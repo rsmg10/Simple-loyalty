@@ -41,3 +41,14 @@ export function BackButton({ onClick, label }: { onClick: () => void; label: str
     </button>
   );
 }
+
+/** Back button and title at the top of a screen opened from a tab (editors, staff). */
+export function SubHeader({ title, onBack, backLabel, aside }: { title: string; onBack: () => void; backLabel: string; aside?: React.ReactNode }) {
+  return (
+    <header className="flex items-center gap-2.5">
+      <BackButton onClick={onBack} label={backLabel} />
+      <h1 className="flex-grow font-display text-title-2 font-bold leading-tight">{title}</h1>
+      {aside}
+    </header>
+  );
+}

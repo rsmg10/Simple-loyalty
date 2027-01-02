@@ -116,10 +116,6 @@ export const colors = {
   primary: palette.palm,
   "on-primary": palette.white,
   hairline: palette.line,
-  "muted-soft": palette.stoneSubtle,
-  "brand-ochre": palette.gold,
-  "surface-soft": palette.stone,
-  "surface-dark": palette.ink,
 } as const;
 
 /**
@@ -229,6 +225,8 @@ export const fontSize = {
   /** The owner's "came back" number. */
   "hero-md": ["52px", { lineHeight: "1" }],
   "sheet-title": ["20px", { lineHeight: "1.25" }],
+  /** Main card title on the Offers tab. */
+  "offer-title": ["19px", { lineHeight: "1.3" }],
   /** "Next customer" on the staff till. */
   "button-xl": ["21px", { lineHeight: "1.2" }],
   /** Reward screen heading. */
@@ -301,6 +299,8 @@ export const radius = {
   "ticket-sm": "22px",
   /** The card-home ticket. */
   ticket: "26px",
+  /** Colour swatch in the card colours editor. */
+  swatch: "8px",
   /** Thin bars: progress steps, sheet handle. */
   bar: "5px",
 } as const;
@@ -349,6 +349,8 @@ export const shadow = {
   /** Focus halo around the active phone field. */
   "field-focus": "0 0 0 4px rgb(31 42 34 / 0.12)",
   sheet: "0 -12px 30px -20px rgb(26 34 28 / 0.35)",
+  /** Hairline around a colour swatch. */
+  swatch: "inset 0 0 0 1px rgb(0 0 0 / 0.12)",
   /** The gold till button. */
   till: "0 14px 24px -14px rgb(122 78 0 / 0.6)",
   /** The round knob of a toggle. */
@@ -429,6 +431,11 @@ export const size = {
   /** Settings list row, customer row, search field. */
   row: "54px",
   "row-lg": "66px",
+  /** Offer row. */
+  "row-xl": "70px",
+  /** Shop hub row and its icon tile. */
+  "row-hub": "62px",
+  "hub-icon": "38px",
   /** History row in the customer detail. */
   "row-md": "50px",
   search: "50px",

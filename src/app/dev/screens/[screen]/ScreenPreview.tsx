@@ -17,6 +17,11 @@ import { BottomNav } from "@/components/ds";
 import { CustomerDetailScreen } from "@/components/owner/CustomerDetailScreen";
 import { CustomersScreen } from "@/components/owner/CustomersScreen";
 import { TodayScreen } from "@/components/owner/TodayScreen";
+import { OffersScreen } from "@/components/owner/OffersScreen";
+import { DoubleEditorScreen, RewardEditorScreen } from "@/components/owner/EditorScreens";
+import { CardDesignScreen, ShopHubScreen } from "@/components/owner/ShopScreens";
+import { StaffScreen } from "@/components/owner/StaffScreen";
+import { MoreScreen } from "@/components/owner/MoreScreen";
 import type { ReminderListsJson } from "@/lib/owner-today";
 
 
@@ -143,6 +148,69 @@ export function ScreenPreview({ screen }: { screen: ScreenId }) {
             onSetStamps={async () => true}
             onDelete={noop}
           />
+        </OwnerFrame>
+      );
+    case "owner-offers":
+      return (
+        <OwnerFrame tab="offers">
+          <OffersScreen
+            reward={reward}
+            stampsRequired={10}
+            welcomeBonus={2}
+            doubleDays={[4]}
+            saving={false}
+            onEditReward={noop}
+            onEditDouble={noop}
+            onSetWelcome={async () => true}
+            onStopDouble={noop}
+          />
+        </OwnerFrame>
+      );
+    case "owner-double":
+      return (
+        <OwnerFrame tab="offers">
+          <DoubleEditorScreen shopName={shop.name} initialDays={[0, 1]} saving={false} error={null} onBack={noop} onSave={noop} onStop={noop} />
+        </OwnerFrame>
+      );
+    case "owner-reward":
+      return (
+        <OwnerFrame tab="offers">
+          <RewardEditorScreen initial={{ rewardName: "", stampsRequired: 10, welcomeBonus: 2 }} saving={false} error={null} onBack={noop} onSave={noop} />
+        </OwnerFrame>
+      );
+    case "owner-shop":
+      return (
+        <OwnerFrame tab="shop">
+          <ShopHubScreen shopName={shop.name} logoUrl={null} host="nakhla.khatm.ly" staffCount={3} logoError={false} onOpen={noop} onLogo={noop} />
+        </OwnerFrame>
+      );
+    case "owner-design":
+      return (
+        <OwnerFrame tab="shop">
+          <CardDesignScreen shopName={shop.name} reward={reward} stampsRequired={10} brandColor={null} accentColor={null} saving={false} onChange={noop} onBack={noop} />
+        </OwnerFrame>
+      );
+    case "owner-staff":
+      return (
+        <OwnerFrame tab="shop">
+          <StaffScreen
+            shopName={shop.name}
+            staff={[
+              { id: "s1", name: "Ahmed", active: true, createdAt: "" },
+              { id: "s2", name: "Salma", active: true, createdAt: "" },
+              { id: "s3", name: "Khaled", active: false, createdAt: "" },
+            ]}
+            busy={false}
+            onAdd={async () => null}
+            onSetActive={noop}
+            onBack={noop}
+          />
+        </OwnerFrame>
+      );
+    case "owner-more":
+      return (
+        <OwnerFrame tab="more">
+          <MoreScreen shopName={shop.name} saving={false} error={null} onSaveName={async () => true} onSavePin={async () => true} />
         </OwnerFrame>
       );
     case "staff-scan":
