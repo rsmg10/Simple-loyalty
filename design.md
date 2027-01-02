@@ -110,7 +110,9 @@ join, card, card-double, reward, save) and the staff till (`src/components/staff
 staff-scan, staff-stamp, staff-reward, staff-done, and `till` for the counter
 tablet at 1024px and wider) and the owner app (`src/components/owner/`:
 owner-today, owner-customers, owner-customer, owner-offers, owner-double,
-owner-reward, owner-shop, owner-design, owner-staff, owner-more) with sample data, no database needed.
+owner-reward, owner-shop, owner-design, owner-staff, owner-more) and the shop
+setup (`src/components/onboarding/`: setup-type, setup-brand, setup-reward,
+setup-staff, setup-ready) with sample data, no database needed.
 
 ## Rules
 

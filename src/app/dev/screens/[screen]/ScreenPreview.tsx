@@ -22,6 +22,7 @@ import { DoubleEditorScreen, RewardEditorScreen } from "@/components/owner/Edito
 import { CardDesignScreen, ShopHubScreen } from "@/components/owner/ShopScreens";
 import { StaffScreen } from "@/components/owner/StaffScreen";
 import { MoreScreen } from "@/components/owner/MoreScreen";
+import { BrandStep, ReadyStep, RewardStep, StaffStep, TypeStep } from "@/components/onboarding/SetupSteps";
 import type { ReminderListsJson } from "@/lib/owner-today";
 
 
@@ -213,6 +214,51 @@ export function ScreenPreview({ screen }: { screen: ScreenId }) {
           <MoreScreen shopName={shop.name} saving={false} error={null} onSaveName={async () => true} onSavePin={async () => true} />
         </OwnerFrame>
       );
+    case "setup-type":
+      return <TypeStep value="cafe" onChange={noop} onNext={noop} />;
+    case "setup-brand":
+      return (
+        <BrandStep
+          name={shop.name}
+          onName={noop}
+          slug="nakhla"
+          onSlug={noop}
+          slugValid
+          slugError={null}
+          editingSlug={false}
+          onEditSlug={noop}
+          rootDomain="khatm.ly"
+          color={null}
+          onColor={noop}
+          reward={reward}
+          stampsRequired={10}
+          welcomeBonus={2}
+          onBack={noop}
+          onNext={noop}
+        />
+      );
+    case "setup-reward":
+      return <RewardStep value={{ rewardName: "", stampsRequired: 10, welcomeBonus: 2 }} onChange={noop} onBack={noop} onNext={noop} />;
+    case "setup-staff":
+      return (
+        <StaffStep
+          managerPin="123"
+          onManagerPin={noop}
+          staff={[
+            { name: "Ahmed", pin: "4821" },
+            { name: "Salma", pin: "7305" },
+          ]}
+          onStaff={noop}
+          onAddStaff={noop}
+          shopName={shop.name}
+          busy={false}
+          error={null}
+          onBack={noop}
+          onNext={noop}
+        />
+      );
+    case "setup-ready":
+      return <ReadyStep shopName={shop.name} summary={t.onboarding.ready.summary(reward, 10, 2, 2)} status="done" onGo={noop} />;
     case "staff-scan":
       return (
         <StaffScanScreen

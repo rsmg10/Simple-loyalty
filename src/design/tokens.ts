@@ -138,6 +138,19 @@ export const themePresets = [
 
 export type ThemePresetId = (typeof themePresets)[number]["id"];
 
+/**
+ * Card colours offered in the setup's brand step (SetupBrand artboard). Names
+ * are in the i18n messages under onboarding.swatches.
+ */
+export const cardColorSwatches = [
+  { id: "palm", color: palette.palm },
+  { id: "emerald", color: palette.emerald },
+  { id: "wine", color: palette.wine },
+  { id: "rust", color: palette.rust },
+  { id: "espresso", color: palette.espresso },
+  { id: "cobalt", color: palette.cobalt },
+] as const;
+
 /** Colours the theme builder mixes with and falls back to for text. */
 export const themeBase = {
   light: palette.white,
@@ -367,6 +380,8 @@ export const opacity = {
 export const borderWidth = {
   /** Fields, the pending-stamp ring on small stamps. */
   "1.5": "1.5px",
+  /** White ring around a colour swatch button. */
+  "3": "3px",
   /** The picked radio in the save sheet. */
   "7": "7px",
 } as const;
@@ -435,6 +450,11 @@ export const size = {
   "row-xl": "70px",
   /** Shop hub row and its icon tile. */
   "row-hub": "62px",
+  /** Shop type tile and the empty logo circle in setup. */
+  "type-tile": "124px",
+  "logo-drop": "52px",
+  /** Staff row in setup. */
+  "row-staff": "60px",
   "hub-icon": "38px",
   /** History row in the customer detail. */
   "row-md": "50px",

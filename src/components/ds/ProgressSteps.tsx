@@ -8,25 +8,36 @@ type ProgressStepsProps = {
   total: number;
   /** "Step 3 of 5". */
   label: string;
-  /** Back link above the bars. */
-  back?: { href: string; label: string };
+  /** Back link (or button) above the bars. */
+  back?: { href: string; label: string } | { onClick: () => void; label: string };
+  /** Shown opposite the step count when there is no back control. */
+  aside?: string;
   className?: string;
 };
 
 /** Setup progress: back link, "Step n of N", and one bar per step. */
-export function ProgressSteps({ step, total, label, back, className }: ProgressStepsProps) {
+export function ProgressSteps({ step, total, label, back, aside, className }: ProgressStepsProps) {
+  const backBody = back && (
+    <>
+      <Icon name="chevronBack" strokeWidth={2.2} className="size-4" />
+      {back.label}
+    </>
+  );
   return (
     <div className={cx("flex flex-col gap-2.5", className)}>
       <div className="flex items-center justify-between text-small font-semibold text-muted">
-        {back ? (
+        {back && "href" in back ? (
           <Link href={back.href} className="flex min-h-touch items-center gap-1 text-muted no-underline">
-            <Icon name="chevronBack" strokeWidth={2.2} className="size-4" />
-            {back.label}
+            {backBody}
           </Link>
+        ) : back ? (
+          <button type="button" onClick={back.onClick} className="flex min-h-touch items-center gap-1 text-muted">
+            {backBody}
+          </button>
         ) : (
-          <span />
+          <span className="flex min-h-touch items-center">{label}</span>
         )}
-        <span>{label}</span>
+        <span>{back ? label : aside}</span>
       </div>
       <div
         role="progressbar"
